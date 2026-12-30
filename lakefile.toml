@@ -1,0 +1,9 @@
+name = "IIR"
+defaultTargets = ["IIR"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "IIR"
