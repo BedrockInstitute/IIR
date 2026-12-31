@@ -1,8 +1,17 @@
-name: Verify the classification
+name: typecheck
 
+# TeX sources are checked against Lean declarations by tools/paper.py.
 on:
   push:
+    paths-ignore:
+      - '**/*.md'
+      - 'paper/pdf/*.pdf'
+      - 'LICENSE'
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'paper/pdf/*.pdf'
+      - 'LICENSE'
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,6 @@
 # The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels
 
-一般索引归纳递归的证明论强度：按宇宙层级的精确分类
+[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain) · [English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 [Peter Zhang](https://orcid.org/0009-0004-3750-8729) · Bedrock Institute
 
@@ -17,17 +17,24 @@ The Lean links in all four PDFs point to the [proof revision `c1c04203b6fd`](htt
 
 Take a finite derivation. A bound $h$ on its height means that each universe introduction and each substitution rule for a universe has index less than $h$. A data level is *effective* when a data rule used at level $d$ allows its family of recursive arguments to be indexed by a type at level $d$ and its output type to lie in a higher universe. Count distinct levels, including those in the derivations of premises and equations. Let the bound on this count be $b$.
 
-Write $A$, $I$ and $M$ for admissible, recursively inaccessible and recursively Mahlo domains. A word describes a membership chain of transitive domains. For $h\geq 2$ put $a=\min(b,h-1)$. The set theory corresponding to the two bounds is the external union over $n$ of KP with a chain
+Write *A*, *I* and *M* for admissible, recursively inaccessible and recursively Mahlo domains. Read each word from left to right as a membership chain of transitive domains. For each externally specified finite *n*, add to KP an axiom asserting the existence of the indicated chain.
 
-$$ M^a I^{h-1-a} A^n.$$
+| Bound *b* | *h* = 2 | *h* = 3 | *h* = 4 |
+|:---------:|:-------:|:-------:|:-------:|
+| 0         | Aⁿ      | I²Aⁿ    | I³Aⁿ    |
+| 1         | MAⁿ     | MIAⁿ    | MI²Aⁿ   |
+| 2         | MAⁿ     | M²Aⁿ    | M²IAⁿ   |
+| No bound  | MAⁿ     | M²Aⁿ    | M³Aⁿ    |
 
-At $(h,b)=(2,0)$ the chain is just $A^n$. No closed program test is derivable below height two. The [precise conventions](paper/calculus.en.tex) include the formation of the type being inhabited.
+For example, at height 4 with at most two effective levels, **M²IAⁿ** gives two recursively Mahlo domains, one recursively inaccessible domain and then *n* admissible domains.
 
-| Height | No effective levels | At most one | Unrestricted |
-|:---:|:---:|:---:|:---:|
-| 2 | $A^n$ | $MA^n$ | $MA^n$ |
-| 3 | $I^2 A^n$ | $MIA^n$ | $M^2 A^n$ |
-| 4 | $I^3 A^n$ | $MI^2 A^n$ | $M^3 A^n$ |
+In general, for $h \geq 2$ put $a = \min(b,h-1)$. Except at $(h,b)=(2,0)$, the chain is
+
+$$
+M^a I^{h-1-a} A^n.
+$$
+
+At $(2,0)$ the chain is just **Aⁿ**. The last row applies whenever $b \geq h-1$. No closed program test is derivable below height two. The [precise conventions](paper/calculus.en.tex) include the formation of the type being inhabited.
 
 For heights at least two, the proof-theoretic ordinals are ordered strictly by $(a,h)$ in lexicographic order. With neither bound, the reference is KP with a chain of $m$ recursively Mahlo domains for each **externally** specified finite $m$. This imposes no axiom asserting the existence of a single sequence indexed by the natural numbers of a model.
 
@@ -44,24 +51,20 @@ The [type-theoretic specification](paper/calculus.en.tex) follows [Kovács](http
 
 The [statement file](Challenge.lean) imports only `Std`. The [solution](Solution.lean) imports the formal development. Both use the same program, taking the predecessor as the first input. The [configuration](comparator.json) selects five theorems in `LevelTests`. Each is proved without adding an axiom to the project.
 
-| Theorem | What the reader can check |
-|---|---|
-| `classification` | A closed derivation meeting both bounds exists exactly when induction holds in every extensional model of the corresponding set theory. Both tests fail below height two. |
-| `unbounded` | An unrestricted closed derivation exists exactly when induction holds in every extensional model of KP with recursively Mahlo chains of every externally specified finite length. |
-| `inclusion` | For heights at least two, inclusion of the sets of accepted programs is lexicographic, first by the capped number of effective levels and then by height. |
-| `shape` | For any accepted program let $b$ be the least effective-level bound and $s$ the least height at that bound. The allowed pairs are those above $(b,s)$ or $(b+1,b+2)$, in the order (count, height). |
-| `separation` | Every feasible pair of minima is realised in the model test by a primitive recursive strict well-order on the standard natural numbers. This statement mentions neither syntax assignment. Its proof uses the classification for the specified presentation. |
+- `classification` — A closed derivation meeting both bounds exists exactly when induction holds in every extensional model of the corresponding set theory. Both tests fail below height two.
+- `unbounded` — An unrestricted closed derivation exists exactly when induction holds in every extensional model of KP with recursively Mahlo chains of every externally specified finite length.
+- `inclusion` — For heights at least two, inclusion of the sets of accepted programs is lexicographic, first by the capped number of effective levels and then by height.
+- `shape` — For any accepted program let $b$ be the least effective-level bound and $s$ the least height at that bound. The allowed pairs are those above $(b,s)$ or $(b+1,b+2)$, in the order (count, height).
+- `separation` — Every feasible pair of minima is realised in the model test by a primitive recursive strict well-order on the standard natural numbers. This statement mentions neither syntax assignment. Its proof uses the classification for the specified presentation.
 
-Here “above” includes equality in both coordinates. The set-theoretic test quantifies over models that may be nonstandard. It uses subsets of their number domains represented by sets in those models. The quantifiers over programs and finite chain lengths are external. Soundness and completeness relate the model tests to the proofs of the corresponding sentences. The [ordinal equality](IIR/Results/Theorems.lean) uses the common provability predicate restricted to genuine strict well-orders. The five entries give the program comparisons and their sharpness. Further results, including the ordinal and consistency theorems, have their own Lean statements in the library.
+Here “above” means greater than or equal to the given pair in each coordinate. The set-theoretic test quantifies over models that may be nonstandard. It uses subsets of their number domains represented by sets in those models. The quantifiers over programs and finite chain lengths are external. Soundness and completeness relate the model tests to the proofs of the corresponding sentences. The [ordinal equality](IIR/Results/Theorems.lean) uses the common provability predicate restricted to genuine strict well-orders. The five entries give the program comparisons and their sharpness. Further results, including the ordinal and consistency theorems, have their own Lean statements in the library.
 
 Two definitions in the same configuration specify the calculus and the query. The assignments in [Solution.lean](Solution.lean#L101) are part of the mathematical statement to inspect.
 
-| Field | Value | Role |
-|---|---|---|
-| `LevelTests.tables` | `GeneralIIR.Builder.finished.display` | Types and equations of the primitives in the annotated syntax |
-| `LevelTests.target` | `Annotated.AccAll` | Closed type asserting accessibility at every input |
+- `LevelTests.tables` gives the types and equations of the primitives in the annotated syntax. Its value is `GeneralIIR.Builder.finished.display`.
+- `LevelTests.target` is `Annotated.AccAll`, the closed type asserting accessibility at every input.
 
-The two types alone do not characterise these choices uniquely. The statement fixes the derivation rules, the two counts, the model test and the separating examples. For instance the pattern $(0,4)$ requires acceptance at height four with no effective level, and at height two with one, but rules out height three with none. The [identification checks](tools/Statements.lean) also verify the two defining equalities, matching and legality of the tables, formation of every query type, and agreement with the library's finite test. The [paper](paper/verification.en.tex) explains the remaining comparison with the mathematical presentation.
+The types of the two fields alone do not characterise these choices uniquely. The statement fixes the derivation rules, the two counts, the model test and the separating examples. For instance, the pattern $(0,4)$ requires acceptance at height four with no effective level, and at height two with one, but rules out height three with none. The [identification checks](tools/Statements.lean) also verify the two defining equalities, matching and legality of the tables, formation of every query type, and agreement with the library's finite test. The [paper](paper/verification.en.tex) explains the remaining comparison with the mathematical presentation.
 
 The seven open positions in `Challenge.lean` are intentional. The default build checks the library and `Solution`. Neither imports `Challenge`. The three entries in `permitted_axioms` set the maximum allowance. Each of the five proved theorems uses all three standard axioms. The definitions use only `propext` and `Quot.sound`. The per-entry check below obtains these dependencies from Lean. [Project metadata](formalization.yaml) records scope, prior work, contributor roles and the use of AI.
 
@@ -91,7 +94,3 @@ For both pairs of PDFs run `python3 tools/paper.py --pdf xelatex` after the Lean
 ## Authorship and licence
 
 Peter Zhang formulated the problem and directed the research. Codex agents developed proofs, wrote the Lean code and manuscript drafts, and carried out separate audits. No independent human referee report is asserted. The repository is distributed under the [Apache License 2.0](LICENSE). The separate Hexagon manuscript is designated for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
-## 中文说明
-
-主定理同时限制推导使用的宇宙高度和有效数据层的数目，逐程序比较类型论可及性与集合论归纳．固定两个界时，参照理论先给出相应的递归 Mahlo 域和递归不可达域，再允许任意外给有限多个可容许域．最低格 $(2,0)$ 只有可容许域．两个限制都撤去后，得到任意外给有限多个递归 Mahlo 域所对应的公理并．[正文](paper/introduction.zh.tex)说明分类和严格性，[技术补充](paper/concordance.zh.tex)说明规则校准．按上面的命令从干净目录编译，即可重建两语共用的本地声明索引．
