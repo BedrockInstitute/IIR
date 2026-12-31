@@ -1,8 +1,8 @@
 # The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels
 
-[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain) · [English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain)
 
-[Peter Zhang](https://orcid.org/0009-0004-3750-8729) · Bedrock Institute
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 General indexed induction–recursion with countably many universes has the same proof-theoretic ordinal as Kripke–Platek set theory extended by arbitrarily long finite membership chains of recursively Mahlo sets. We take KP with Infinity and add one axiom for each finite chain length. We classify finite fragments by two bounds on the same derivation and compare provable well-foundedness for each binary primitive recursive program. The comparison also applies to programs whose zero relation is not a well-order.
 
@@ -93,4 +93,4 @@ For both pairs of PDFs run `python3 tools/paper.py --pdf xelatex` after the Lean
 
 ## Authorship and licence
 
-Peter Zhang formulated the problem and directed the research. Codex agents developed proofs, wrote the Lean code and manuscript drafts, and carried out separate audits. No independent human referee report is asserted. The repository is distributed under the [Apache License 2.0](LICENSE). The separate Hexagon manuscript is designated for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Peter Zhang formulated the problem and directed the research. Codex agents developed proofs, wrote the Lean code and manuscript drafts, and carried out separate audits. No independent human referee report is asserted. The repository is distributed under the [Apache License 2.0](LICENSE). The versions of the paper published on [Hexagon](https://hexagonmath.org/2612.13271) and [aiXiv](https://aixiv.online/abs/2612.13782) are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).

@@ -1,8 +1,8 @@
 # 一般索引归纳递归的证明论强度：按宇宙层级的精确分类
 
-[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain) · [English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain)
 
-[Peter Zhang](https://orcid.org/0009-0004-3750-8729) · Bedrock Institute
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 带可数多个宇宙的一般索引归纳递归理论（General IIR）与加入递归 Mahlo 集有限链存在公理的 Kripke–Platek 集合论具有相同的证明论序数．集合论一侧以带无穷公理的 KP 为基础，对每个从外部指定的有限长度，各加一条公理，断言存在一条由递归 Mahlo 集依次以成员关系相连而成的链．我们在同一份推导上施加两个限制，据此对有限片段作出精确分类，并逐个二元原始递归程序比较两边可证的良基性．即使程序的零关系不是良序，比较仍然成立．
 
@@ -93,4 +93,4 @@ CI 另运行 `python3 tools/registry.py --exports .lake/comparison`．这一步�
 
 ## 署名与许可
 
-Peter Zhang 提出问题并主持研究．Codex 智能体完成证明开发、Lean 编程、文稿起草及分工复核．这里不声称已有独立的人类同行评审报告．仓库采用 [Apache License 2.0](LICENSE)．另行提交 Hexagon 的文稿采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)．
+Peter Zhang 提出问题并主持研究．Codex 智能体完成证明开发、Lean 编程、文稿起草及分工复核．这里不声称已有独立的人类同行评审报告．仓库采用 [Apache License 2.0](LICENSE)．在 [Hexagon](https://hexagonmath.org/2612.13271) 和 [aiXiv](https://aixiv.online/abs/2612.13782) 上发表的论文均采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可协议．

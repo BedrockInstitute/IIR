@@ -1,8 +1,8 @@
 # 一般の添字付き帰納再帰的定義の証明論的強さ ― 宇宙の階層による精密な分類
 
-[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain) · [English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[![typecheck](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/BedrockInstitute/IIR/actions/workflows/verify.yml?query=branch%3Amain)
 
-[Peter Zhang](https://orcid.org/0009-0004-3750-8729) · Bedrock Institute
+[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 可算個の宇宙をもつ一般の添字付き帰納再帰的定義の理論（General IIR）は、再帰的 Mahlo 集合の有限な鎖の存在を仮定した Kripke–Platek 集合論と同じ証明論的順序数をもつ。集合論の側では、無限公理を含む KP に、外部から指定した有限の長さごとに、その長さの所属関係の鎖が存在するという公理を加える。本研究では、同じ導出に二つの制約を課して有限断片の強さを分類し、二変数の原始再帰的プログラムごとに、両理論で証明できる整礎性を比較する。この比較は、プログラムの値がゼロになることで定まる関係が整列順序でない場合にも成り立つ。
 
@@ -93,4 +93,4 @@ bubblewrap とユーザー名前空間が利用できる Linux では、`python3
 
 ## 著者とライセンス
 
-Peter Zhang が問題を設定し、研究を指揮した。Codex エージェントが証明の構築、Lean コードと論文草稿の執筆、および個別の監査を担当した。人間による独立した査読報告があるとは主張していない。リポジトリには [Apache License 2.0](LICENSE) を適用する。Hexagon 用の別原稿には [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) を適用する。
+Peter Zhang が問題を設定し、研究を指揮した。Codex エージェントが証明の構築、Lean コードと論文草稿の執筆、および個別の監査を担当した。人間による独立した査読報告があるとは主張していない。リポジトリには [Apache License 2.0](LICENSE) を適用する。[Hexagon](https://hexagonmath.org/2612.13271) と [aiXiv](https://aixiv.online/abs/2612.13782) で公開した論文には [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) を適用する。
