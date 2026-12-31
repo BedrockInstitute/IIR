@@ -1,0 +1,338 @@
+\section{The upper bound at each height}\label{sec:upper}
+
+\begin{lemma}\label{upper-bound}
+For $h\geq 2$, $b\geq 0$ and every binary primitive recursive program $q$,
+\[
+ J^*(h,b;q)\ \Longrightarrow\ R(h,b)\vdash\WF(q).
+\]
+\end{lemma}
+
+We prove this implication directly, including $(2,0)$.\code{upper-mixed}\code{upper-small}
+Supplement the term derivation for $J^*(h,b;q)$ with formation of
+$\Acc(q)$ in $U_0$. Its data parameters have level zero, its signatures
+and folds at most level one. Formation needs height two and adds no
+effective level.
+In the notation of Section~\ref{sec:calculus}, put $d=i\vee k$,
+$s=(i+1)\vee j\vee k$. Only IIR primitives and their equations have to satisfy
+$t<h$, where $t$ is the maximum of $s,d$ and the motive level when present.
+Let $L$ collect the levels $i$ with $i=d<j$ used by the data family,
+introduction, decoding, elimination or the two data equations in either derivation.
+Thus $L\subseteq\{0,\ldots,h-2\}$ and $|L|\leq b$.
+Data assignment uses reflection only on $L$. In this variant the rules outside ordinary and indexed induction--recursion
+may use arbitrarily high finite levels.
+
+\subsection{Choosing the domains}
+
+Take an arbitrary model of $R(h,b)$. We use classical logic and choice
+in the metatheory.
+We may pass to a countably saturated model preserving all pure sentences.\code{upper-saturation}
+Take an ultrapower over a free ultrafilter on $\N$, identifying elements
+with the same members. Extensionality and {\L}o\'s's theorem preserve membership
+formulas. For a countable finitely satisfiable list of tests on countably many coordinates
+with parameters, take representatives of the parameters. At coordinate $r$
+choose witnesses to the longest initial segment of length at most $r$ satisfiable
+there. Each fixed length is attained or exceeded on a set in the ultrafilter,
+giving the required tuple. In particular, for definable sets in the resulting
+model $\mathcal V$, with separate parameters allowed at each external $n$,
+\begin{equation}\label{upper-cover}
+ P_n\subseteq P_{n+1},\qquad F\subseteq\bigcup_{n<\omega}P_n
+ \quad\Longrightarrow\quad \exists N<\omega\ (F\subseteq P_N).
+\end{equation}
+Otherwise realise membership in $F$ and exclusion from every $P_n$. We use this also
+for pairs of related arguments.
+
+Apply saturation first to the finite domain requirements of
+Section~\ref{sec:domains}. We obtain one prefix $W(h,b)$ followed by
+an $\A$-chain $B_0\in B_1\in\cdots$. Requiring a further admissible
+domain to contain each $B_n$ is again finitely satisfiable, giving
+$B_\infty$. The sequence is external.
+Set $(2,0)$ aside for now. The prefix is $\M^a\I^{h-1-a}$, $a=\min(b,h-1)$.
+Below $B_0$ we can select nested $D_0,\ldots,D_{h-2}$, each satisfying
+$\I$, and at every position in $L$ satisfying $\M$.\code{upper-allocation}
+In each $\M$, reflecting a trivial total request puts any parameter
+in an admissible member. Reflecting this covering assertion gives an $\I$
+member containing any prescribed parameter. Use the available $\I$ suffix
+from the top down for unmarked positions. At the highest mark use the
+largest remaining $\M$. Recursively place lower marks in the smaller
+$\M$ domains, filling ordinary gaps from below by the covering property
+inside the next $\M$. If the $\I$ suffix runs out first, the remaining positions
+can all take $\M$. Transitivity preserves the inclusions. Thus the cardinality of $L$
+suffices for this uniform bound. Fixing the positions can improve it,
+as we shall see in Section~\ref{sec:orders}.
+
+\subsection{Tables and internal induction}
+
+Write $w=\omega^{\mathcal V}$. Applications $e\,x$ are partial computations
+on $w$. Generate the graphs for combinators, pairing, projections and numerical
+tests by internally finite stages. Successive stages use bounded tests on earlier
+graphs. Induction gives uniqueness. Collection and union give the graph,
+which agrees across domains by uniqueness of finite histories. In particular
+\[
+ \mathsf S\,a\,b\,x\downarrow z\quad\Longleftrightarrow\quad
+ \exists u,v\ (a\,x\downarrow u\ \land\ b\,x\downarrow v\ \land\ u\,v\downarrow z).
+\]
+From a successful application the left-to-right implication recovers
+the body computation under abstraction.\code{upper-machine} Paired environments,
+bracket abstraction and delayed self-application give programs independent
+of the tables used to prove termination. Function quantifiers below
+range over program codes.
+
+A table assigns each valid type code $A$ a partial equivalence relation
+(PER) on $w$, written $x\sim_A y$. Valid codes are equivalent when their PERs agree.
+A dependent product requires equivalent fibre codes over related inputs.
+It relates programs whose applications to every such pair converge to
+related results. Sums compare first and then second components. Identity
+has sole representative $0$ when the endpoints are related and none otherwise.
+All facts, including the auxiliary relations below, are coded by numbers.
+Starting with seed $B$, form
+\begin{equation}\label{upper-run}
+ T_\alpha=B\cup\bigcup_{\xi<\alpha}\Delta(T_\xi).
+\end{equation}
+For an unassigned type code satisfying its formation and PER tests, $\Delta$
+enters the entire PER at once. Assigned codes are left unchanged. Thus
+tables increase even with negative tests, and each assigned PER is permanent.
+Each auxiliary clause adds its conclusions using only the preceding table.
+
+No external well-foundedness of the internal ordinals is assumed.
+A history records additions by ordinal and number.
+A bounded formula checks every possible
+entry, including absences. Set induction gives compatible unique histories,
+collecting verified shorter ones and taking their union before adding a row.
+Thus for a seed in an admissible $D$ all stages below
+$\theta_D=D\cap\mathrm{Ord}^{\mathcal V}$ exist there. The table at
+$\theta_D$ exists in any larger admissible domain containing $D$.\code{upper-export}
+Let $H(x,T_\xi)$ be bounded given the history, with parameters in $D$.
+If each $x\in w$ passes at some $\xi<\theta_D$, collect the ordinals
+with their histories in $D$. Their common strict bound below
+$\theta_D$ works simultaneously for persistent tests. For products and
+sums we first fix the PER of the domain and then bound the fibre codes over related pairs.
+Start level zero empty. Seed each subsequent level with the preceding
+table and a fresh universe code relating exactly its equivalent types.
+
+For signature parameters $(u,I,O)$, $u$ classifies field domains, $I$ is
+the index type and $O$ the output family. The auxiliary relation on signatures
+matches $\iota$ by index and output, $\sigma$ by equivalent domains and
+related continuations on related arguments. For $\delta$ also match the
+index maps $J,J'$ and compare continuations on all program pairs satisfying
+\[
+ \forall x,y\ \bigl(x\sim_A y\ \Longrightarrow\ f\,x\sim_{O(Jx)}g\,y\bigr).
+\]
+Here and below comparisons require convergence. Once the parameter tests
+are available, collection over pairs bounds all earlier continuation facts.
+This gives closure at an admissible cut. Induction on generation gives
+symmetry, transitivity and invariance under equivalent parameters, inserting
+a self-related argument at the middle signature. It also proves the fold
+laws by applying the corresponding branch to the matched fields and recursive
+results. For inherited facts use their generating histories. These inductions
+use bounded predicates on numbers with the internal tables as parameters,
+even for nonstandard stages. At $s\leq h-2$, collect the index and output codes
+before a smaller admissible cut of $D_s$ (the field universe is in the
+seed since $i<s$). The next stage can assign the signature type its PER.
+
+\subsection{Which data families require reflection?}
+
+\paragraph{Simultaneous generation.}
+For each key consisting of the mode, $I$ and root signature $r$, generate
+reached tails, pairs of field tuples at a tail $t$ ending at $z$ (relation
+$P_t^z$), and node pairs (relation $N_z$). Omitting $O$ allows
+generation before the output family can be interpreted.
+Start reachability at $r$. An end with index related to $z$ accepts the
+terminal tuple (unit, with an additional equality witness in the indexed
+case). At an ordinary field prepend related values $x,y$ and continue at
+the left branch $B(x)$. At a recursive field prepend $f,g$ subject to
+\[
+ \forall x,y\ \bigl(x\sim_A y\ \Longrightarrow\ N_{Jx}(f\,x,g\,y)\bigr),
+ \qquad t_{\mathrm{next}}=B(\lambda x.\,\mathsf{dec}_r(f\,x)),
+\]
+where $\mathsf{dec}_r$ follows the fields to the output. Pass this
+delayed computation to $B$.
+Field steps require a valid domain and propagate reachability. Tuple
+generation uses the pair at the next tail without testing reachability.
+Put $P_r^z$ into $N_z$ and close the latter under
+symmetry, transitivity and transport of the index. These numerical rules
+run for all keys, even before the signature has any typing derivation. Collection as above gives closure at admissible cuts.
+
+In a generated closed table assume valid parameters and a self-related
+signature $r$. Simultaneous induction shows that reached tails are typed
+and that tuples compared at related typed tails and nodes compared at the
+root decode to related outputs. Earlier node comparisons supply the
+functions for $\delta$. Transitivity uses the intermediate output.
+
+For related roots in one mode with equivalent index types,
+generation induction in either direction transfers comparisons
+between keys at related tails. Decoding relates the continuations. Even for one key
+this identifies tuple relations at related tails. Thus signature
+induction gives a PER respecting the index, including when composing
+pairs selecting different tails. Hence $P_r^z$ satisfies the extra
+node rules. Generation induction gives $N_z\subseteq P_r^z$ and the
+root rule gives the converse. Fold $E$ compares these tuples.
+Introduction returns its tuple and $F$ computes the output.
+
+The carrier may be assigned from a closed cut when $I$ and every domain
+requested by a reached field are already valid there. Call this condition
+sufficiency.\code{upper-issue} Its node PER cannot grow later. For the reverse
+inclusion induct on later generation, transferring tuples at tails reached
+in the earlier table. Domain tests there are fixed, recursive node premises
+transfer by induction, and the next tail is again reached there.
+For elimination induct simultaneously on node and tuple comparisons.
+The method receives the tuple and the $H$-witness computed by a traversal.
+The traversal returns unit at an end, skips an ordinary field and pairs child
+hypotheses with the remaining ones at a recursive field. Earlier node
+premises justify the child calls. Comparing also with the traversal
+given by the mapping fold $M$ validates the judgemental equation
+by relating the two results in the motive fibre.\code{upper-computation}
+This proof can use a larger internal table containing the motive values.
+
+\paragraph{Finding a sufficient cut.}
+At $d\leq h-2$ use \eqref{upper-run} up to $\theta_{D_d}$.
+Typedness in the larger table ensures that every actual request is a
+code of level $i$. We need sufficiency strictly earlier to assign the
+carrier at level $d$. Admissible cuts are cofinal by $\I$, taking the
+seed and any prescribed ordinal as parameters.
+
+If $i<d$, collect over the already fixed small universe, bounding all its
+codes and $I$ together. For $j\leq d$ we can freeze $I$ and all output fibres at
+an earlier stage by collection. Alongside the run generate extra reachable
+tails allowing \emph{any} related output functions at a recursive field.
+They remain typed, so every domain they request eventually appears.
+From each stage a later one contains all domains requested so far, by
+collection over this internal relation.\code{upper-spread}
+Below $\theta_{D_d}$ collect in $D_d$ verified increasing chains
+starting beyond the parameters, for every internal finite length.
+Include prefixes. The internal supremum of the minimum endpoints
+$b_n$ exists by bounded separation. Include an ordinal if for some
+length it lies below every recorded endpoint of that length.
+The penultimate stage at a minimum
+for $n+1$ is at least $b_n$, so $b_{n+1}>b_n$ and $b_{n+1}$ meets
+all requests through $b_n$. At the limit each further field step was
+already possible. Since decoded functions qualify, induction includes
+all actually reached tails. Take a later admissible cut.
+
+For $i=d<j$ the output table may be unavailable inside $D_d$.
+Write $V_\beta$ for the valid codes and $Q_\alpha$ for the requested
+domains at the indicated stages. We show that $D_d$ satisfies
+\begin{equation}\label{upper-reflection}
+ \forall\alpha\ \exists\beta\quad \{I\}\cup Q_\alpha\subseteq V_\beta .
+\end{equation}
+Quantify over ordinals, supplying both histories existentially for
+a bounded test. Externally compare stage $\alpha$ with $T_{\theta_{D_d}}$.
+If $\alpha$ lacks a final fact $z$, for each domain code $A$ request
+a history containing
+$z$ and a valid $I$, requiring that if $A$ is requested there, $A$ is valid.
+If $A$ ever becomes valid, wait until then. Otherwise $A$ is never requested.
+All replies extend beyond $\alpha$ and retain its requests.
+Bounded collection gives a common bound.
+If no fact is missing take $\beta=\alpha$.\code{upper-requests}
+Reflect \eqref{upper-reflection} with the seed and numerical parameters
+to an admissible member by $\M$. Only the two histories enter the test.
+Neither the final table nor the choice of $z$ is needed as a parameter.
+The histories agree by bounded verification.
+Every tail reached at its height appeared earlier, so the reflected
+assertion gives sufficiency there.
+
+\subsection{The last universe and the exceptional case}
+
+For level $h-1$ use a single seeded run at the heights of $B_n$ and
+$B_\infty$, giving $S_n$ and an internal working table $T$.
+The universe classifies the external union $S=\bigcup_n S_n$.
+For products and sums \eqref{upper-cover} bounds all fibres at one
+$S_n$ after fixing the domain. Likewise the parameters of a signature
+fit together, including the types classified by its field universe
+and the outputs over related indices. Its type can be assigned in
+$S_{n+1}$ and read in $T$. For data at $d=h-1$ necessarily $i<d$.
+The index and every possible field domain fit in one $S_n$, so typedness
+in $T$ gives sufficiency there and assignment in $S_{n+1}$.\code{upper-union}
+Even a motive at level $h-1$ takes values in $S$, so $T$ sees the PERs
+used in the elimination induction. Open signatures are handled separately
+at each pair of related environments.
+
+At $(2,0)$ there is no prefix. Inspection of the required formation
+derivations is crucial.\code{upper-dependencies} Here $i=0$.
+Introduction and the decoding equation require the extension fold at
+$d+1$. Elimination and its equation also require the hypotheses fold at
+$d\vee((i\vee\ell)+1)$. Consequently these uses force $d=0$ and data
+elimination forces $\ell=0$. Absence of effective levels then forces
+$j=0$ for these data. The remaining indexed families with $k=1$ may be
+interpreted by the empty identity type between distinct booleans, with
+vacuous decoding. The goal is unchanged since its data are small.
+Signature folds at level one still have to work.
+
+Take $S_n$ from the empty seed and again form $S$. For each $n$ separately
+run above $S_n$, adding $U_0$ classifying $S_n$, up to the height of
+$B_{n+1}$, giving $T_n$. These tables need not extend one another.
+Externally add $U_0$ classifying $S$ and generate signatures and ordinary
+types to closure, keeping node facts fixed. No earlier signature facts
+based on this fresh universe are inherited, so external induction on the rules generating
+the relation proves the signature folds.
+
+For related signatures with small index and outputs fix these parameters
+in $S_c$ by \eqref{upper-cover}. Starting from the empty relation,
+at step $r+1$ apply one signature step in $T_{c+r}$. The field universe
+grows while admitted domains, index and output fibres retain their PERs.
+Thus the approximations increase. For fixed recursive domain and index
+maps the $\delta$ test on output functions is now fixed and definable.
+Apply \eqref{upper-cover} to these pairs, or related arguments for
+$\sigma$, bounding all continuation premises. The union is closed.
+External induction on the rules generating the relation puts the pair
+in some approximation.
+Induction on the approximation puts it in every sufficiently late
+$T_n$.\code{upper-late}
+
+Now $S_n$ suffices for both keys since the local $U_0$ classifies every
+reached domain. Both carriers enter $S_{n+1}$. For $k>n$ their PERs in
+$S_k$ determine node comparisons in $T_k$ by the carrier identity.
+Taking the union over these $k$ gives the same comparisons in $S$.
+Bound small motive values by \eqref{upper-cover}, over related nodes
+then related indices. One table suffices for the method,
+both traversals and elimination induction.\code{upper-selection}
+
+\subsection{Returning to the sentence}
+
+In the general case add the universe classifying $S$ to $T$.
+Continue both constructions externally with type formation in the underlying type theory,
+leaving auxiliary facts fixed. Iteration with unions at limits stabilises
+since entries only accumulate in a set. Repeat with fresh universes up
+to the finite height required by the remaining rules. Transfer the \emph{closed}
+primitive declarations and universally abstracted equations
+by permanence of assigned PERs and independence of program
+evaluation.\code{upper-lifting} This requires only the empty environment.
+
+Induct on both derivations in the enlarged interpretation, evaluating
+open terms in related environments. The two empty environments are
+coded by zero. To extend a related pair, require that the next type
+give the same PER on both sides and that it relate the new entries.
+At $(2,0)$ the transfer of closed rules covers the unchanged declarations and
+all permitted primitive equations. For each of the two remaining
+declarations, the induction hypothesis for formation of its closed
+type supplies the dependent product codes. After four arguments
+the family returns the code of $\Id_{\mathbf2}(\mathsf t,\mathsf f)$,
+and the decoder returns a constant program on this empty type.
+No permitted equation mentions either replacement. In the
+constant-substitution rule the substitution premise gives a
+convergent map on related environments, and the constant has
+the same value in the resulting environment.
+Substitution acts by composition, conversion by equality of PERs
+and judgemental equality by related convergent results.
+
+Formation in $U_0$ puts $\Acc(q)$ in the first table. The value of the witness is still related to itself by this PER.\code{upper-descent} At $(2,0)$ only the
+target need retain its interpretation under the change of primitive
+programs. Keep the witness value and
+pass from a cut containing the product to a later one also containing
+the number interpretation.
+Internally every number has a representative. Zero is $(0,0)$ and a
+successor is $(1,(g,0))$ with $g\,0$ representing its predecessor.
+Comparison identifies exactly representatives of the same number.
+Induction on the program, using internal numerical induction for recursion,
+gives the graph of $q$ on all such inputs. In the recursion case the
+induction statement covers every representative of the given internal number.
+
+In $\mathcal V$ take a progressive set $X\subseteq w$. Even if the smaller
+domains lack $X$, generation induction on nodes and tuples in $\mathcal V$
+puts every represented accessibility index in $X$.
+For each $q(y,x)=0$ a representative of $y$ paired with
+the equality witness $0$ supplies a recursive argument. Its earlier node
+gives $y\in X$. Progressiveness gives membership for $x$, preserved
+by the terminal index comparison. Applying the product inhabitant
+to every representative now gives $\WF(q)$, including at nonstandard numbers. This pure sentence
+holds in the original model. First-order completeness proves
+Lemma~\ref{upper-bound}.

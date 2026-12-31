@@ -1,43 +1,92 @@
-# Indexed induction-recursion
+# The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels
 
-This working draft proves equiconsistency and equality of proof-theoretic ordinals. It compares a formal calculus of indexed induction-recursion with a set theory built from externally finite chains of recursively Mahlo domains. The Lean project is self-contained apart from Lean's standard library.
+一般索引归纳递归的证明论强度：按宇宙层级的精确分类
 
-## Build
+[Peter Zhang](https://orcid.org/0009-0004-3750-8729) · Bedrock Institute
 
-Use the Lean toolchain pinned in `lean-toolchain` and run
+General indexed induction–recursion with countably many universes has the same proof-theoretic ordinal as Kripke–Platek set theory extended by arbitrarily long finite membership chains of recursively Mahlo sets. We take KP with Infinity and add one axiom for each finite chain length. We classify finite fragments by two bounds on the same derivation and compare provable well-foundedness for each binary primitive recursive program. The comparison also applies to programs whose zero relation is not a well-order.
+
+[English manuscript](paper/iir.en.tex) · [中文稿](paper/iir.zh.tex) · [English supplement](paper/supplement.en.tex) · [中文技术补充](paper/supplement.zh.tex) · [Proof references](tools/locations.tsv) · [Axiom audit](tools/expected.tsv)
+
+## The classification
+
+Take a finite derivation. A bound $h$ on its height means that each universe introduction and each substitution rule for a universe has index less than $h$. A data level is *effective* when a data rule used at level $d$ allows its family of recursive arguments to be indexed by a type at level $d$ and its output type to lie in a higher universe. Count distinct levels, including those in the derivations of premises and equations. Let the bound on this count be $b$.
+
+Write $A$, $I$ and $M$ for admissible, recursively inaccessible and recursively Mahlo domains. A word describes a membership chain of transitive domains. For $h\geq 2$ put $a=\min(b,h-1)$. The set theory corresponding to the two bounds is the external union over $n$ of KP with a chain
+
+$$ M^a I^{h-1-a} A^n.$$
+
+At $(h,b)=(2,0)$ the chain is just $A^n$. No closed program test is derivable below height two. The [precise conventions](paper/calculus.en.tex) include the formation of the type being inhabited.
+
+| Height | No effective levels | At most one | Unrestricted |
+|:---:|:---:|:---:|:---:|
+| 2 | $A^n$ | $MA^n$ | $MA^n$ |
+| 3 | $I^2 A^n$ | $MIA^n$ | $M^2 A^n$ |
+| 4 | $I^3 A^n$ | $MI^2 A^n$ | $M^3 A^n$ |
+
+For heights at least two, the proof-theoretic ordinals are ordered strictly by $(a,h)$ in lexicographic order. With neither bound, the reference is KP with a chain of $m$ recursively Mahlo domains for each **externally** specified finite $m$. This imposes no axiom asserting the existence of a single sequence indexed by the natural numbers of a model.
+
+## Where to start
+
+- [Finite universes](IIR/Spectrum/Calibration.lean) gives the two-parameter program comparison and the ordinal equality. [Strict comparison](IIR/Spectrum/UnrestrictedHeight.lean) identifies the implication order of the tests.
+- [Full General IIR](IIR/Results/Theorems.lean) proves `GeneralIIR.sameCode`, `exactOrdinal`, `finiteSupremum` and `equiconsistency`. For a single program $q$, the two tests are closed accessibility and induction along the same relation $q(y,x)=0$. The ordinal comparison takes the supremum over actual strict well-orders.
+- [Set-theoretic reference](IIR/External.lean) and [finite tests](IIR/Calibration/FixedTables.lean) specify the domains without mentioning the type theory. The [technical supplement](paper/tests.en.tex) gives the calibration.
+- [Reading the results](paper/verification.en.tex) separates the object derivations, classical reasoning in Lean, and the mathematical comparison of presentations. The [direct lower bound](paper/direct.en.tex) does not use `Classical.choice`. The finite classification uses completeness.
+
+The [type-theoretic specification](paper/calculus.en.tex) follows [Kovács](https://doi.org/10.1145/3776685). See the [rule comparison](paper/concordance.en.tex) for the treatment of explicit substitutions, judgemental equations, and the ordinary and indexed primitives. The claims concern the displayed calculus. The model-height question for the 2006 logical framework of Dybjer and Setzer, a strength classification of all of Agda, and a reduction in primitive recursive arithmetic are outside these results.
+
+## Statements for Palomar
+
+The [statement file](Challenge.lean) imports only `Std`. The [solution](Solution.lean) imports the formal development. Both use the same program, taking the predecessor as the first input. The [configuration](comparator.json) selects five theorems in `LevelTests`. Each is proved without adding an axiom to the project.
+
+| Theorem | What the reader can check |
+|---|---|
+| `classification` | A closed derivation meeting both bounds exists exactly when induction holds in every extensional model of the corresponding set theory. Both tests fail below height two. |
+| `unbounded` | An unrestricted closed derivation exists exactly when induction holds in every extensional model of KP with recursively Mahlo chains of every externally specified finite length. |
+| `inclusion` | For heights at least two, inclusion of the sets of accepted programs is lexicographic, first by the capped number of effective levels and then by height. |
+| `shape` | For any accepted program let $b$ be the least effective-level bound and $s$ the least height at that bound. The allowed pairs are those above $(b,s)$ or $(b+1,b+2)$, in the order (count, height). |
+| `separation` | Every feasible pair of minima is realised in the model test by a primitive recursive strict well-order on the standard natural numbers. This statement mentions neither syntax assignment. Its proof uses the classification for the specified presentation. |
+
+Here “above” includes equality in both coordinates. The set-theoretic test quantifies over models that may be nonstandard. It uses subsets of their number domains represented by sets in those models. The quantifiers over programs and finite chain lengths are external. Soundness and completeness relate the model tests to the proofs of the corresponding sentences. The [ordinal equality](IIR/Results/Theorems.lean) uses the common provability predicate restricted to genuine strict well-orders. The five entries give the program comparisons and their sharpness. Further results, including the ordinal and consistency theorems, have their own Lean statements in the library.
+
+Two definitions in the same configuration specify the calculus and the query. The assignments in [Solution.lean](Solution.lean#L101) are part of the mathematical statement to inspect.
+
+| Field | Value | Role |
+|---|---|---|
+| `LevelTests.tables` | `GeneralIIR.Builder.finished.display` | Types and equations of the primitives in the annotated syntax |
+| `LevelTests.target` | `Annotated.AccAll` | Closed type asserting accessibility at every input |
+
+The two types alone do not characterise these choices uniquely. The statement fixes the derivation rules, the two counts, the model test and the separating examples. For instance the pattern $(0,4)$ requires acceptance at height four with no effective level, and at height two with one, but rules out height three with none. The [identification checks](tools/Statements.lean) also verify the two defining equalities, matching and legality of the tables, formation of every query type, and agreement with the library's finite test. The [paper](paper/verification.en.tex) explains the remaining comparison with the mathematical presentation.
+
+The seven open positions in `Challenge.lean` are intentional. The default build checks the library and `Solution`. Neither imports `Challenge`. The three entries in `permitted_axioms` set the maximum allowance. Each of the five proved theorems uses all three standard axioms. The definitions use only `propext` and `Quot.sound`. The per-entry check below obtains these dependencies from Lean. [Project metadata](formalization.yaml) records scope, prior work, contributor roles and the use of AI.
+
+## Reproduction
+
+Use the Lean version in `lean-toolchain` and Python 3.10 or newer. The Lean development uses only the distribution supplied with Lean. A clean checkout needs the following commands.
 
 ```sh
 lake build
+lake env lean -DwarningAsError=true tools/Declarations.lean
+python3 tools/paper.py
+python3 tools/registry.py
 ```
 
-## Main statements
+Open `online/index.html` locally. Its module pages list every project declaration, together with a line link when Lean records a source range. The audit follows types and values starting at every safe declaration in the project. It rejects project axioms, use of unsafe or partial code in that dependency graph and axioms outside `propext`, `Quot.sound` and `Classical.choice`. The compiler also generates executable versions of some recursive definitions and constructor indices. The audit checks their origin and excludes them from the proof graph.
 
-Open [IIR/Exact.lean](IIR/Exact.lean) in namespace `IIR.Calibration`.
+For [the selected declarations](tools/roots.txt), a second check compares transitive axioms and source locations for the cited declarations with the reviewed tables. The HTML, proof index and source links can be regenerated without contacting a web service.
 
-- `sameCode` relates a closed accessibility term for a binary primitive recursive program to provability of the well-foundedness sentence for that same program.
-- `atFiniteHeight` gives a finite stage for each such derivation.
-- `exactOrdinal` and `finiteSupremum` compare the resulting suprema over provably well-founded primitive recursive linear orders.
+For a separate check run `python3 tools/replay.py`. It exports the selected roots and their proof dependencies and replays the export with the six checkers bundled with the pinned toolchain. To retain the export in a new directory for independent review, use `python3 tools/replay.py --output .lake/review`. Both the ordinary verification and this replay assume a trusted local build environment. An export is evidence for the declarations it includes. The correspondence with the paper depends on inspecting the definitions as well.
 
-The set theory in [IIR/External.lean](IIR/External.lean) is an external union. Its axioms use individually specified finite heights. The comparison does not require a single internal sequence of domains indexed by all natural numbers.
+The CI job also runs `python3 tools/registry.py --exports .lake/comparison`. This builds the isolated statement file and runs the statement and axiom checks in Lean's `Lake.Check` on fresh exports. Warnings for the seven open entries in the statement file are expected. Use a fresh directory for the two exports.
 
-## Equiconsistency
+On Linux with bubblewrap and a working user namespace, run `python3 tools/registry.py --compare` to run the sandboxed Comparator with NanoDa and con-ron in addition to Lean. The checker configuration is temporary. The submission file has no checker commands. See the [verification note](VERIFICATION.md) for the scope and limitations of the local checks.
 
-[IIR/Equiconsistency.lean](IIR/Equiconsistency.lean) proves the equivalence as a separate statement about the two derivability predicates.
+For both pairs of PDFs run `python3 tools/paper.py --pdf xelatex` after the Lean audit. This requires XeLaTeX with the Chinese language collection, Fandol, fontspec, amsmath, amsthm, geometry, enumitem, fancyvrb, xcolor and hyperref. An offline Tectonic cache with the same files can be used with `--pdf tectonic`. The PDFs link to the local HTML. Preserve the relative paths of `paper/` and `online/` when sharing them. To use a published snapshot, put `\newcommand{\gitref}{COMMIT_SHA}` with its verified full commit hash in a local `paper/gitref.tex` before typesetting.
 
-```lean
-theorem equalCon : (¬Crashes) ↔ Consistent external
-```
+## Authorship and licence
 
-The full name is `IIR.Mahlo.Direct.equalCon`. On the left, no term in the empty context inhabits the identity type between the two Boolean constructors. On the right, the external union has no derivation of the empty sequent.
+Peter Zhang formulated the problem and directed the research. Codex agents developed proofs, wrote the Lean code and manuscript drafts, and carried out separate audits. No independent human referee report is asserted. The repository is distributed under the [Apache License 2.0](LICENSE). The separate Hexagon manuscript is designated for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The proof uses a single test program. The constant-zero program codes the relation in which every element is a predecessor of every element. On the type-theory side, `criterion` equates accessibility for that program with a proof of the Boolean contradiction. On the set-theory side, KP refutes induction for the relation by taking the empty subset. Transferring the well-foundedness sentence for that same code gives both consistency implications.
+## 中文说明
 
-Lean reports `propext` and `Quot.sound` for the implication from IIR consistency to consistency of the external union. The reverse implication uses classical completeness and additionally depends on `Classical.choice`.
-
-## Scope of the formalization
-
-The rule presentation draws on András Kovács, [*Canonicity for Indexed Inductive-Recursive Types*](https://doi.org/10.1145/3776685). This development takes the ordinary and indexed rules of [§§2.1–2.3](https://andraskovacs.github.io/pdfs/ir_canonicity.pdf#page=3) as primitives, with an explicit substitution discipline based on [§4.2](https://andraskovacs.github.io/pdfs/ir_canonicity.pdf#page=13). In particular, indexed signatures have judgmental computation rules even for neutral signatures.
-
-The theorems concern the extrinsically typed judgments defined in this repository. Equivalence with an intrinsically typed syntax remains open. The comparison uses classical mathematics in Lean's metatheory. The two theorem modules print the axioms used by the main results.
-
-This snapshot is for review. The module layout and exposition are provisional.
+主定理同时限制推导使用的宇宙高度和有效数据层的数目，逐程序比较类型论可及性与集合论归纳．固定两个界时，参照理论先给出相应的递归 Mahlo 域和递归不可达域，再允许任意外给有限多个可容许域．最低格 $(2,0)$ 只有可容许域．两个限制都撤去后，得到任意外给有限多个递归 Mahlo 域所对应的公理并．[正文](paper/introduction.zh.tex)说明分类和严格性，[技术补充](paper/concordance.zh.tex)说明规则校准．按上面的命令从干净目录编译，即可重建两语共用的本地声明索引．

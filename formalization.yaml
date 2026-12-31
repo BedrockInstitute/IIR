@@ -1,0 +1,184 @@
+version: "v0.4"
+project:
+  name: "The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels"
+  description: >-
+    We prove that general indexed induction–recursion (IIR) with countably
+    many universes has the same proof-theoretic ordinal as KP extended by
+    arbitrarily long finite membership chains of recursively Mahlo sets.
+    We take KP with Infinity and add one axiom for each finite chain
+    length. We classify the finite fragments by universe height and the
+    number of distinct effective data levels in a single derivation.
+    For each binary primitive recursive program the two sides agree on
+    provable well-foundedness. The five comparison statements use the
+    model formulation, determine the possible pairs of bounds
+    and realise every feasible pair of minima by a strict well-order.
+  authors: ["Peter Zhang"]
+  responsible_maintainers: ["Peter Zhang"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.LO", "cs.LO"]
+  msc2020: ["03F03", "03B38", "03F15", "03B35"]
+sources:
+  - title: "The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels"
+    type: original-proof
+    relationship: other
+    authors: ["Peter Zhang"]
+    note: >-
+      The classification and the two directions of the comparison are
+      presented with their proofs in this development. The accompanying
+      article states the comparison in terms of object-theory derivations.
+      Solution.lean derives the model formulation by soundness and completeness.
+  - title: "Canonicity for Indexed Inductive-Recursive Types"
+    authors: ["András Kovács"]
+    type: article
+    id: "https://doi.org/10.1145/3776685"
+    location: "Proceedings of the ACM on Programming Languages 10 (POPL 2026), article 43, sections 2 and 4.2"
+    relationship: background
+    note: "General IIR with numbered Russell universes. The proof of canonicity is not used as an assumption."
+  - title: "Indexed induction–recursion"
+    authors: ["Peter Dybjer", "Anton Setzer"]
+    type: article
+    id: "https://doi.org/10.1016/j.jlap.2005.07.001"
+    location: "Journal of Logic and Algebraic Programming 66 (2006), 1–49"
+    relationship: background
+    note: "Original IIRD and the separate question about the height of a model."
+  - title: "The strength of some Martin-Löf type theories"
+    authors: ["Edward Griffor", "Michael Rathjen"]
+    type: article
+    id: "https://doi.org/10.1007/BF01278464"
+    location: "Archive for Mathematical Logic 33 (1994), 347–385"
+    relationship: background
+    note: "Comparison of type theories with admissible set theories."
+  - title: "Proof-theoretic analysis of KPM"
+    authors: ["Michael Rathjen"]
+    type: article
+    id: "https://doi.org/10.1007/BF01621475"
+    location: "Archive for Mathematical Logic 30 (1991), 377–403"
+    relationship: background
+    note: "Recursive Mahlo reflection."
+  - title: "The extended predicative Mahlo universe in Martin-Löf type theory"
+    authors: ["Peter Dybjer", "Anton Setzer"]
+    type: article
+    id: "https://doi.org/10.1093/logcom/exad022"
+    location: "Journal of Logic and Computation 34 (2024), 1032–1063"
+    relationship: background
+    note: "Predicative interpretation of the Mahlo universe."
+  - title: "Proof theory and Martin-Löf type theory"
+    authors: ["Anton Setzer"]
+    type: book chapter
+    id: "https://doi.org/10.1007/978-3-7643-8653-5_16"
+    location: "One Hundred Years of Intuitionism (1907–2007), Birkhäuser, 2008, 257–279"
+    relationship: background
+    note: "Historical strength bounds and conjectures."
+related_formalizations:
+  - id: "https://github.com/BedrockInstitute/IIR"
+    relationship: supersedes
+    note: >-
+      The earlier working draft in this same repository compared the full
+      theories. This revision adds the finite classification and the accompanying
+      manuscripts. There is no dependency on the earlier checkout.
+status:
+  scope: >-
+    Five theorems and two definitions are compared. The theorem statements
+    specify the two tests, inclusion, the possible bounds for each
+    accepted program and strict well-orders attaining all feasible
+    pairs of minima. The ordinal equality
+    and the syntactic provability theorems are proved in the library.
+    Counts here cover the proofs, including Solution. The isolated
+    Challenge supplies seven intentional placeholders for comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: LevelTests.classification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: LevelTests.unbounded
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: LevelTests.inclusion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: LevelTests.shape
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+    - declaration: LevelTests.separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: manual
+      tool_setup: "Peter Zhang set the research questions, directed the project and made the publication decisions."
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI GPT-6"]
+      tool_setup: >-
+        Agents developed arguments, wrote Lean proofs, built and tested the
+        project locally, checked sources and drafted the manuscripts. Separate
+        runs examined the definitions and repeated checks.
+      prompting_notes: >-
+        Compare each side on exactly the same primitive recursive program.
+        Track finite bounds on one derivation and audit the interpretation of
+        the formal rules and the transitive axiom dependencies separately.
+  spend_usd: "not tracked"
+  notes: "The human contributor directed research. The formal proofs and manuscript drafts involved extensive AI assistance."
+fidelity:
+  divergences: >-
+    The project uses a presentation with explicit substitutions and derivation
+    trees, giving rules for both ordinary and indexed induction–recursion.
+    The link to the published rule displays is a mathematical identification
+    explained in the article and supplement. The two syntax parameters in
+    Challenge receive concrete values in Solution. Inspect both assignments
+    when identifying the calculus. Neither the model test nor the statement
+    about separating well-orders mentions those parameters. Its proof
+    uses the classification for the specified syntax. The conclusions concern General IIR.
+    They leave open the original IIRD model-height conjecture, an extension
+    to a full proof assistant, and internalisation in primitive recursive arithmetic.
+review:
+  status: agent-reviewed
+  notes: >-
+    Separate agent runs reviewed the statements, the proof dependencies,
+    the relation to the literature and local reproducibility. No external
+    human refereeing is claimed. Machine checks establish the declarations
+    with their stated definitions. Readers should also assess the definitions.
+alignment:
+  namespace: LevelTests
+  statements:
+    - source: "Finite universes"
+      lean: LevelTests.classification
+      module: Solution
+      status: proved
+      note: "A closed derivation meeting both bounds exists exactly when the model test for the corresponding theory succeeds for the same program."
+    - source: "Unrestricted theory"
+      lean: LevelTests.unbounded
+      module: Solution
+      status: proved
+      note: "Dropping the bounds gives the test in all extensional models of KP with a membership chain of recursively Mahlo sets of each externally specified finite length."
+    - source: "Strict comparison"
+      lean: LevelTests.inclusion
+      module: Solution
+      status: proved
+      note: "For heights at least two, inclusion of the sets of accepted programs is lexicographic in the effective-level allowance capped at height minus one, then in the height."
+    - source: "Possible bounds for one program"
+      lean: LevelTests.shape
+      module: Solution
+      status: proved
+      note: "The least effective-level allowance and the least height at that allowance determine all pairs of bounds for an accepted program."
+    - source: "Sharpness"
+      lean: LevelTests.separation
+      module: Solution
+      status: proved
+      note: "Every feasible pair of minima is realised by a primitive recursive strict well-order in the model test. This statement mentions neither syntax parameter."
+acknowledgements: "Lean and its standard library, Lake, Comparator and the independent checkers distributed with Lean."

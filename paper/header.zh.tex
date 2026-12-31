@@ -1,0 +1,97 @@
+\documentclass[zihao=5,a4paper,fontset=none]{ctexart}
+\IfFontExistsTF{STHeitiSC-Medium}
+  {\setCJKmainfont{STSongti-SC-Regular}[BoldFont=STHeitiSC-Medium,ItalicFont=STKaitiSC-Regular]
+   \setCJKsansfont{PingFang SC}
+   \setCJKmonofont{STFangsong}
+   \newCJKfontfamily\papercursive{STKaitiSC-Regular}}
+  {\setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolHei-Bold,ItalicFont=FandolKai-Regular]
+   \setCJKsansfont{FandolHei-Regular}[Extension=.otf,BoldFont=FandolHei-Bold]
+   \setCJKmonofont{FandolFang-Regular}[Extension=.otf]
+   \newCJKfontfamily\papercursive{FandolKai-Regular.otf}}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,fancyvrb,enumitem,xcolor,hyperref}
+\IfFontExistsTF{DejaVu Sans Mono}
+  {\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}
+  {\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]}
+\definecolor{linkblue}{HTML}{2A5189}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+\pagestyle{plain}
+\raggedbottom
+\emergencystretch=3em
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\setlength{\skip\footins}{32pt plus 4pt minus 4pt}
+\renewcommand{\footnoterule}{\kern-3pt{\color{black!20}\hrule width \textwidth height .4pt}\kern 2.6pt}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+
+\newfontfamily\headlatin{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\let\originalref\hyperref
+\renewcommand{\hyperref}[2][]{\originalref[#1]{\mbox{#2}}}
+\xeCJKsetup{RubberPunctSkip=false}
+\xeCJKDeclareCharClass{FullLeft}{"2018, "201C}
+\xeCJKDeclareCharClass{FullRight}{"2019, "201D}
+\ctexset{
+  section={format=\bfseries\headlatin\zihao{-4}\raggedright,
+           beforeskip={24bp plus 4bp minus 2bp},afterskip={10.5bp plus 2bp}},
+  subsection={format=\bfseries\headlatin\zihao{5}\raggedright},
+  paragraph={format=\bfseries\headlatin,indent=2\ccwd,beforeskip={6bp plus 2bp minus 1bp},afterskip=1em}}
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewenvironment{abstract}{\par\noindent{\bfseries 摘要}\hspace{1em}\papercursive\ignorespaces}{\par}
+\setlist[enumerate]{labelindent=2\ccwd,leftmargin=*}
+\setlist[itemize,1]{labelindent=2\ccwd,leftmargin=*}
+\setlist[description]{wide=2\ccwd,labelsep=1em}
+\newtheoremstyle{zh}{6bp plus 2bp minus 1bp}{6bp plus 2bp minus 1bp}{\normalfont}{2\ccwd}{\bfseries}{}{1em}{\thmname{#1}\thmnumber{ #2}\thmnote{\normalfont（#3）}}
+\theoremstyle{zh}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\newtheorem{proposition}{命题}
+\newtheorem*{definition*}{定义}
+\newtheorem*{remark*}{注}
+\makeatletter
+\renewcommand{\@maketitle}{\newpage\null\vskip 1.5em
+  \begin{center}
+  {\bfseries\headlatin\zihao{2}\@title\par}\vskip 1.2em
+  {\papercursive\zihao{4}\@author\par}\vskip .6em
+  {\zihao{5}\@date\par}
+  \end{center}\vskip 1.2em}
+\renewcommand{\@makefntext}[1]{\noindent\zihao{-5}\hangindent=.9em\hangafter=1\color{black!65}%
+  \makebox[.9em][l]{\@makefnmark}#1}
+\renewenvironment{proof}[1][\proofname]
+  {\par\pushQED{\qed}\normalfont\topsep=6bp plus 2bp minus 1bp\relax
+   \trivlist\item[\hskip\labelsep\hskip2\ccwd\bfseries #1\hspace{\dimexpr1em-\labelsep\relax}]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+
+\newcommand{\GI}{\mathsf{GIIR}}
+\newcommand{\Acc}{\mathsf{AccAll}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\KP}{\mathrm{KP}}
+\newcommand{\KPM}{\mathrm{KPM}}
+\newcommand{\Th}{\mathcal{T}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Id}{\mathsf{Id}}
+\newcommand{\sig}{\mathsf{Sig}}
+\newcommand{\front}{J_{\mathrm{in}}}
+\newcommand{\den}[1]{\llbracket #1\rrbracket}
+\newcommand{\type}{\operatorname{ot}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\GIheight}[1]{\GI_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\code}[1]{\ifcsname proof:#1\endcsname
+  \ifhmode\unskip\nobreak\hspace{.28em}\else\leavevmode\fi\csname proof:#1\endcsname
+  \else\errmessage{Unknown theorem key #1}\fi}
+\IfFileExists{gitref.tex}{\input{gitref.tex}}{}
+\newcommand{\proofsource}[3]{%
+  \expandafter\def\csname proof:#1\endcsname{%
+  \ifdefined\gitref
+    \href{https://github.com/BedrockInstitute/IIR/blob/\gitref/#2\#L#3}{\textup{\footnotesize[Lean]}}%
+  \else
+    \href{../online/source/#2.html\#L#3}{\textup{\footnotesize[Lean]}}%
+  \fi}}
+\input{codelinks.tex}

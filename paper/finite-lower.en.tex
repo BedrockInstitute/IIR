@@ -1,0 +1,173 @@
+\section{Finite levels. Five details of the realisation}\label{detail-lower}
+
+We use the notation and hypotheses of the fixed-height lower bound in the main paper. The first two arguments are about open terms. The third distinguishes choosing a domain for one parameter from closing a domain under a total relation. The fourth explains the change of language at constant height. The last records which equalities have to hold in the initial case.
+
+\subsection{Trees and open judgements at the highest available level}\label{detail-lower-trees}
+
+Work with sections, typed terms commuting judgementally with the specified substitutions. Substituting directly into the universe typing a codomain at the top could require $U_h:U_{h+1}$. We can check substitution for application there as follows.
+
+Explicitly, with $p$ the projection and $v$ the last variable, write $u=f[p]\,v$. By $\eta$ and $\beta$ we may use $u[(1,t)]$ for $f\,t$. Compare the two substitutions into $u$ using
+\[
+ (1,t)\sigma\equiv(\sigma,t[\sigma])
+ \equiv (\sigma p,v)(1,t[\sigma]).
+\]
+At each composite convert the codomain along its given substitution equation. This uses only the existing typing of the codomain in the extended context.\code{lower-application}
+
+At $i+2\le h$ trivial output in $U_i$ gives ordinary $W$-trees. Outside $(2,0)$ we also obtain trees for $A:U_j$, $B:A\to U_j$ with $1\le j<h$, even $j=h-1$. Families here require no self-inclusion of $U_j$.\code{lower-tree}
+
+Take $S=\sig_0(A,B)$. Signature elimination exposes at $\delta(d,e,f)$ the data
+\[
+ d:U_0,\qquad e:d\to A,\qquad
+ f:L\to S,\quad L=\prod_{r:d} B(e r).
+\]
+At other tags take empty $d$ and constant continuation to the same signature. Pair each signature with a certificate giving $\sum_{r:d}(B(e r)\to L)$ at every finite path endpoint. A path is a stream $s:N\to S$ with initial identity and a length $n$, giving below $n$ a branch and an identity with the next term. Length zero reads the root. Prefixing an edge restricts the certificate to a child. To construct a node at $a$ take $d=\mathbf1_0$, $e$ constant at $a$, and $f$ selecting a child by evaluation at $\star_0$. At length zero send $b$ to the constant function at $b$, at successor length use the child's certificate on the tail. A path starting at a child carries a path from that child to the initial stream entry. On prefixing, use that very proof on the new first edge and reflexivity for the new initial entry. Removing the edge returns the proof as well as the tail. The zero test and transport along the small reconstruction identity of a number implement this split. On a prefixed path the projections compute, and function $\eta$ restores the open certificate.
+
+For $x=(s,v)$ the root of $v$ selects $r:d$ and $g:B(e r)\to L$. Write $a_x=e r$ and let $x_b$ have signature $f(g b)$ and the restricted certificate. For any representable family $P$ we use the step
+\[
+ \prod_x\Big(\big(\prod_{b:B(a_x)}P(x_b)\big)\to P(x)\Big).
+\]
+Indeed fold on $s$ with motive $\prod_v P(s,v)$, taking $v$ over certificates. The other tags cannot supply $r$. At a recursive tag apply the hypothesis at $g b$ to the restricted certificate. This works at every $x$, including a variable. Iteration with a given operation on the label, children and recursive values computes judgementally on constructed nodes. Its value on the reconstruction of $x$ agrees with its value on $x$ by internal identity. Apply the displayed induction to this identity and use the two computation equations in the recursive case. No identity between $x$ and its reconstruction is required.
+
+To eliminate $\Id_{\mathbf2}(\mathsf t,\mathsf f)$ into $D$, take a low carrier decoding into $D$, by one recursive field returning its decoded value. At height two with level zero effective take the ordinary signature
+$\delta(\mathbf1_0,\lambda v.\,\iota(v(\star_0)))$ with carrier $Y:U_0$.
+Transport $\star_0$ along the given identity in the Boolean family with
+values $\mathbf1_0,Y$, then apply the decoder.\code{lower-paid} At $h\ge3$ use $I=\mathbf1_1$, constant output type $D$ and signature
+\[
+ \delta(\mathbf1_0,\lambda u.\star_1,
+               \lambda v.\iota(\star_1,v(\star_0))).
+\]
+For the resulting fibre $Y:U_1$ take the Boolean family with values $\mathbf1_1,Y$. The case distinction returning elements of $U_1$ needs level two. Transport $\star_1$ to $Y$ and apply the decoder. The field level is zero and the data level one, so this use is not effective.\code{lower-empty}
+
+\subsection{Projections and simultaneous replies}
+
+Use the order on questions of the main paper. In the hypothesis of the lemma below, first fix a projection $E\to D$, then choose an extension $F\to E$ and a list. The same list must work for every subsequent projection to $F$. A return is required only for the extension which supplies that list.
+
+\begin{lemma}[Simultaneous replies]\label{detail-lower-replies}
+Let $(H_u,f_u)_{u:J}$ be a typed family of conditions and guard questions over $D$, with $J:U_i$. Suppose that after every substitution, for each $u:J$ and each projection $E\to D$, there are an extension $F\to E$ with return and a list $L$ such that $H_u\land\operatorname{Ref}(f_u,L)$ implies stopping on every projection to $F$. Then one extension of $D$ with return and one list work for all $u$, including any $u$ supplied after further substitutions, with the same universal test. The outer reading respects denial and products of these widths.
+\end{lemma}
+\begin{proof}
+Take the task, the field over $D$, its projection and the evidence that these are valid as generic variables. The hypothesis supplies terms for the next extension, its return and its reply in this context. Substitution gives the transition at every actual stage. This use of the hypothesis is stronger than separately knowing how to answer each closed task.
+
+Iterate on strings of tasks, starting with $D$, and sum the lists over strings and next tasks. The strings are small although the field records are one level higher. At an effective level use a recursive field carrying the previous record. At a positive level outside the chosen initial segment encode the small iteration tree by the preceding signature construction at $j=i$, recording each original node with its children as a label. Its fold can return the large result by the constructor equations. At ordinary zero use elimination into level one, available since $h\ge3$.\code{lower-iterate}
+
+Take pairs of a stage and a point of its field. Advance requires a compatible projection of stages taking the later point above the earlier one. Use the empty stage for return. Impose covers requiring each task to be reached, and, for every stage point and cover, either denial of reaching that point or a projection witnessing both reach and a hit. Appending the task with its return proves the first cover. Once a point is reached, pulling its cover across the witnessing projection proves the second.
+
+On a subsequent test use the first cover. Given a witness to the first cover, pair each test point with points of the reached stage related to it by a witnessing projection, up to mutual advance. In detail, give a pair the stopping condition of its test coordinate. After an advance there, compose the old witnessing projection with the new comparison of stages. The image of the new point gives an advancing second coordinate. Hence denial commutes with pullback along the first projection, in one direction by monotonicity and in the other by this lifting and reflection of stopping. Induction on the guard gives the same conclusion for fresh readings along this map. The two routes back to $D$ agree up to mutual advance. For a prescribed cover on the second coordinate, denial of all later hits rules out the hit alternative of the second requirement, while the currently witnessed reach rules out its denial. Hence these covers can be registered on the pairs. Now restrict refusal to the designated sublist and apply the reply along this second projection. Use density of the first cover to discharge the initial choice of a hit.
+
+Suppose a guard is denied externally but follows under $H$ from refusal of a list. Register the refusal, add it to $H$ and invoke the denial. Join the reply to the original list. At a further test, refusal of the joined list implies the freshly evaluated old refusal. By registration this gives double denial of the refusal as pulled back from the field where it was added to $H$. Whenever that pullback actually holds, the second part of the joined list gives stopping. This gives stopping by the double denial. All these implications hold after arbitrary further substitution and advance.
+
+If both a guard and its coded negative are denied, register and impose the guard. Refusing the resulting reply yields its negative, to which the preceding argument applies. Conversely incompatible hits stop with the empty list. This proves the negation law. For a forced guard enlarge $f$ by disjoining that guard at every candidate. A local witness stops the enlarged position by a singleton reply, so forcing gives the reply property for the enlargement. Combine such replies for the factors of a product. Refusal of $f$ on the joint list entails every factor by stability. Removing denial as above gives the product. Specialisation gives the converse.
+\end{proof}
+
+\subsection{The list as a member of the reflected domain}
+
+Let $f$ be the question at the old point and $P(y,x)$ the bounded matrix under consideration. The new question is $Q_x(y)=f(y)\lor\ulcorner P(y,x)\urcorner$. When collecting over children we first weaken $P$ by the disjunct denying visibility.
+
+\paragraph{Effective levels $i<a$.}
+To verify the reflection test for $\M$, fix parameters and totality for its bounded matrix $P$. After an arbitrary projection build a small address type $W$ decoding widths, candidates, guards and fields over the current field. Use their product as output in $U_{i+1}$, filling unused components by defaults. A finite set of commands compiles to one signature. Choice uses Boolean arguments, small arguments use $\sigma$, a previous decoding or a family of them uses $\delta$ of unit or specified small width, and the result uses $\iota$. Each command is closed under execution by the decoding equation. For a family abstract the address obtained at its generic index and use product $\eta$.\code{lower-closure}
+
+Include parameters, children and their guards, the elementary set operations above, list names, dependent sums, strings and the guard operations for the finitely many matrices. Include two further instructions. The instruction for a reply uses the enlarged question with the \emph{current} $f$. First take a previous address for the field and one for the input. In this extended context the types of maps, witnesses of preservation and return maps between given decoded fields are small. Use the response at the generic valid map. The output stores the chosen extension and list. At a generic index of that list another instruction returns its entry. Thus all entries refer to the same list. No enumeration of all large fields, or advance selection of witnesses for all future questions, is involved. For a decoded family of stages register the simultaneous field given cover and projection evidence. A map and its evidence are small once both fields are decoded. Hence the instructions apply to the very projections and inputs arising later.
+
+Keep intrinsic and external indices distinct. Internally the name of a list is required only when its width has a decoding and its entries have an address family. For collection this follows from the decoded arity of the input, the width of each registered reply and closure under indexed sums. The simultaneous field uses strings of that same small task type. In the cover argument one also needs the decoded sum of triples of a point, evidence of the condition and a cover hit. These are precisely data to be included in the commands. At the end, from outside this construction, the whole $W:U_i$ can index a name. The construction never requires a code in $W$ decoding to $W$.
+
+Repeat the construction internally using addressed fields, actual maps and candidates indexed by $W$. Its stopping test is small. When a reply is tested only on its extension, first register its refusal there, with the same points and the identity return. On a subsequent test, fresh refusal then gives double denial of the pulled back refusal. Since the condition persists, the single test suffices to conclude stopping.
+
+The anchor carries each required old cover $U$. Indeed if every later anchor hit stops, combine those replies over the registered triples consisting of a point, evidence of the condition and a projected hit of $U$. For each triple take the projected point as anchor and the upward cone as condition. Under refusal of the joint list any hit now stops, so the cover gives stopping. The same argument for atomic hits identifies the internal guard reading with the projected one.
+
+List the decoded candidates as $z$. The internal collection argument now gives bounds in $z$. Moreover under the old condition each registered $x$ has a stable $Q_x$-answer in $z$, since denying all of them refutes the registered reply list after any actual projection. Register the guards for these two assertions on the internal field. Here we may use $W$ as the whole width without an address for $W$. Under refusal of $f$ on $z$ the second assertion gives precisely totality in $z$. The first supplies internal collection. Closure gives the other tests and transitivity. Denial of every such witness would therefore stop the original position by the removal argument.\code{lower-reflect}
+
+For the recursive Mahlo step the tests used here are infinity, the seven sentences and reflection for the single universal matrix with those seven sentences in the reflected domain. The collection instance among the seven is obtained by the preceding collection argument with its own matrix.
+
+\paragraph{Levels $a\le i\le h-2$.}
+Here $\I$ asks only for an admissible domain containing a given name $x$. Fix the field \emph{after} receiving $x$. List all subtree addresses of $x$ by adjoining a root to the sum of the children's lists. Register the guards there. Take as basic widths the child arities, the address and guard indices, numbers and elementary finite types, positions, advance proofs, indices and hits of covers, and values of these guards at positions. These form one small indexed family $A_l$.
+
+Ordinary trees generate codes with decodings
+\[
+ |\operatorname{leaf}(l)|=A_l,\qquad
+ |\operatorname{node}(l,g)|=\sum_{u:A_l}|g(u)|.
+\]
+For decoding the width codes the target is $U_i:U_{i+1}$. At positive $i$ use the same change of tree as for the strings of tasks. The ordinary recursion into the tree at $j=i$ has result level $i$. Its labels retain the original label and the original family of children. Signature elimination at level $i+1$ now receives these data and the decoded results, so both displayed equations compute on constructors. At ordinary zero use the spare level, as for task strings.
+
+These cover dependent sums over \emph{decoded} widths. At a leaf use a node. At a node recurse on each child and reassociate the sums. The resulting map has a section up to internal identity, enough to restrict refusals by transport.\code{lower-width} Form small guard trees over the registered atoms and small name trees over these guards, using decoded widths. Expansion into $C$ preserves both matches by induction and includes $x$ up to equality. For the first inclusion, the subtree address of a child gives its old arity and its guard indices. Rebuild from the children, using the leaf codes for those arities and the atomic codes for those guards. Induction matches each visible original child with the rebuilt one and conversely. The match witnesses persist at every substitution. To compare two expansions, induct on the first small tree with the second one arbitrary. The two directions of matching use the same induction hypothesis at each pair of children. Thus the coded small bounded formulas have the required readings on the expansions.
+
+Use inner positions with just a point of the fixed field, a guard condition and a question on small names. At $(p,H,f)$ on the fixed field define
+\[
+ [R]^*(p,H,f)\ \Longleftrightarrow\
+ \text{there is a list }L\text{ such that }
+ \forall t\ge p\ (H(t)\land\operatorname{Ref}(f,L)(t)\to R(t)).
+\]
+Stopping uses $R=S$. The existential here supplies a term at the generic input. For each represented $R$, two lists witnessing $[R]^*$ and $[R^\perp]^*$ can be joined to witness stopping. Conversely, if $[R]^*$ is denied, strengthen $H$ to $H\land R$. The empty list now witnesses $[R]^*$, so the denial gives a stopping list. In the old condition this very list witnesses $[R^\perp]^*$, by persistence of $H$ and list refusal. For a product over a decoded width take the lists at a generic index, combine by the preceding retraction and transport refusals along its pointwise identities. One list then witnesses the product. This proves the interpretation for the small guards.
+
+The triple argument still works since all its widths were included. Collection gives a list name in the small tree type, and the elementary operations there supply the other admissibility tests. Listing all expanded trees gives the required domain on this extension. Choose this name once on the extension, before varying its points. The bounded test on it holds at all these points. Register that test on the extension, retaining its return. It now holds on every further projection and gives a local witness for that name. If the outer existential were denied, this construction after each test projection would give stopping replies to the old question. Composing returns would stop the original position.\code{lower-ordinary}
+
+More precisely the ordinary test is
+\[
+ \forall x\,\exists z\,(x\in z\land
+ I_S(z)\land\operatorname{Ext}^{z}).
+\]
+Here the middle conjunct includes transitivity and a witness to infinity in $z$, in addition to the seven relativised sentences. Only the specified test is required inside the domain.
+
+\subsection{Cut and collection at the last universe}
+
+Use the widths $A_I=\sum_{d:D}I(d)$ of the main paper. We need the split maps onto dependent sums both to combine families of derivations and to form single lists out of lists of lists.
+
+\paragraph{Extending the language.}
+To avoid quantifying over all predicates on a type in $U_j$, start with an alphabet of old stable rows. Include guards, membership and the values of the required subformulas on arbitrary old arguments. For a binary choice of formula, retain both environments,
+filling unused slots by default values. Guard the two readings by
+functions out of $\Id_{\mathbf2}(\mathsf t,b)$ and
+$\Id_{\mathbf2}(b,\mathsf f)$ and take their product.
+Iterate this construction for the finite alphabet. No Boolean
+elimination into the universe of rows is needed. At the lowest
+height with no effective levels, the empty elimination has a small target. Build trees of letters and operations $\neg\bigwedge_u t_u$ of widths $A_I$. Use positions consisting of an old point and two streams of assertions and denials, extended by adding entries. Stop by the following positive rules.
+\begin{enumerate}
+\item Close if at every later old point the signed letters imply old stopping.
+\item An asserted composite closes from closure on adding each child negatively in turn. A denied composite closes from one specified positive child.
+\item For an old implication $\bigwedge_u a_u\to a$ valid above the point, use closure with $a$ asserted and closure with each $a_u$ denied.
+\end{enumerate}
+Represent closure by a tree labelled by positions. At every finite path endpoint require one rule applied to the image of the immediate children. In a proof tree for a position, the premise at an immediate child is justified by the subtree and its restricted certificate. Induction on the tree therefore gives the proposed invariant at its root if the invariant passes each rule. Conversely, to close by a rule with an indexed premise, take the premise tree at a generic slot and abstract it over that slot. Combine any further single premise with this family by adjoining a singleton. Use the corresponding width and the map from slots onto that family, with its section. The image condition at the new root follows by transporting along the section equations. At nonempty paths use the corresponding premise certificate. Thus the rule with an indexed premise does not use an external choice function.
+
+Write $\mathcal C(r)$ for closure of the two columns and $r\pm t$ for adjoining one entry of a specified sign. The following cut is admissible.\code{lower-cut}
+\[
+ \mathcal C(r+t)\land \mathcal C(r-t)\ \Longrightarrow\ \mathcal C(r).
+\]
+Prove it by induction on $t$, with the statement quantified over positions and stable under substitution. Within this induction traverse the first closure and then the second. Keep the conclusion open under extension of the remaining columns and advance of the old point. A side rule is commuted by weakening the opposite closure to each premise and applying the induction hypothesis for that premise. This applies also to the rule for an old implication, since its implication remains valid at later points. To tell whether a displayed occurrence is new, split its stream index into zero and successor and transport along the occurrence identity. No equality test on trees is used. If a principal occurrence is new, the same commutations in the premises first remove the retained copy of the cut formula. For $t=\neg\bigwedge_u t_u$ this leaves $\mathcal C(r-t_u)$ for every $u$ on one side, $\mathcal C(r+t_v)$ for one $v$ on the other. Apply the formula induction hypothesis to $t_v$. A terminal test ignores a composite. For two terminal tests the positive one gives denial of the added letter under the remaining signed assumptions, and the negative one now gives stopping.
+
+For columns containing only letters the induction on closure returns the old terminal test. In the implication rule, under the signed assumptions every premise with a denied $a_u$ gives double denial of $a_u$ and hence $a_u$. Apply the old implication and then the premise asserting $a$. The initial columns repeat truth and falsity respectively, so stopping returns there.
+
+Read $t$ by $\mathcal C(r-t)$. Closure with both signs follows by formula induction, using opposite children at the same index in the composite case. Hence denial of the reading is equivalent to $\mathcal C(r+t)$, by advancing to $r+t$ in one direction and by cut at every later point in the other. For a composite, $\mathcal C(r+t)$ is equivalent to all $\mathcal C(r-t_u)$. One direction uses the positive rule. For the other, weaken to $r-t_u$ and cut on $t$, using the negative rule with child $u$ and the clash of the two signs of $t_u$. Stability gives the desired reading of $\neg\bigwedge_u t_u$. The old implication rule transfers a recorded meet to the new reading, and its projections use the implications in the reverse direction. A split map onto the old name type suffices for the quantified case.
+
+Any implication with a fixed finite list of signed letters as hypotheses and a signed letter as conclusion transfers as well. Indeed the terminal rule closes the column containing the hypotheses and the opposite of the conclusion. Cut away the hypotheses using their new readings. For a letter originally equivalent to the denial of another, apply this to the two implications, allowing a negative sign in either place. This deals with denial in the induction on recorded subformulas. Thus the recorded subformulas retain their interpretations by induction. Copy the old trees, replacing each guard by its quoted letter. This proves the required preservation under relativisation.\code{lower-same}
+
+\paragraph{Collection on the new names.}
+Add to a position $p$ an assignment $\gamma$ of a guard to each new name, initially true, ordered by strengthening. Lift a row $R$, including stopping, by
+\[
+ R^+(p,\gamma)\quad\Longleftrightarrow\quad
+ \exists L\quad p\Vdash \big((\forall y\in L\ \gamma(y))\to R\big),
+\]
+where $L$ has an allowed width. Here the list is an actual term and the implication is tested at every later old point. To combine a family take the lists at a generic index and flatten them, restricting the joint premise to each constituent. For denial, if $R^+$ and $(R^\perp)^+$ hold, join their lists to witness lifted stopping. Conversely, if $R^+$ is denied, put $\gamma'(y)=\gamma(y)\land R$. A singleton list at a fixed name witnesses $R^+$ there. Its denial supplies a stopping list for $\gamma'$. On the old list premise, any later $R$ restores the strengthened premise and gives stopping. Thus this list witnesses $(R^\perp)^+$. Only a representable $R$ is used for strengthening.
+
+For collection use $\gamma'(y)=\gamma(y)\land g\land\neg P(y)$. Now a singleton witnesses $g$ and the singleton at each $y$ witnesses denial of $P(y)$. Totality gives lifted stopping. Its list $L$ has the following property at every later old point. Given the old premise on $L$ and $g$, denial of $P(y)$ for all its entries restores the strengthened premise and gives stopping. Thus $g$ implies the stable existence of an answer on $L$ under the old premise.\code{lower-challenge} Flatten these lists over the children and list their entries as a single bound. Thus collection holds.
+
+Here we distinguish two products. To quote an old universal quantifier we used an allowed width mapping onto the old names. For set induction in the new diagram we represent a fixed pure formula directly by a row, using a product over the new name type for each universal quantifier. This product exists at the current level. It need not be a list width for those same names. Tree induction with the position and the other parameters free now gives the required set induction instance. At the initial assignment all list entries have true guards, so lifted stopping gives stopping. Repeat the construction externally for each required tail length.
+
+On a change of site transfer the finite sentences required of the preceding domain, relativising them to its copy. To do so, record the rows of their subformulas on arbitrary arguments, including the rows needed for the bounded assertion being carried forward. At the receiving point prove the new tests by the list argument. At the last point this includes every member of the chosen finite fragment $J$. No internal quantifier over finite fragments or over lengths of tails has been used.
+
+\subsection{The path argument and the small initial case}
+
+Take a free $s:N$. Write $s\leadsto t$ for a finite path along $\prec_q$, allowing length zero. Use numbers as positions, paths as advances and $D_{S_q}(t)$ as stopping, persistent by taking children. The stable row denying reachability from $x$ is
+\[
+ F_x(s)=\prod_{t:N}(s\leadsto t)\to(x\leadsto t)\to D_{S_q}(t).
+\]
+For each $x$ the equivalent product has one factor per predecessor $y$, namely $F_y(s)$. One direction prefixes an edge. Conversely split the second path. At positive length use the first edge and the corresponding factor. At length zero we have $t=x$. Construct the accessibility node by taking a generic edge to $y$ and applying its factor to $s\leadsto x\leadsto y$ and the empty path at $y$.
+
+Outside $(2,0)$ iterate the predecessor operation on predicates $N\to U_0$ to form paths of specified length. For $h\ge3$ ordinary elimination of numbers into level one suffices. At height two with level zero effective we need a different construction. Given $O:U_1$, $z:O$ and $l:N\to O\to O$, use a small carrier $V:U_0$ with decoder $e:V\to O$. Its two commands give
+\[
+ e(b)\equiv z,\qquad e(c(n,v))\equiv l(n,e(v)).
+\]
+The second takes $n:N$ as an ordinary field and $v$ through a unit recursive field. Small number recursion gives $r(0)\equiv b$ and $r(n+1)\equiv c(n,r(n))$. Thus $e(r(n))$ computes at both constructors even in an open context. No invariant relating the ordinary field to an arbitrary recursive input is needed. Take $O=N\to U_0$.
+
+At $(2,0)$ the whole construction of the admissible tail starts in $U_0$ with ordinary small trees. Use a stream $u:N\to N$ and length $k$ with endpoint identities and checks $u(r+1)\prec_q u(r)$ for $r<k$. This avoids recursion into the universe. In this case replace $I(d)$ by $\Id_{\mathbf2}(m(d),\mathsf t)$ for a Boolean mask $m$. At a paired centre test the first mask on the first projection. On failure return false. On success use its proof to evaluate the dependent second mask on the second projection. Boolean elimination gives maps between success and a pair of successes. For the return law, normalise the paths from $\mathsf t$ to a variable bit $b$ by the constant reflexivity map at $\mathsf t$ and the identity map at $\mathsf f$. Path induction with varying endpoint makes this endomap pointwise equal to the identity. Thus every loop at $\mathsf t$ equals reflexivity. The false case eliminates into the required small type. Consequently any two proofs of the first success agree, and after transport so do the proofs of the second. The centre projections compute judgementally. Restriction to a constituent of the flattened list uses the resulting internal identity of values.
+
+Choose a split projection $p:D\to N$ and take $m_x(d)$ to test $q(p(d),x)=0$. Each success gives a predecessor and every actual predecessor has a preimage using the section of $p$, also after substitution. This gives the required predecessor product. Before constructing the names, register $F_x$, its denial and the product law. In the old site $F_s$ is denied at $s$, since at any $t$ reached from $s$, $F_s(t)$ applied to the empty path at $t$ and the given path gives stopping at $t$. Transfer this denial as a positive old letter. Its new reading denies the new reading of $F_s$. Hence forcing $F_s$ there stops the new point, and return gives stopping at $s$.\code{lower-ground}
+
+Represent $o$ by the list of finite ordinals $\widehat x$, $X$ by that list with guards $F_x$, and each graph by listing argument tuples with the program's computed output. The displayed equations give $D_q$. For recursion split the open first argument at zero or successor under a stable goal. The predecessor entry and step entry are in the lists by construction. Numeral equality here is used only to prove a stable conclusion. Go to a future where that conclusion is denied, and compare the two open numbers there. Either strict comparison gives a self-member by substitution along the equality of the numeral names. Tree induction excludes this, since matching a tree to a visible child would make that child a self-member. In the equality case transport along the number identity. This gives $\widehat x\in X\Rightarrow F_x$, and the converse uses the entry at $x$. To check progress, take an arbitrary member of $o$ and eliminate its membership into the stable goal, thus reducing to $\widehat x$. For each actual edge $y\prec_q x$ the computed root graph contains $(\widehat y,\widehat x,\widehat0)$, so the premise gives $\widehat y\in X$ and hence $F_y$. The product law gives $F_x$ and therefore $\widehat x\in X$.\code{lower-return}

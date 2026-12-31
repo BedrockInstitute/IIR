@@ -1,0 +1,681 @@
+\section{递归 Mahlo 性的有限检验}\label{sec:calibration}
+
+我们给出由八个句子组成的固定公理表，用以检验\emph{给定的集合}是否具有递归 Mahlo 性．另一项要求涉及母模型中这类集合的数目．本文的理论要求对每个外部指定的有限长度，都存在相应长度的成员链．不同长度的见证起初可以彼此无关．我们将把链长与互异的递归 Mahlo 序数高度的个数对应起来，并说明在什么意义下能选到相容的见证．
+
+\subsection{母理论与域}\label{sec:cal-base}
+
+采用成员关系语言中的经典一阶逻辑．有界式由属于、不属于经合取、析取和限于集合的量词生成，否定按对偶定义．用 $x=y$ 表示互含．外延公理说有相同成员的两个对象在成员关系的左边可以互换，因而可取通常的外延商．这里指明这一约定，是因为下文的完备性论证用到外延商，而压缩定理适用于原来的代表元．
+
+以 $\mathrm{KP}_\omega$ 表示外延、带参数的\emph{全公式}集合归纳、配对、并集、无穷、有界分离和有界收集．形式化所用的两个取界公理与无穷谓词为
+\begin{align*}
+ &\forall x\,y\,\exists z\,(x\in z\land y\in z),\\
+ &\forall x\,\exists z\,\forall y\in x\,\forall u\in y\ (u\in z),\\
+ &\operatorname{Inf}(u)\quad\Longleftrightarrow\quad
+      u\ne\varnothing\ \land\ \forall x\in u\,\exists y\in u\ (x\in y).
+\end{align*}
+无穷公理为 $\exists u\,\operatorname{Inf}(u)$．应用有界分离可使前两个界成为精确的集合．在完整的 $\mathrm{KP}_\omega$ 中，这里的无穷公理与存在归纳集等价．为说明较难的方向，给每个集合 $x$ 造一张由 $(v,\xi)$ 组成的表，其中某一行的 $v=x$，而 $\xi$ 总为序数．每行要求每个 $u\in v$ 都有一行 $(u,\eta)$ 满足 $\eta<\xi$．对 $x$ 作集合归纳，按刚才的有界检验收集其成员的表，合并其中合格者，取表中序数标号的集合与该集合的并集二者之并，便得添入新行所需的严格序数界．若 $x$ 满足上述无穷条件，对这样一张表取最小序数，使每个 $u\in x$ 在表中至少有一个严格低于它的标号．这个序数非零．若它有最后一个成员 $j$，则对每个 $u\in x$，取含有 $u$ 的 $v\in x$ 和 $v$ 的一个不超过 $j$ 的标号．由 $v$ 的该行，$u$ 有一个严格小于 $j$ 的标号，与最小性矛盾．于是存在非零极限序数，其中最小者就是归纳集．反之任一归纳集都满足上述无穷条件．我们只在取得其余 KP 规则之后才使用这个等价性．这与 \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=8}{Setzer，《Universes in Type Theory》第一篇，第 8--9 页}的基础理论相符． 下文把 $\mathrm{KP}_\omega$ 简记作 $\mathrm{KP}$．
+
+若 $d$ 是结构 $M$ 的对象，则 $M|d$ 以 $\{x\mid M\models x\in d\}$ 为论域，沿用原关系．以 $A^d$ 表示把 $A$ 相对化到 $d$．对有限句表 $L$，令
+\[
+ \operatorname{In}_L(d)\ \equiv\
+ \operatorname{Trans}(d)\land
+   \exists u\in d\,\operatorname{Inf}(u)\land
+   \bigwedge_{A\in L} A^d .
+\]
+即使 $A$ 有无界量词，这也是有界式．合取项之前的两项要求总是保留，$L$ 为空时亦然．若 $d$ 在 $M$ 中传递且 $M|d$ 满足 $\mathrm{KP}_\omega$ 的每条标准公理，就称 $d$ 在 $M$ 中\emph{可容许}．给定有界矩阵 $B$，令
+\[
+   T_B(\vec p)\ \equiv\ \forall x\,\exists y\,B(y,x,\vec p).
+\]
+因此，$T_B$ 的上标 $d$ 将式中两个变量都限于 $d$．本文的 $\mathrm{KPM}$ 在 $\mathrm{KP}_\omega$ 之上，对每个 $B$ 及 $\mathrm{KP}_\omega$ 的每个有限片段 $L$，增加下式的全称闭包
+\begin{equation}\label{eq:cal-principle}
+ T_B(\vec p)\ \longrightarrow\
+ \exists d\,\bigl(\operatorname{In}_L(d)\land
+        \vec p\in d\land T_B^d(\vec p)\bigr).
+\end{equation}
+这里 $\vec p\in d$ 表示每个分量都在 $d$ 中．若 $h$ 在 $M$ 中可容许，且在 $M|h$ 中成立的每个这类检验都有满足\emph{全部} KP 公理的见证 $d\in h$，就称 $h$ 在 $M$ 中\emph{递归 Mahlo}．这个定义在外部遍历标准公式，在内部遍历 $h$ 中每个相应的元组．还须证明，对每个给定的检验，有限片段模式都能提供一座满足全部 KP 公理的见证域 $d$．
+
+\subsection{七句表与单条反射公理}\label{sec:cal-seven}
+
+先给出句表中有界谓词的定义．使用 Kuratowski 有序对，方括号向右结合．令 $\bar0=\varnothing$，$\overline{n+1}=\{\bar n\}$，将 $x$ 压入栈 $d$ 写成 $x\cdot d=\langle x,d\rangle$．记录分两类
+\[
+  L(i,d,x)=[\bar0,i,d,x],\qquad H(e,d)=[\bar1,e,d].
+\]
+规则右侧出现这两类记录，表示指定的集合 $R$ 中有一行具备该形状．表内省去了有序对的见证．具体说，读规则左侧时，列出的分量、解出的指令字段、右结合的中间尾项、标签及其单元素集前驱均在辅助集合 $A$ 中取．查找右侧记录时在 $R$ 中查外层记录，在 $A$ 中查其标签、中间尾项和标签前驱．等式 $v=x\cdot d$ 所需的两个成员在有序对 $v$ 本身中检验，无须另给一个包含 $d$ 全部成员的新界．
+
+若 $R$ 中的每一行都满足以下八条之一，就记作 $\operatorname{Book}(A,R)$．头两条解出左侧的栈，其余六条解出指令 $e=[\bar k,i,j]$．末两条所用的新栈均须在 $A$ 中找到．
+\[
+\begin{array}{ll}
+ L(\bar0,d,x)             & d=x\cdot b\\
+ L(k,d,x)                 & k=\{i\},\ d=y\cdot b,\ L(i,b,x)\\[2pt]
+ H([\bar0,i,j],d)         & L(i,d,x),\ L(j,d,y),\ x\in y\\
+ H([\bar1,i,j],d)         & L(i,d,x),\ L(j,d,y),\ x\notin y\\
+ H([\bar2,i,j],d)         & H(i,d)\land H(j,d)\\
+ H([\bar3,i,j],d)         & H(i,d)\lor H(j,d)\\
+ H([\bar4,i,j],d)         & L(i,d,b),\ \forall x\in b\ H(j,x\cdot d)\\
+ H([\bar5,i,j],d)         & L(i,d,b),\ \exists x\in b\ H(j,x\cdot d).
+\end{array}
+\]
+右侧新增的字母，如第一行的 $b$，在 $A$ 中取存在量词．第七条的全称量词遍历实际从环境读出的集合 $b$．这个定义不要求枚举一棵有限证明树．标准公式的记录具有何种意义，将由对该公式的归纳证明．
+
+为明确收集公理中的界，以下用下标 $A,R$ 表示按上述约定查到记录．拆开参数时，从有序对 $p$ 连续取两次成员即可限制每个分量的搜索范围．因此即便语言中没有函数符号，下式仍是有界式的简写．
+\begin{align*}
+ P(e,x,a,Y)\ &\equiv\
+  \exists A,R\in Y\,\exists v\in A\,
+    (v=x\cdot a\land\operatorname{Book}(A,R)\land H_{A,R}(e,v)),\\
+ U(Y,x,\langle e,a\rangle)\ &\equiv\
+  \exists y,A,R\in Y\,\exists v,w\in A\,
+       (v=x\cdot a\land w=y\cdot v\\[-2pt]
+    &\hspace{42mm}{}\land\operatorname{Book}(A,R)\land H_{A,R}(e,w)),\\
+ C_{\mathrm{col}}(Y,x,\langle\bar0,q\rangle)\ &\equiv\ U(Y,x,q),\\
+ C_{\mathrm{col}}(Y,x,[\bar1,e,f,a])\ &\equiv\ P(e,x,a,Y)\lor P(f,x,a,Y).
+\end{align*}
+所列形状包含相应的配对和标签检验．参数若无相应形状，谓词便为假．尤其是 $U$ 要求实际回答 $y$ 在 $Y$ 中．
+
+令 $S$ 由上述两个取界公理、以下四个关于变量 $r$ 的分离实例和一个带参数 $p$ 的矩阵 $C_{\mathrm{col}}(Y,x,p)$ 的收集实例组成．每个实例都对它的自由参数取全称闭包．
+\begin{align*}
+ &r=u\lor r=v, \qquad \exists u\in t\ (r\in u),\\
+ &\exists Y\in W\,\exists A,R\in Y\
+    (\operatorname{Book}(A,R)\land r\in R),\\
+ &\exists Y\in W\ P(e,r,a,Y).
+\end{align*}
+令 $F_*$ 为 $S$ 再加上 \eqref{eq:cal-principle} 中 $L=S$、$B=U$ 的实例．反射实例用未加外标签的 $U$．只有收集实例才要用 $C_{\mathrm{col}}$ 的两个分支．其中多出的一支使我们能在事先不指明哪些输入通过检验的情况下作分离．
+
+\begin{lemma}[合并验证表]\label{lem:cal-join}
+设七句成立．给定任意 $W$，可取一张表，含所有满足 $A,R\in Y\in W$ 和 $\operatorname{Book}(A,R)$ 的表的全部记录．其辅助集以每个这样的 $A$ 为子集．
+\end{lemma}
+\begin{proof}
+对 $W$ 两次应用并集取界，得 $Z$，其中有上述每个 $A$ 的每个成员，也有每个 $R$ 的每行记录．以 $Z$ 为新的辅助集．用第三个分离矩阵带参数 $W$ 从 $Z$ 中取出 $R'$．对每个 $r\in R'$，有一张旧表使它通过某一条检验．该检验所用的辅助对象仍在 $Z$ 中，调用的记录都在 $R'$ 中．即使对第七条，量词界 $b$ 也保持原值，故检验仍成立．于是 $\operatorname{Book}(Z,R')$．$W$ 中还可含有任意无关对象．
+\end{proof}
+
+\begin{lemma}[读出标准矩阵]\label{lem:cal-read}
+在有空集且满足七句的外延结构中，设 $e$ 为标准有界公式 $A$ 的码，$d$ 为相应赋值的栈．则 $A$ 在该赋值下成立，当且仅当有一张 $\operatorname{Book}(A_0,R)$ 含 $H(e,d)$．
+\end{lemma}
+\begin{proof}
+用头两个分离实例把界收紧为精确的配对与并集，特别就能作出陈述中的有限码和栈．变量按离栈顶的距离从零编号，距离和六种指令的标签都用单元素集数码，每经过一个绑定就将新变量压栈．对标准下标归纳可见，头两条检验恰好读出指定的分量．存在性只需沿查找路径添加有限多行和配对中间项．唯一性来自 Kuratowski 有序对的两个分量可以反推及空集不可能是单元素集．
+
+对 $A$ 归纳证明可靠性．两种记录的形状不相交，六个指令标签也互异，所以给定标准码的真值行必定通过对应的检验．遇到有界全称式，先查出量词界，再对它的每个成员所引的记录使用归纳假设．这里遍历模型的实际成员关系．表中即使另有不能在外部解析的指令，也不会作为这次归纳的子公式出现．
+
+反向证明中，原子式成立、有一个析取支成立或已有存在见证时，只须在已得的表之外添加有限多行．合取用引理~\ref{lem:cal-join} 合并两张表．若某一行用扩充后的辅助集和已有记录即可验证，便可添入该行，因为原检验在这种扩充下仍成立．现设 $\forall x\in b\,A'(x)$ 成立，记 $A'$ 的码为 $f$．对每个 $x\in b$，归纳假设提供含 $H(f,x\cdot d)$ 的表．将新栈加入辅助集，再把辅助集与行集配成 $Y$．于是每个 $x$ 都有见证使 $P(f,x,d,Y)$ 成立．用参数 $[\bar1,f,f,d]$ 调用 $C_{\mathrm{col}}$ 的收集，得到一个 $W$，每个 $x\in b$ 都有合用的 $Y$ 在其中．合并这些表，添入查找 $b$ 的记录，再添入全称式的记录．$b$ 为空也适用．这里没有预先使用被求值公式的收集实例．
+\end{proof}
+
+\begin{theorem}[给定域上的压缩]\label{thm:cal-compression}\code{detail-cal-compression}
+对 $\mathrm{KP}_\omega$ 的每个模型 $M$ 和其中每个 $h$，有
+\begin{align*}
+  M\models\operatorname{In}_S(h)
+    &\quad\Longleftrightarrow\quad
+       \text{$h$ 在 $M$ 中可容许},\\
+  M\models\operatorname{In}_{F_*}(h)
+    &\quad\Longleftrightarrow\quad
+       \text{$h$ 在 $M$ 中递归 Mahlo}.
+\end{align*}
+母理论只保留外延和有界式的集合归纳，这两个等价性仍成立．
+\end{theorem}
+\begin{proof}
+先取外延代表．$h$ 通过 $\operatorname{In}_S$ 时，由传递性继承外延性．正则性给 $h$ 的一个成员极小元，由传递性它必为空集．给定参数在 $h$ 中的任意公式 $D(x,\vec p)$，在母域对有界式 $x\in h\to D^h(x,\vec p)$ 归纳．若 $x\in h$，它的前驱都在 $h$ 中，故 $M|h$ 的归纳前件已经足够．这样就在 $M|h$ 得到全公式集合归纳．域的检验中另有无穷项．
+
+以下在 $M|h$ 中工作．要在 $X$ 上作有界分离，取该式及其对偶的码 $e,f$ 和参数栈 $a$．由引理~\ref{lem:cal-read}，对每个 $x\in X$，$e,f$ 中恰有一个有相应的包．以 $[\bar1,e,f,a]$ 为参数作收集，再对所得 $W$ 使用第四个分离矩阵，选出的恰是所需的元素．要收集码为 $e$ 的有界关系，在栈 $y\cdot(x\cdot a)$ 上用同一引理，把 $y$ 连同辅助集和记录表一起放进每个包．以 $\langle\bar0,\langle e,a\rangle\rangle$ 为参数作收集．所得 $W$ 的并包含所需见证．于是该域可容许．反向则任何可容许域都通过七项检验．
+
+证明第二个等价性时，设 $M|h$ 中 $T_B(\vec p)$ 成立，$e$ 为 $B$ 的码，$a$ 为 $\vec p$ 的栈．由同一读出引理，这等价于该域中的 $T_U(\langle e,a\rangle)$．应用第八句，所得 $d\in h$ 通过 $\operatorname{In}_S$，并含有 $\langle e,a\rangle$．由第一个等价性，$d$ 可容许．由传递性，$e,a$ 及 $\vec p$ 的所有分量都在 $d$ 中．有限公式和栈的编码在两个域之间保持．在 $M|d$ 读表即得 $T_B^d(\vec p)$．反向只需在递归 Mahlo 性的定义中取特定矩阵 $U$．在母域上用同一论证，便知在 KP 上对所有有限片段要求 \eqref{eq:cal-principle} 等价于要求反射到可容许目标．
+
+若结构允许同一对象有多个代表，外延公理使互含成为同余．对纯公式归纳可知，母域和受限域的商都保持原参数下的满足性．在受限域的商中，传递性保证域内的互含与母域的一致．也可如下面的形式证明，先对外延结构用完备性，再对原模型用可靠性．
+\end{proof}
+
+\subsection{指定集合与指定层列的保持}\label{sec:cal-chains}
+
+给定有限表 $L$，在元理论中递归地定义
+\begin{align*}
+  \operatorname{Ch}^{L}_{0}(h)
+     &\equiv\operatorname{In}_L(h),\\
+  \operatorname{Ch}^{L}_{n+1}(h)
+     &\equiv\operatorname{In}_L(h)\land
+       \exists d\in h\ \operatorname{Ch}^{L}_{n}(d).
+\end{align*}
+下标计成员边的条数．令 $\mathcal E_n$ 为 $\mathrm{KP}_\omega$ 加各句 $\exists h\,\operatorname{Ch}^{L}_{n}(h)$，其中 $L$ 遍历 $\mathrm{KPM}$ 的有限片段．再令 $\mathcal E=\bigcup_{n<\omega}\mathcal E_n$．
+
+\begin{proposition}[对象理论中的形式]\label{prop:cal-chain}\code{detail-cal-chain}
+对 $\mathrm{KP}_\omega$ 的每一有限片段 $K$、$\mathrm{KPM}$ 的每一有限片段 $L$ 和外部每个自然数 $n$，有以下推导．
+\begin{align*}
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{In}_S(h)\to \operatorname{In}_K(h)),\\
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{In}_{F_*}(h)\to \operatorname{In}_L(h)),\\
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{Ch}^{F_*}_n(h)\to\operatorname{Ch}^{L}_n(h)).
+\end{align*}
+所以 $\mathcal E_n$ 只须在 $\mathrm{KP}_\omega$ 上添一句 $\exists h\,\operatorname{Ch}^{F_*}_n(h)$．在 $\mathcal E$ 的每个模型中，外部每给一个 $n$ 都有 $n+1$ 座递归 Mahlo 集合排成成员链．反之，$\mathrm{KP}_\omega$ 的模型满足这个条件就满足 $\mathcal E$．
+\end{proposition}
+\begin{proof}
+由定理~\ref{thm:cal-compression}，前两条蕴涵在所有外延模型中成立．使用前述外延商和完备性就有原演算推导．以可靠性将第二条推导用于原来 $n+1$ 座集合中的每一座．对 $L$ 而言，原集合和原成员边逐一保留．再用一次完备性就得第三条推导．反方向直接取有限表 $F_*$．
+\end{proof}
+
+这里得到原演算逐实例的可证性．尚未在原始递归算术中验证相应的证明变换．$\mathcal E$ 的说明中对 $n$ 的量化仍在外部，尤其未要求模型内有一个以其全部自然数作下标的序列对象．
+
+\subsection{量化内部码的两类单句}\label{sec:cal-codes}
+
+即使只讨论有界真值，也要区分外部公式和模型内的任意对象．以下给出两条统一陈述，并分别说明适用范围．先设
+\begin{align*}
+ \operatorname{Text}(e,a)\ \equiv\
+  \forall x\,\exists y,v,w,A,R\ \bigl(&v=x\cdot a\land w=y\cdot v\\
+      &{}\land\operatorname{Book}(A,R)\land H_{A,R}(e,w)\bigr).
+\end{align*}
+对 $e,a$ 均不加限制．以 $\operatorname{Ref}_K$ 表示下式的全称闭包
+\[
+ \operatorname{Text}(e,a)\ \to\
+    \exists d\,\bigl(\operatorname{In}_K(d)\land e,a\in d\land
+                    \operatorname{Text}^{d}(e,a)\bigr).
+\]
+
+\begin{proposition}[全体指令对象]\label{prop:cal-text}
+在 $\mathrm{KP}_\omega$ 中，第八句推出 $\mathrm{KP}_\omega$ 的任意有限片段 $K$ 所对应的 $\operatorname{Ref}_K$．反向只用 $\operatorname{Ref}_S$ 就能推出第八句．并且在 $\mathrm{KP}_\omega$ 的每个模型中，逐个 $h$ 有
+\[
+ \operatorname{In}_{F_*}(h)
+ \quad\longleftrightarrow\quad
+ \operatorname{In}_S(h)\land\operatorname{Ref}_S^h .
+\]
+在这个等价式中，若 $h$ 内的反射前件成立，所取的 $d\in h$ 在母模型中可容许．
+\end{proposition}
+\begin{proof}
+在 KP 中，$\operatorname{Text}(e,a)$ 与 $T_U(\langle e,a\rangle)$ 等价．从左向右时，将 $v,w$ 添入工作集，再取含有 $y,A,R$ 的有限集合 $Y$，其中 $A$ 已经扩大．从右向左只须拆出见证．对所给的有序对应用第八句．由定理~\ref{thm:cal-compression}，所得小域满足 KP，故在其中也能拆包．反方向按引理~\ref{lem:cal-read} 对每个指定的标准有界矩阵取指令，再用 $\operatorname{Ref}_S$，得到 \eqref{eq:cal-principle}，特别得到第八句．将结果用于 $M|h$ 即得等价式．断言 $d$ 通过检验、含有所给参数且满足 $\operatorname{Text}^d$ 的公式有界，故当 $d\in h$ 时，它在 $M|h$ 和 $M$ 中取值相同．
+\end{proof}
+
+第二条陈述保留\emph{原公式}，它所用的语法连后继写法都不同．若把外部真值引理直接用于非标准码，证明会有缺口．为此详述二者的联系．二叉语法用 $0_{\mathrm{b}}=\varnothing$ 及配对构成．记 $s(i)=\langle0_{\mathrm{b}},i\rangle$、$k_{\mathrm{b}}=s^k(0_{\mathrm{b}})$，二叉指令写成 $[k_{\mathrm{b}},i,j]$，标签为 $k$．
+
+固定形式化中的两张有限核验程序之一，即以七句为基底的小程序或大程序．证书含一个数据集和一个以 $\langle z,l\rangle$ 为行的集合．每个数据为空或一对数据．核验一行要求能在程序中找到一条子句，其结论是 $z$，其前件在证书中各有一行，行标均在 $l$ 中．模式变量和前件数据都在数据集内取值．特别地，断言有界性的行形如
+\begin{equation}\label{eq:cal-bounded-row}
+     \langle [4_{\mathrm{b}},s(s(n)),a,p,q],l\rangle .
+\end{equation}
+其中 $a$ 为保留输入、输出二槽的原公式，$p,q$ 为二叉语法中的正、反有界指令．两程序中能产生有界行的六条子句相同．对两个原子，分别取自身及其对偶．合取的正码对两份正码取合取，反码对两份反码取析取．析取的情形互换这两个运算．以变量 $i$ 为界的全称式原写为 $\forall z\,(z\notin s(i)\lor a')$，其中 $s(i)$ 表示移位后的下标．它的两条指令对正体取有界全称，对反体取有界存在，均沿用原界 $i$．对偶的存在式原体为 $z\in s(i)\land a'$．各变量引用都要通过当前元数的下标检验．绑定后的体须在后继元数下验证．
+
+以 $\operatorname{Long}_h(n,d)$ 表示存在一张对表，含 $\langle n,d\rangle$，且每行 $\langle i,c\rangle$ 或有 $i=0_{\mathrm{b}}$，或有 $i=s(j)$、$c=x\cdot r$、$x,r\in h$ 且 $\langle j,r\rangle$ 仍在表中．所需各项之后的栈尾任意．定义 $\operatorname{Eval}_h(a,d)$ 为母模型中存在含 $\langle a,d\rangle$ 的真值对表．每行的环境属于 $h$，且该行通过自身的指令检验．原子读取两个变量，布尔运算引用为真的前件，无界量词在 $h$ 的所有或某个成员上引用相应扩展赋值的前件．否定成员式对原子检验取否定．变量读取先将下标译成单元后继写法，再用 $L$ 行查址，两张表都取自 $h$．读取失败时取空集作默认值．足长赋值上的下标检验排除这种情形．上述六条子句核验的公式只用这里列出的纯构造子．令
+\[
+ Q_h(a,d)\ \equiv\ \forall x\in h\,\exists y\in h\
+                \operatorname{Eval}_h(a,y\cdot(x\cdot d)).
+\]
+
+\begin{proposition}[内部有界式记录]\label{prop:cal-verified}\code{detail-cal-verified}
+两张程序各自固定后，$\mathrm{KP}_\omega$ 都证明下述单句．设 $\operatorname{In}_{F_*}(h)$ 成立，某一已核证书含有行 \eqref{eq:cal-bounded-row}，且 $d\in h$、$\operatorname{Long}_h(n,d)$、$Q_h(a,d)$ 成立．则
+\[
+  \exists v\in h\ \bigl(\operatorname{In}_S(v)\land d\in v
+                 \land\operatorname{Long}_v(n,d)\land Q_v(a,d)\bigr).
+\]
+全称闭包在集合论内取，连 $n$ 和证书的行标都是模型内的对象．
+\end{proposition}
+\begin{proof}
+在 KP 的外延模型中工作．按母模型内的行标 $l$ 作归纳，使用以下不变量．对任意固定且通过 $\operatorname{In}_S$ 的域 $h$，变量行提供一个下标译码，并对 $h$ 内每个足长赋值保证读取成功．有界式行给出两条指令的译码 $e,f$，使得对每个足长赋值 $c$，域内某表含有 $H(e,c)$ 行等价于 $\operatorname{Eval}_h(a,c)$，含有 $H(f,c)$ 行则等价于其否定．其余标签在此不变量中无须给出结论．
+
+具体地，译码由两张对表见证．下标行将 $0_{\mathrm{b}}$ 译为 $\bar0$，将 $s(i)$ 译为 $i$ 的译码的单元集，并引用较短的一行．指令行将标签换成单元后继写法，再引用两行．标签 $0,1$ 的两处引用均为下标，标签 $2,3$ 的两处均为指令，标签 $4,5$ 先引下标再引指令．这些谓词都是一阶的．以译得的对象在母模型中作集合归纳，经过 Kuratowski 对的成员到达各字段，就能在每个通过 $\operatorname{In}_S$ 的域中重建所需译表．该域有空集且能配对，将直接字段的表合并再添父行即可．即使原译表落在 $h$ 之外，也得到域内重建．相同的配对反演和归纳还给出译码唯一性．
+
+在证书行标的归纳中，各前件的行标均属于 $l$，故可用归纳假设．变量子句使用查址的前两条规则和 $\operatorname{Long}$ 的一步展开．有界式的六条子句使用两类表的检验方程．为在全称量词处展开由存在量词给出的表，对各自变量按有界的表检验收集见证，再合并各表．对 $\operatorname{Eval}_h$，此步在母 KP 模型中对 $h$ 作收集．对八方程表，有界量词则遍历可容许域内读得的集合．在有界全称的子句中，压栈后移位的变量读出原界，且体的前件可用于后继元数．故原公式内含非成员式的析取恰好起到限制量词的作用．有界存在的子句使用与成员式的合取．对偶性给出不变量的否定部分．这里始终用母模型的集合归纳，证书在外部是否良基无关．
+
+压栈两次后，对 \eqref{eq:cal-bounded-row} 使用不变量，将 $Q_h(a,d)$ 化为 $\operatorname{Text}^h(e,d)$．命题~\ref{prop:cal-text} 给出 $v\in h$，使 $e,d\in v$ 且 $\operatorname{Text}^v(e,d)$．对见证 $\operatorname{Long}_h(n,d)$ 的关系，只保留第二坐标属于 $v$ 的行．这是母模型中的有界分离．由 $v$ 传递，所需的栈尾和栈首仍属于 $v$．于是 $\operatorname{Long}_v(n,d)$ 成立．以此 $v$ 再次对母模型中的\emph{同一}验证行应用不变量，使用同一译码 $e$，就得到 $Q_v(a,d)$．由完备性得到所述推导．核验图以及原来的栈长见证均无须属于 $v$．
+\end{proof}
+
+\subsection{序数高度的有界登记表}\label{sec:cal-register}
+
+下面区分传递集与它的高度．在明确转向真实序数以前，始终在 $\mathrm{KP}_\omega$ 的任意外延模型 $M$ 内工作．序数和成员比较均按 $M$ 解释．序数是由传递集组成的传递集．以 $w$ 表示最小的非零极限序数．这些谓词均有界，且母理论证明 $w$ 的存在和唯一性．特别地，$M$ 内各可容许成员的 $w$ 都相同．对传递的 $h$，令
+\[
+          \operatorname{ht}(h)=\{u\in h\mid u\text{ 是序数}\}.
+\]
+有界分离在 $M$ 中给出这个序数．若 $h$ 可容许，它对序数后继封闭，所以 $\operatorname{ht}(h)>w$ 且为极限．若 $h\in k$ 均可容许，在 $k$ 内作同一分离便有 $\operatorname{ht}(h)\in\operatorname{ht}(k)$．
+
+我们需要一个能在实给集合上以有界公式检验定义方程的层次．记 $S$ 的四条分离矩阵为 $B_1,\ldots,B_4$，补入未用的参数，使每条在自变量之外都有三个参数．定义
+\begin{align*}
+ \mathcal D(X)&=\bigl\{\{u\in a\mid B_j(u,b,c,d)\}
+               \mid a,b,c,d\in X,\ 1\leq j\leq4\bigr\},\\
+ N(X)&=X\cup\{X\}\cup w\cup\{w\}\cup\mathcal D(X),\\
+ C(x)&=\bigcup_{y\in x}N(C(y)),\qquad C_\xi=C(\xi).
+\end{align*}
+最后的递归允许任意集合 $x$ 作下标．例如 $C_0=\varnothing$ 且 $w\in C_1$．记号 $L_\xi$ 专指通常的可构造层．
+
+登记表 $R$ 由二元组 $(x,a)$ 组成．每行须通过以下两项检验．式中 $(y,b)\in R$ 指相应的 Kuratowski 对属于表．
+\begin{align*}
+ &\forall y\in x\ \exists b\in a\
+       \bigl((y,b)\in R\land N(b)\subseteq a\bigr),\\
+ &\forall z\in a\ \exists y\in x\ \exists b\in a\
+       \bigl((y,b)\in R\land z\in N(b)\bigr).
+\end{align*}
+在第一项检验中，有关 $\mathcal D(b)$ 的部分要求对 $b$ 内每个四元组，都有 $a$ 的成员恰含所需元素．在第二项中，则对给定的成员与指定截集检验双向包含．各项量词都有界．
+
+\begin{lemma}[登记输出的比较]\label{lem:cal-reg}
+每个 $x$ 都有登记表给出 $C(x)$，各表在公共下标处取值相同．输出均传递．对任意两个输出 $A,B$，恰有以下一项成立．
+\[
+        A=B,\qquad N(A)\subseteq B,\qquad N(B)\subseteq A .
+\]
+特别地，对序数 $\xi,\eta$，
+\[
+      \xi\in\eta\quad\longleftrightarrow\quad C_\xi\in C_\eta .
+\]
+\end{lemma}
+\begin{proof}
+对 $x$ 作集合归纳证明存在性．由归纳假设，每个 $y\in x$ 都有可用的登记表．以表合格且有下标为 $y$ 的行为有界条件收集这些表，后一检验只需以表及表行的分量为界．只保留合格表，将其合并．两项检验在合并后仍成立．在表行集上取并即可为所有子输出取界．对每个输出 $b$，依次对 $b$ 内的四个自变量作收集，中间各步对界集取并，便可为四类截集取界，再分离出所求截集．对各子行收集这些界，按第二项检验分离出它们恰好贡献的成员，便有新输出．最后附上下标为 $x$ 的行．唯一性也按 $x$ 归纳，在每个子下标处匹配两项检验，任一方贡献的元素均在另一方出现．由同样的归纳得传递性，因为每个新截集都是旧成员的子集，且 $w$ 传递．
+
+比较时写 $A=C(x)$、$B=C(y)$，对 $x,y$ 作嵌套集合归纳．若 $u\in B\setminus A$，取 $z\in y$ 使 $u\in N(C(z))$．由归纳假设，或者 $A=C(z)$，或者 $N(A)\subseteq C(z)$，或者 $N(C(z))\subseteq A$．最后一种与 $u$ 的选择矛盾．前两种均推出 $N(A)\subseteq B$．交换两者同理．由正则性，两种严格情形不能同时发生，相等时也均不成立．对照序数的比较即得最后一条，因为只要 $\xi\in\eta$，登记表就给出 $N(C_\xi)\subseteq C_\eta$．这里有 $\{X\}$ 这一项，故仅有 $X\subseteq Y$ 并不足以推出 $N(X)\subseteq N(Y)$．
+\end{proof}
+
+\begin{lemma}[同高度投影]\label{lem:cal-height}
+若 $h$ 为高度 $\alpha$ 的可容许域，则 $C(h)=C_\alpha$ 仍为高度 $\alpha$ 的可容许域，且包含于 $h$．反之，若 $C_\alpha$ 可容许，则它的高度是 $\alpha$．因而在每个可容许高度上都有按包含关系最小的可容许代表．
+\end{lemma}
+\begin{proof}
+先核实 $A=C(h)$ 可容许．对 $x\in h$，在 $h$ 中算出 $C(x)$ 的一份登记表．有界绝对性和唯一性保证所得值就是外面的 $C(x)$．反过来，每个 $t\in A$ 都属于某个 $C(x)$，其中 $x\in h$．事实上，$t$ 来源于某个 $y\in h$ 所给的 $N(C(y))$，取含 $y$ 的 $x\in h$ 即可．特别地 $A\subseteq h$．在 $h$ 中将下标配对，可把 $A$ 中任意给定的有限多个元素放入同一个 $C(x)$，其中 $x\in h$．这样的 $C(x)$ 本身属于 $A$．由传递性，它给出两项界集，且 $N(C(x))\subseteq A$ 给出四条分离．还有 $w\in A$．
+
+收集论证如下．设 $t,z\in A$，每个 $s\in t$ 都有满足有界矩阵 $B(u,s,z)$ 的答案 $u\in A$．在 $h$ 中，对每个 $s$ 都有含 $c,b,R$ 的集合 $W$，使得
+\begin{equation}\label{eq:cal-packet}
+ \operatorname{Reg}_w(R)\land (c,b)\in R\land
+                    \exists u\in b\,B(u,s,z).
+\end{equation}
+其中 $\operatorname{Reg}_w$ 表示上述两项登记检验．按前一段取 $c$ 使 $u\in C(c)$．对 $W$ 的要求有界，故能在 $h$ 内收集一份这样的见证集 $S_0\in h$．取 $X\in h$ 覆盖 $\bigcup S_0$．每个实际用到的 $c$ 都属于 $X$，故 $b=C(c)\subseteq C(X)$ 且 $C(X)\in A$．这就在 $A$ 中给出收集，特别可用于七句中的矩阵 $C_{\mathrm{col}}(Y,x,p)$．由定理~\ref{thm:cal-compression} 得到可容许性．
+
+证明 $C(h)=C_\alpha$ 时，较难的方向只需在 $h$ 中逐个为 $y\in h$ 找到序数下标界．在 $h$ 内作集合归纳，以表给 $y$ 标上序数 $\eta$，其中每行 $(u,\xi)$ 对每个 $v\in u$ 都能引用某行 $(v,\zeta)$，满足 $\zeta\in\xi$．每步收集带有根标的子表，取其并，再对根标所在的集合用分离和并集取得严格超过这些根标的序数．检验有界，且无须标号唯一．对 $u$ 归纳可证每行都有 $C(u)\subseteq C_\xi$．若 $v\in u$ 有标号 $\zeta\in\xi$，则由引理~\ref{lem:cal-reg}，或 $C(v)=C_\zeta$，或 $N(C(v))\subseteq C_\zeta$．两种情形均有 $N(C(v))\subseteq C_\xi$．由于 $\eta\in\alpha$，再用同一比较就有 $N(C(y))\subseteq C_\alpha$．反向包含直接由 $\alpha\subseteq h$ 给出．
+
+最后，对一切 $x$ 有 $C(x)\subseteq C(C(x))$．按 $x$ 归纳．若 $y\in x$，则下标 $C(y)$ 属于 $C(x)$，且由归纳假设 $C(y)\subseteq C(C(y))$．同样的两种比较将 $N(C(y))$ 放入 $C(C(x))$．因此，若 $A=C_\alpha$ 可容许，便有 $C(A)=A$，其中另一个包含方向用首段．令 $\beta=\operatorname{ht}(A)$，前一段给出 $C_\beta=C(A)=C_\alpha$．由引理~\ref{lem:cal-reg} 得 $\alpha=\beta$．这也证明了原先 $C(h)$ 的高度断言．
+\end{proof}
+
+为了以后使用，将这些代表写成有界定义．称 $a$ 带标记，若 $\operatorname{In}_S(a)$ 成立，且 $a$ 含有最小的非零极限序数 $w$，满足
+\[
+ \forall z\in a\,\exists x,b,R\in a\
+     \bigl(\operatorname{Reg}_w(R)\land (x,b)\in R\land z\in b\bigr).
+\]
+由引理~\ref{lem:cal-height} 证明的首段，对可容许的 $a$，此条件等价于 $C(a)=a$．因此带标记的集合恰好是可容许的 $C_\alpha$．它们按成员关系或相等可比，任意可容许的 $C_\alpha$ 中带标记的成员恰好是 $\beta<\alpha$ 时可容许的 $C_\beta$．因定义中所有见证均以 $a$ 为界，在含有 $a$ 的传递域之间，即使标记出现于否定下，仍有绝对性．
+
+\subsection{投影层次上的反射}\label{sec:cal-projection}
+
+称 $\alpha$ 为递归 Mahlo 高度，若 $C_\alpha$ 可容许，且在 $C_\alpha$ 中为真的每个 $T_B(\vec p)$ 都反射到某个含 $\vec p$ 的可容许 $C_\beta$，其中 $\beta<\alpha$．下文再将这一用语与可构造层上的表述比较．
+
+\begin{theorem}[指定高度]\label{thm:cal-projection}\code{detail-cal-projection}
+序数 $\alpha$ 是递归 Mahlo 高度当且仅当模型内有高度为 $\alpha$ 的递归 Mahlo 集合．此时 $C_\alpha$ 本身也是递归 Mahlo 集合．
+\end{theorem}
+\begin{proof}
+若序数条件成立，由引理~\ref{lem:cal-reg}，所得每个 $C_\beta$ 都属于 $C_\alpha$，高度则由引理~\ref{lem:cal-height} 给出．反过来，设 $h$ 是递归 Mahlo 集合，$A=C(h)=C_\alpha$．由定理~\ref{thm:cal-compression} 及引理~\ref{lem:cal-read} 的编码，只需处理单参数 $p\in A$ 的 $T_U(p)$．取 $r\in h$ 使 $p\in C(r)$．
+
+对 $x\in h$，要求一个集合含给出 $b=C(x)$ 的登记表、该值 $b$，以及满足下式的集合 $S_x$
+\[
+ \forall s\in b\,\exists W\in S_x\,\exists c,b',R'\in W\
+  \bigl(\operatorname{Reg}_w(R')\land(c,b')\in R'
+                     \land\exists y\in b'\,U(y,s,p)\bigr).
+\]
+这是一道以 $w,p$ 为参数的有界请求，再附上未用参数 $r$．对每个 $x\in h$，将 \eqref{eq:cal-packet} 的收集论证用于 $b\in A$，便能在 $h$ 取到一答．将这一道处处有答的请求反射到含有 $w,p,r$ 的可容许 $d\in h$．令 $\beta=\operatorname{ht}(d)$．则 $C(d)=C_\beta$ 可容许，属于 $A$，并因 $r\in d$ 而含有 $p$．
+
+给定 $s\in C(d)$，取 $x\in d$ 使 $s\in C(x)$．由唯一性，$d$ 中对 $x$ 的答复给出正确的 $b$．其中对 $s$ 的记录给出下标 $c\in d$ 以及答案 $y\in C(c)\subseteq C(d)$．矩阵 $U$ 有绝对性，故 $C(d)$ 满足 $T_U(p)$．在其中解开 $p$ 就能取回原检验和各参数．这里必须使用答案所带的登记表，因为任意处处有答的有界关系缩到更小的传递集后未必仍然处处有答．
+\end{proof}
+
+\begin{proposition}[加强反射目标]\label{prop:cal-tier}
+以 $D_0(\beta)$ 表示 $C_\beta$ 可容许，并令
+\[
+ D_{i+1}(\beta)\ \equiv\ D_0(\beta)\land
+              \forall\xi<\beta\,\exists\eta<\beta\,
+                    \bigl(\xi<\eta\land D_i(\eta)\bigr).
+\]
+对每个固定的标准 $i$，在递归 Mahlo 高度的定义中，可将对 $\beta$ 的条件加强为 $D_i(\beta)$，所得定义等价．
+\end{proposition}
+\begin{proof}
+定义 $V_0(b)$ 为 $b$ 带标记．令 $V_{i+1}(b)$ 表示 $b$ 带标记，且每个 $x\in b$ 均属于 $b$ 的一个满足 $V_i$ 的成员．每个 $V_i$ 均有界．在带标记的 $C_\beta$ 上，归纳可证 $V_i$ 等价于 $D_i(\beta)$．一个方向依次覆盖每个序数 $\xi<\beta$．另一方向，给定 $x\in C_\beta$，找出 $\xi<\beta$ 使 $x\in N(C_\xi)$，再选更大的 $\eta<\beta$ 满足 $D_i$，就有 $x\in C_\eta$．
+
+假设已经能反射到满足 $V_i$ 的目标．对任一 $x$，以它为参数反射一个恒有答的检验，便知 $x$ 属于某个满足 $V_i$ 的成员．现在给定处处有答的检验，要求对 $x$ 的一个输出集合同时含有该检验的答案与一座含 $x$ 的 $V_i$ 成员．将这一有界请求反射到带标记域．由传递性两个分量均在目标中，由有界性 $V_i$ 保真．于是在目标中同时得到 $V_{i+1}$ 和原检验．命题的 $i=1$ 情形给出递归不可达的目标．这里没有断言能反射到另一座递归 Mahlo 集合．
+\end{proof}
+
+\subsection{模型内的可构造层}\label{sec:cal-godel}
+
+现在说明怎样在任意一阶模型的陈述中使用 Gödel 层．后继阶段的运算需要指明，因为非标准模型中的内部有限计算可能具有非标准长度．下面给出本解释采用的运算．
+
+\begin{lemma}[用有界见证迭代]\label{lem:cal-processor}
+设固定有界谓词 $J(X,Y,s)$ 按 $F(X)=Y$ 当且仅当 $\exists s\,J(X,Y,s)$ 给出处处有定义的运算 $F$．只要求 $Y$ 唯一．KP 给出以下运算的计算表
+\[
+        A_i=\bigcup_{j\in i}B_j,\qquad B_i=F(A_i)
+\]
+其中 $i$ 可为任意集合．表的合格性有界，一切合格表在公共下标处的值一致．可带固定的额外参数．
+\end{lemma}
+\begin{proof}
+行内存放 $i,A_i,B_i,s$，满足 $J(A_i,B_i,s)$．要求每个 $j\in i$ 都有一行的输出包含于 $A_i$，而 $A_i$ 的每个成员都属于某个 $j\in i$ 所引行的输出．由集合归纳，两张表必须在该处给出相同的 $A_i$，因而也给出相同的 $B_i$．存在性方面，以有界的合格检验收集各较低下标的表．将其中合格的表并起．对这张表取固定次数的并即可为相关行输出的成员取界，有界分离便给出新的 $A_i$．应用 $F$ 再附行．若一次运算含多步，只要把中间数据及表一同放入见证 $s$，此证明仍适用．
+\end{proof}
+
+给定集合 $X$，从空列出发，对 $x\in X$ 迭代 $r\mapsto x\cdot r$ 至 $w$，取得 $X$ 上的列集 $T$．再从空谓词出发，用下列七种运算生成 $T$ 的子集，迭代至 $w$．
+\begin{enumerate}
+\item 检验首项属于次项，或次项属于首项．这是两种运算．
+\item 删除首项后检验已有谓词，或删除次项后检验已有谓词．这又是两种运算．缺少所需项的检验为假．
+\item 对 $T$ 取相对补，取交，或作投影 $r\mapsto\exists x\in X\,(x\cdot r\in P)$．
+\end{enumerate}
+最后，取 $\operatorname{Def}^M(X)$ 为所有形如 $\{x\in X\mid x\cdot r\in P\}$ 的子集组成的集合，$P$ 遍历生成的谓词，$r\in T$ 遍历参数列．这些计算都属于引理~\ref{lem:cal-processor} 的情形．每种运算检验候选子集时只要对它以及 $T$ 或 $X$ 量化．形成输出集时，既检验每对自变量均有输出，又检验每个输出都来自某对自变量．两次有界收集再作分离，足以形成这个精确像．即使 $X$ 为空，也有空参数列．
+
+\begin{lemma}[后继层的可定义性]\label{lem:cal-def}
+在 $(X,\in^M)$ 上由外部一阶公式及 $X$ 内有限参数定义的每个子集，均出现在 $\operatorname{Def}^M(X)$ 中．若 $w$ 的每个成员对 $\in^M$ 在外部均可及，反向也成立．
+\end{lemma}
+\begin{proof}
+若一谓词在所有长为 $n$ 的列上与某个 $n$ 元公式相符，就说它表示该公式．给定两个不同变量位置，从方向相应的原子检验开始．删除次项可增大两个被检验位置的间距，删除首项可将两个位置同时后移．因而得到全部异位原子．对同位原子，由正则性取空谓词．相对补、交和投影给出否定、合取和存在量化．任意给定的有限多个先前结果在某个共同有限步都已出现，故对外部公式归纳就得正向．反向用外部可及性，先从每条生成列还原一条普通有限列，再对每个谓词的构造归纳．对各外部元数同时构造公式，缺少必要位置时用假式，两条删除规则用变量替换，投影用量词．最后在参数列长度加一的元数上使用所得公式，便定义了所求子集．
+\end{proof}
+
+在引理~\ref{lem:cal-processor} 中取 $F=\operatorname{Def}^M$，对序数下标令 $L_i=A_i$．于是
+\[
+ L_0=\varnothing,\qquad L_{i+1}=\operatorname{Def}^M(L_i),\qquad
+ L_\lambda=\bigcup_{i<\lambda} L_i\quad
+                      (\lambda\text{ 为非零极限}).
+\]
+事实上，当 $X$ 传递时，每个 $x\in X$ 都能以 $x$ 为参数定义为 $X$ 的子集．$X$ 本身也是可定义子集．因此递推式和归纳给出各层传递、上述三条等式以及 $i<j$ 时 $L_i\in L_j$．计算高度时，$L_i$ 的序数部分是 $L_i$ 的可定义子集．由归纳假设它就是 $i$，故 $i\in L_{i+1}$．反过来，$L_{i+1}$ 中每个序数都是 $L_i$ 的子集，因而至多为 $i$．极限层的高度是先前各高度的并．所以每个内部序数都满足 $\operatorname{ht}(L_i)=i$，且 $L_i\in L_j$ 蕴涵 $i<j$．这些结论只用引理~\ref{lem:cal-def} 的正向．
+
+\begin{theorem}[可容许高度处的相等]\label{thm:cal-coincide}\code{detail-cal-coincide}
+在母模型中，令 $\mathcal C$ 和 $\mathcal L$ 分别为出现于某个 $C_\xi$ 和某个 $L_\xi$ 的对象所成的类．两类相等，都是含有一切序数且满足 KP 的最小传递内类．对高度 $\alpha$ 的任一可容许域 $h$，
+\[
+                    C_\alpha=L_\alpha .
+\]
+对 $0<\xi\leq w$ 则有 $w\in C_\xi$ 且 $w\notin L_\xi$．
+\end{theorem}
+\begin{proof}
+对 $\mathcal C$，将引理~\ref{lem:cal-height} 的序数标号论证用于 $M$，便可使用任意集合下标．同一引理中对 $C(h)$ 的论证在类中给出配对和并集的界、四条分离及有界收集．此时 \eqref{eq:cal-packet} 的下标界只是 $M$ 中的一个集合，但上移一步便知相应登记输出本身属于 $\mathcal C$．这项收集论证甚至允许输入集 $t$ 在类外，只要各个答案属于类．特别地，对于成员都属于 $\mathcal C$ 的任一母模型集合，取输入本身作答，便知该集合包含于 $\mathcal C$ 的某个成员．此断言并不推出该集合自身属于 $\mathcal C$．因为 $\mathcal C$ 可定义且传递，将任意归纳公式相对化便得类中的全集合归纳．在类中应用定理~\ref{thm:cal-compression} 的论证即得 KP．
+
+要证 $\mathcal C$ 含每个序数 $\xi$，假设其各前驱均已在类中．前段的界集性质给出 $b\in\mathcal C$，含一切小于 $\xi$ 的序数．在 $\mathcal C$ 中分离出 $b$ 的序数部分．若 $b$ 含某个不小于 $\xi$ 的序数，由传递性已经有 $\xi\in\mathcal C$．否则分离所得集合正是 $\xi$．这里对可定义的性质使用了集合归纳．
+
+对 $\mathcal L$，由传递性及高度计算已知它含全部序数．配对、并集或在某集合上作有界分离的所有参数都出现在同一层，所需子集在该层上可定义．对有界收集，给各个答案附上序数 $i$、$L_i$ 和核验该层且标明答案属于该层的计算表，装入一包．用 $M$ 的有界收集取回这些包．从它们的并中分离出序数，再取严格共同序数界 $j$．$L_j$ 本身属于 $\mathcal L$，且给出所需答案的界．这里并不要求见证包可构造．相对化仍给出全归纳．故这两个类均为含有全部序数的传递 KP 模型．
+
+每个含全部序数的传递 KP 内类都可在各序数处计算这两个层次．由有界绝对性，它的计算证书在 $M$ 中仍合格．由唯一性，所得输出相同．因此这两个类都包含于任意这样的内类，特别地互相包含．无需假设用来比较的内类在 $M$ 中可定义．$\mathcal C$ 和 $\mathcal L$ 的成员谓词本身均可定义，故由完备性得到 KP 中两个方向的推导．
+
+在 $h$ 内使用这一类等式．其序数下标恰是 $\alpha$ 以下的序数，且这些下标处的计算都与外面一致．由于 $\alpha$ 为极限，$h$ 的可构造类恰为 $L_\alpha$．由引理~\ref{lem:cal-height} 及其证明中为每个元素取得的内部来源，$h$ 内由登记产生的对象所成的类就是 $C_\alpha$．这便给出指定高度处的等式．最后一条断言由 $w\in N(C_0)$ 和 $\operatorname{ht}(L_\xi)=\xi$ 得出．
+\end{proof}
+
+特别地，若 $M$ 在外部良基，则其传递坍缩在每个内部序数处都算出通常的 $L_\xi$．事实上，每个后继步适用引理~\ref{lem:cal-def}，极限步则用通常的序数归纳．对真实传递集，也可在足够大的 $H_\theta$ 中进行同一证明，其中 $\theta$ 为不可数正则基数．这个 $H_\theta$ 满足 KP．有界收集的输入集大小小于 $\theta$，对每个输入选一个遗传大小小于 $\theta$ 的见证，再用 $\theta$ 的正则性即可．这最后一步使用外部经典集合论．内部定理本身没有给出任意模型的外部良基性．
+
+\subsection{两级反射}\label{sec:cal-levels}
+
+由定理~\ref{thm:cal-coincide}，递归 Mahlo 高度 $\alpha$ 可按以下条件识别．$L_\alpha$ 可容许，且其中每个成立的 $T_B(\vec p)$ 都反射到较低且可容许的 $L_\beta$，保留各参数．还可以直接从反射恢复可容许性条件．这里对照 \href{https://csetzer.github.io/articles/inductionrecursion.pdf\#page=31}{Dybjer 与 Setzer，\emph{Induction-Recursion and Initial Algebras}，\S6.1}．
+
+\begin{theorem}[低层反射检验]\label{thm:cal-basic}
+对每个内部序数 $\alpha$，$L_\alpha$ 可容许当且仅当 $\alpha>0$，且 $L_\alpha$ 中每个为真的 $T_B(\vec p)$ 都在某个 $L_\beta$ 中成立，其中 $\beta<\alpha$ 且 $\vec p\in L_\beta$．正向还可要求 $\beta$ 为非零极限．
+\end{theorem}
+\begin{proof}
+先假设反射成立．对每个 $\xi<\alpha$，把 $L_\xi$ 作为恒有答检验的参数．反射所得层含 $L_\xi$，故其下标严格大于 $\xi$．所以 $\alpha$ 是非零极限．由于每个元素都属于一个本身是成员的较早层，$L_\alpha$ 满足 $\forall x\,\exists y\,(x\in y)$．将此式连同任一参数反射下去，确保目标非空．满足此式的非空层必有极限下标．事实上，$L_{\gamma+1}$ 含有 $L_\gamma$，但其中没有任何成员含有 $L_\gamma$．故 $\alpha>w$．
+
+配对、并集和有界分离均可将各参数放入同一较早层，在该层取可定义子集，利用传递性保持有界矩阵．又有 $w\in L_\alpha$，外延性及归纳可继承．为证收集，设每个 $x\in a$ 在 $L_\alpha$ 中都有 $B(y,x,\vec p)$ 的见证．反射矩阵为 $x\notin a\lor B(y,x,\vec p)$、参数为 $a,\vec p$ 的检验．较低的 $L_\beta$ 含有 $a$，从而含有它的全部成员．该层属于 $L_\alpha$，自身就是所求的收集界．
+
+反过来，令 $X=L_\alpha$，在可容许的 $X$ 内工作．由定理~\ref{thm:cal-coincide} 及其证明，每个对象都属于某个较早的可构造层．将检验及其参数列合为 $p$，使 $T_U(p)$ 成立．对各序数 $\xi$，令 $f(\xi)$ 为使下式成立的最小 $\eta$
+\begin{equation}\label{eq:cal-orbit}
+       \xi<\eta,\qquad p\in L_\eta,\qquad
+       \forall x\in L_\xi\,\exists Y\in L_\eta\, U(Y,x,p).
+\end{equation}
+先用有界收集，取一个集合为每个 $x\in L_\xi$ 的一份见证取界．包含该集合与 $p$ 的更晚层即可．由集合归纳有最小的这种 $\eta$．函数图用一份存在证书作有界检验．算至 $\eta$ 的表含有全部较早层的值，所以可在同一表内核实满足 $\xi<\gamma<\eta$ 的每个 $\gamma$ 均失败．将其余输入处的函数值取为常数 $w$，以便使用引理~\ref{lem:cal-processor}．
+
+在 $X$ 内对 $w$ 应用该引理．各输入 $A_i=\bigcup_{j<i}B_j$ 都是序数，且 $B_i=f(A_i)>A_i$．令 $\beta=A_w$．此序数属于 $X$，所以 $\beta<\alpha$．任取 $\gamma<\beta$，选 $j\in w$ 使 $\gamma\in B_j$．下一步有 $A_{j+1}=B_j$，再下一步输出更大，故 $B_{j+1}<\beta$．于是 $\beta$ 为非零极限，并且
+\[
+        \forall\gamma<\beta\ \exists\xi<\beta\
+               (\gamma<\xi<f(\xi)<\beta).
+\]
+由 \eqref{eq:cal-orbit}，$p\in L_\beta$，且每个 $x\in L_\beta$ 都有一份 $Y\in L_\beta$ 使 $U(Y,x,p)$ 在 $X$ 内成立．在 $X$ 内核验这份包．实际答案属于 $Y$，因而属于 $L_\beta$．各个参数由 $p$ 的分解及传递性恢复，有界绝对性将原矩阵传回．此处全程未在 $L_\beta$ 中使用 KP．取 $w$ 处的一份内部计算，也使得此证明适用于自然数非标准的模型．
+\end{proof}
+
+两次使用定理~\ref{thm:cal-basic} 即得两级表述．对 $\alpha>0$，要求每次反射的目标 $L_\beta$ 通过低层反射检验．这已推出 $\alpha$ 自身通过低层检验，且恰好刻画了 $\alpha$ 是递归 Mahlo 高度．由命题~\ref{prop:cal-tier}，还可以要求可容许序数在 $\beta$ 下共尾．
+
+\paragraph{$\Pi_2$ 句法的覆盖范围}
+使用否定范式．令 $\mathcal P$ 从有界式出发，以合取、析取、存在量化及有界全称量化生成．再从 $\mathcal P$ 以合取、析取和全称量化生成 $\mathcal U$．特别地，矩阵 $B$ 有界的任意有限前束 $\forall\vec x\,\exists\vec y\,B$ 均在此范围．
+
+\begin{lemma}[非对称正规化]\label{lem:cal-normal}
+对每个 $A(\vec p)\in\mathcal U$，都存在有界式 $B$，使 KP 证明 $A(\vec p)\leftrightarrow T_B(\vec p)$ 的全称闭包．从右向左的蕴涵在任意非空且每两个对象均同属某集合的结构中成立．
+\end{lemma}
+\begin{proof}
+对 $\mathcal P$ 使用一个存在见证集及其有界检验．在合取处装入两部分的见证，析取处装入一个成立分支的见证，存在量词处同时装入所选对象和体的见证．在有界全称处对体的见证检验作有界收集．每种情况下，读取实给的见证都不用收集．进入 $\mathcal U$ 时添一个不用的输入．合取将同一输入的两个答案放入一集合．
+
+对于矩阵为 $B_0,B_1$ 的两个检验的析取，取
+\[
+ \forall s\,\exists z\,
+ \bigvee_{j=0,1}\bigl(\forall x\in s\,\exists y\in z\ B_j(y,x,\vec p)\bigr).
+\]
+正向由成立的分支作收集得到 $z$．反之，若第一检验在 $x_0$ 处失败，取同时含有 $x_0$ 与任给 $u$ 的 $s$．它的答案必在 $u$ 处给出第二检验的见证．若再加一全称量词，变量为 $a$，则输入 $s$、输出 $z$ 处的新矩阵取为
+\[
+      \forall a\in s\,\exists b\in z\,
+          \forall x\in s\,\exists y\in b\ B(y,x,a,\vec p).
+\]
+两次有界收集证明正向．给定 $a,x$，将二者同时放入 $s$，就能读回所需答案．
+\end{proof}
+
+每个非零极限层都有共同集合性质，只要取含两对象的更低一层即可．因此引理~\ref{lem:cal-normal} 也适用于定理~\ref{thm:cal-basic} 中选得的小目标．以 $\mathcal U$ 的公式代替 $T_B$，低层检验和以可容许或递归不可达为目标的检验都不变．对这些反射规则还可在外面再取存在量化、合取及析取的闭包．存在量化处保留一个实际见证作新参数．合取处合并两张有限参数列并重命名变量．析取处保留一个成立分支和原参数．这样将反射请求化为一个有附加参数且成立的 $\mathcal U$ 式．该过程没有在 KP 中给出任意三段公式的正规式，也未处理在两个无界全称量词之间任意插入有界存在量词的情形．
+
+\subsection{序数函数与单个序数参数}\label{sec:cal-functions}
+
+这两个判据对低层的要求各不相同．反射所得的子域须含参数，并为域内每个输入提供见证．序数判据只要求对函数值封闭．在母模型内固定可容许的 $X=L_\alpha$，由定理~\ref{thm:cal-coincide} 也可写成 $X=C_\alpha$．$X$ 内序数上的一张 $\Sigma_1$ 图由一个有界式 $A$ 和取自 $X$ 的有限元组 $\vec a$ 给出．对序数实参的解释为
+\[
+       f(\xi)=\eta\quad\Longleftrightarrow\quad
+                   X\models\exists t\,A(t,\eta,\xi,\vec a).
+\]
+单值性和处处有值都只就序数输入、序数输出而言．根据引理~\ref{lem:cal-normal} 证明的第一部分，也可把单个存在量词块换成 $\mathcal P$ 中任一标准公式．
+
+\begin{theorem}[函数值封闭]\label{thm:cal-functions}\code{detail-cal-functions}
+存在一个固定的纯有界式 $G(t,\eta,\xi,p)$，对每个 $p<\alpha$ 给出一个序数偏函数 $f_p$．固定任意标准自然数 $i,j$，下列命题等价．
+\begin{enumerate}
+\item $\alpha$ 是递归 Mahlo 高度．
+\item 对上述任一由 $\Sigma_1$ 图给出的 $\alpha$ 上的序数全函数 $f$，存在 $\beta<\alpha$ 满足 $D_i(\beta)$ 且 $f[\beta]\subseteq\beta$．
+\item 对于每个使 $f_p$ 处处有值的 $p<\alpha$，存在 $\beta<\alpha$ 满足 $D_j(\beta)$ 且 $f_p[\beta]\subseteq\beta$．
+\end{enumerate}
+公式 $G$ 与 $\alpha,i,j$ 和母模型都无关．这里无须用 $G$ 枚举第二项中的所有图．末项没有要求参数 $p$、函数图或计算见证属于 $L_\beta$．
+\end{theorem}
+
+\begin{proof}
+假设第一项成立．给定序数输入 $\xi$，有一个集合同时含有序数 $\eta$ 和见证 $t$，使得 $A(t,\eta,\xi,\vec a)$ 成立．非序数输入可随意给答．这是一条矩阵有界的检验 $T_B$．由命题~\ref{prop:cal-tier}，它能反射到某个满足 $D_i(\beta)$ 的 $C_\beta$，其中 $\beta<\alpha$．对 $\xi<\beta$，在低层取得的值与见证在 $X$ 中仍满足 $A$，由 $X$ 中的单值性知该值就是 $f(\xi)$，故有第二项．把 $i$ 换成 $j$ 同样成立．\code{detail-cal-graphs}
+
+先把判据归约到一张带集合参数 $a\in X$ 的图．取定理~\ref{thm:cal-compression} 中的矩阵 $U$．在 $X$ 内定义
+\begin{equation}\label{eq:cal-function}
+ g_a(\xi)=\min\bigl\{\eta>\xi\mid a\in C_\eta,\quad
+               \forall x\in C_\xi\,\exists Y\in C_\eta\,U(Y,x,a)\bigr\}.
+\end{equation}
+这张图可用一个存在见证作有界核验．把 $w$、计算 $C_\eta$ 的登记表和所指各层放在一个集合中．表中已经有每个较早行 $(\gamma,C_\gamma)$，其中 $\gamma<\eta$ 时 $C_\gamma\in C_\eta$．所以排除更小 $\gamma$ 的否定检验在同一张表内有界．由引理~\ref{lem:cal-reg}，使用两份不同的见证也给出相同的值．根据有界绝对性和唯一性，内部各层与母模型中相应的各层一致．
+
+若 $X\models T_U(a)$，有界收集给出对 $C_\xi$ 的一批答．由于 $\alpha$ 是极限且 $X=C_\alpha$，$X$ 的每一成员都在某个更早的 $C$ 层中．取一个共同后层，含 $a$ 和所收集的答集．由传递性，各答都在该层中，再用集合归纳取最小的合格 $\eta$．反之，若 $g_a$ 处处有值，则任意 $x\in X$ 都在某个 $\xi<\alpha$ 的 $C_\xi$ 中，由式~\eqref{eq:cal-function} 即得其答．
+
+若 $g_a$ 处处有值，$D_0(\beta)$ 成立且 $g_a[\beta]\subseteq\beta$，则 $a\in C_\beta$ 且 $C_\beta\models T_U(a)$．事实上，给定 $x\in C_\beta$，取 $\xi<\beta$ 使 $x\in C_\xi$．参数 $a$ 和对 $x$ 的一答都在 $C_{g_a(\xi)}\subseteq C_\beta$ 中，再用有界绝对性即可．每个 $D_k$ 都蕴涵 $D_0$，故由参数打包和定理~\ref{thm:cal-compression} 便有第二项推出第一项．以下为每个可能的 $a$ 构造序数名．
+
+\smallskip
+\noindent\emph{严格小于地址的两个分量．}
+在任意 $\mathrm{KP}_\omega$ 模型中作如下序数计算．各步都是引理~\ref{lem:cal-processor} 的实例，非序数输入一律取某个固定的默认输出．
+\[
+ R_c(j)=\max\left(c,\bigcup_{u<j}R_c(u)\right)+1,\qquad
+ a_i=\bigcup_{k<i} R_{a_k}(a_k).
+\]
+第二个计算在 $i$ 处的输出为 $R_{a_i}(a_i)$，第一种计算的表就是这一步的见证．函数 $R_c$ 严格递增．由于 $R_{a_k}(a_k)>a_k$，归纳可得 $a_i\geq i$．于是有
+\[
+     i\leq a_i < \tau(i,j):=R_{a_i}(j)<R_{a_i}(a_i)
+                         \leq a_{i+1}\qquad(j<i).
+\]
+不同 $i$ 的区间互不相交．故 $\tau(i,j)$ 唯一确定 $i,j$，两者都严格小于结果．要给有序对 $(a,b)$ 命名，取大于二者的序数 $c$，令
+\[
+                   t=\tau(c,a),\qquad p=\tau(t,b).
+\]
+把这个关系记为 $\operatorname{Pair}(a,b,p)$．一个见证可同时容纳所有中间值和计算表，其余检验有界．同一对可以有多个名字，反过来，每个名字唯一确定两个分量，并严格大于它们．
+
+\smallskip
+\noindent\emph{读取序数名．}
+用六个冯·诺伊曼序数 $0,\ldots,5$ 作标号．地址 $p$ 表示由标号与数据 $r$ 组成的一对．使用由 $(p,x)$ 组成的表和一个辅助集合，后者含有下列局部规则的见证．
+\begin{enumerate}
+\item 标号 $0$ 返回 $r$ 自身．标号 $1$ 在给定登记表时返回 $C_r$．
+\item 对标号 $2,\ldots,5$，将 $r$ 读成两对地址．四个地址都要在同一张表中有行．用标号所指的 $\mathcal D$ 中的一种分离运算作用于四个值，第一个值作界．双向核对所得子集与 $x$ 相同．
+\end{enumerate}
+用 $\operatorname{Read}(p,x)$ 表示存在这样的表且有行 $(p,x)$．对所给数据的全部核验都有界．比较两张表时，对 $p$ 作集合归纳，在归纳公式中全称量化这两张表．共同的地址确定标号与数据．前两个标号分别由等号和引理~\ref{lem:cal-reg} 得到唯一输出．其余标号的四个输入地址均严格更小，归纳假设给出四个值相等，再由外延性知输出相等．这一论证不需要在模型外沿模型的序数归纳．
+
+计算的值域恰为模型的可构造类．沿地址归纳可见每个输出都可构造，因为这个类含有所有序数和每个 $C_r$，且对四种运算封闭．反过来，对 $i$ 归纳，给 $C_i$ 的每个成员命名．从早层保留下来的成员沿用原名．早层本身用标号 $1$，$w$ 和它的成员用标号 $0$．对于新的分离结果，合并四张见证表，构造三个地址对，加上标号并添一行．合并保持各个见证，因为规则只要求某行存在，从不要求某行缺席．由定理~\ref{thm:cal-coincide} 即得值域结论．
+
+在 $X$ 内应用这个构造．由于内部 $C$ 层覆盖 $X$，每个 $a\in X$ 都有一个名字 $p<\alpha$．定义 $G(t,\eta,\xi,p)$，核对 $t$ 给出了 $a$、$\operatorname{Read}(p,a)$ 的见证以及 $g_a(\xi)=\eta$ 的见证，连同所需的首个非零极限序数．这个检验是一个固定的有界式．由唯一性，无须对 $p$ 预设语法条件就能定义偏函数．若 $p$ 表示 $a$，该函数在每个序数输入上与 $g_a$ 一致，定义域也相同．故第三项给每个全函数 $g_a$ 提供闭包点，从而推出第一项．证毕．
+\end{proof}
+
+\subsection{指定顶端高度的有限列}\label{sec:cal-lists}
+
+上述序数表述可以写回原集合语言．对登记表 $R$，令
+\begin{align*}
+ \operatorname{Point}(R,\alpha,a)
+    &\ \equiv\ \operatorname{Ord}(\alpha)\land(\alpha,a)\in R
+                    \land\operatorname{In}_{F_*}(a),\\
+ \operatorname{Line}_0(R,\alpha,a)
+    &\ \equiv\ \operatorname{Point}(R,\alpha,a),\\
+ \operatorname{Line}_{n+1}(R,\alpha,a)
+    &\ \equiv\ \operatorname{Point}(R,\alpha,a)\land{}\\[-2pt]
+    &\hspace{23mm}\exists\beta\in\alpha\,\exists b\in a\
+                                \operatorname{Line}_n(R,\beta,b).
+\end{align*}
+用 $\operatorname{Root}_n(\alpha,B)$ 表示有界条件，要求 $B$ 有成员 $w,R,a$，其中 $w$ 是首个非零极限序数，且 $\operatorname{Reg}_w(R)$ 与 $\operatorname{Line}_n(R,\alpha,a)$ 成立．用 $\operatorname{Ht}(h,\alpha)$ 表示有界条件，断言 $\alpha$ 恰为 $h$ 中全体序数组成的集合．
+
+\begin{theorem}[整条列共用一张登记表]\label{thm:cal-lists}\code{detail-cal-lists}
+每个标准 $n$ 都给出如下对象理论推导．
+\[
+ \mathrm{KP}_\omega\vdash\forall\alpha\
+ \Bigl(\exists h\bigl(\operatorname{Ht}(h,\alpha)\land
+                  \operatorname{Ch}^{F_*}_n(h)\bigr)
+ \ \longleftrightarrow\ \exists B\,\operatorname{Root}_n(\alpha,B)\Bigr).
+\]
+令 $J_n=\exists B\,\exists\alpha\in B\,\operatorname{Root}_n(\alpha,B)$．对演算中每个后式列 $\Delta$，有
+\begin{align*}
+  \mathcal E_n\vdash\Delta
+       &\iff \mathrm{KP}_\omega+J_n\vdash\Delta,\\
+  \mathcal E\vdash\Delta
+       &\iff \mathrm{KP}_\omega+\{J_n\mid n<\omega\}\vdash\Delta.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+给定 $\mathrm{KP}_\omega$ 的一个外延模型和其中的一条实际成员列 $h_0\in\cdots\in h_n=h$．由压缩和投影可知各高度 $\alpha_k=\operatorname{ht}(h_k)$ 是严格递增的递归 Mahlo 高度．计算 $C_{\alpha_n}$ 的任一登记表已包含所有行 $(\alpha_k,C_{\alpha_k})$．相应输出满足 $C_{\alpha_k}\in C_{\alpha_{k+1}}$，由定理~\ref{thm:cal-projection}，每个输出都满足八项条件．把 $w,R,C_{\alpha_n}$ 放进 $B$，需要时再加入 $\alpha_n$，即得正向．反过来，所指的各行给出了实际集合和它们之间的成员关系，由引理~\ref{lem:cal-height} 知末行输出的高度为 $\alpha$．应用完备性及命题~\ref{prop:cal-chain} 即可．最后两式利用各方向上可推导公理的替换．并理论的一次推导只用到其中有限多条．
+\end{proof}
+
+还可用式~\eqref{eq:cal-function} 的图得到另一有界表述．保留 $\operatorname{Point}$ 中的序数和登记行检验，要求 $a$ 有标记，并把下列句子相对化到 $a$．对每个集合参数 $p$，若 $g_p$ 在序数上处处有值，则存在一个标记域 $b$，对其序数成员上的函数值封闭．该句中图的求值始终在当前母域 $a$ 内进行，包括核验 $b$ 封闭时所查的计算．相对化把计算见证也一并限界．定理~\ref{thm:cal-functions} 的证明给出双向推论，所以这个替换保留定理~\ref{thm:cal-lists} 中的推导．单序数参数的版本也已在每个外延模型中对高度列作了验证．
+
+\begin{proposition}[相容的最早高度]\label{prop:cal-initial}
+在 $\mathcal E$ 的每个外延模型中，存在唯一的外部序列 $(\alpha_n,A_n)_{n<\omega}$，其中 $\alpha_n$ 是有 $n$ 条边的列能达到的最小顶端高度，$A_n=C_{\alpha_n}$．它满足
+\[
+      \alpha_n<\alpha_{n+1},\qquad
+      A_n=L_{\alpha_n}\in A_{n+1}.
+\]
+在 $\alpha_n$ 以下恰有 $\alpha_0,\ldots,\alpha_{n-1}$ 这些递归 Mahlo 高度．每个标准有限前缀都在模型内的某一张登记表中．反过来，在 $\mathrm{KP}_\omega$ 的外延模型中有这样的序列即有 $\mathcal E$．
+\end{proposition}
+\begin{proof}
+对每个固定的 $n$，可作顶端高度这一性质有一阶定义 $\exists B\,\operatorname{Root}_n(\alpha,B)$．若有此种序数，集合归纳给出最小者．任何以 $\alpha_{n+1}$ 为顶端高度的列，其倒数第二点的高度至少为 $\alpha_n$．若两者严格之间另有递归 Mahlo 高度，以它延长顶端为 $\alpha_n$ 的列，便与第 $n+1$ 项的最小性矛盾．从 $0$ 起作外部归纳即得初段结论．标准指标上逐项唯一的见证给出外部函数．对每个前缀取其末行的一张登记表即可．反向直接用实际成员列．这一证明既未给出模型内部的一张无穷图，也未推出外部序列在模型的序数中共尾．
+\end{proof}
+
+从集合论一侧可以直接看出这里迭代的范围．\href{https://csetzer.github.io/articles/modelautomahlomain.pdf\#page=26}{Setzer，第二篇，第 5.2 节，第 25--26 页}所定义的递归 $\mathrm{hyper}_1$-Mahlo 性要求把每道有全答的有界检验连同参数既反射到可容许成员，也反射到递归 Mahlo 成员．按这一条件的纯语言读法，取带一个哑参数的恒真检验，就能把给定集合 $h$ 的任一元素放进 $h$ 的某个递归 Mahlo 成员．从任一元素出发，每次把刚取得的成员作为新参数．由传递性，对每个标准 $n$，在 $h$ 里得到一条含 $n+1$ 座递归 Mahlo 集的链．链尾高度严格低于 $\operatorname{ht}(h)$．故对每个标准 $n$ 都有 $\alpha_n<\operatorname{ht}(h)$．特别地，规范选取的各 $A_n$ 都不具备这一反射性质．这个对单个见证的比较只用到命题~\ref{prop:cal-initial} 和参数条件．若要比较证明论序数，还需另作论证．
+
+\subsection{由三条句子组成的母理论}\label{sec:cal-weak}
+
+要区分母结构的假设和列中各集合的假设．令 $\mathcal B$ 由外延性、通常的正则性以及下式组成．
+\begin{equation}\label{eq:cal-cover}
+           \forall x\,y\,\exists d\
+             (x\in d\land y\in d\land\operatorname{In}_S(d)).
+\end{equation}
+这里正则性指每个非空集都有一个关于成员关系的极小元．令 $\mathcal B_n$ 为在 $\mathcal B$ 上增添 $\exists h\,\operatorname{Ch}^{F_*}_n(h)$ 所得的理论．
+
+\begin{proposition}[同一局部检验的弱基底]\label{prop:cal-weak}\code{detail-cal-weak}
+$\mathcal B$ 与下列纯成员语言理论有相同的定理．取外延性、有界公式的集合归纳、两个取界公理、存在归纳集、有界分离，并要求每个对象都属于一个通过 $\operatorname{In}_S$ 的域．此外，定理~\ref{thm:cal-lists} 中固定 $\alpha$ 的等价在 $\mathcal B$ 中即可证明．因此 $\mathcal B_n$ 的第四条公理可换成 $J_n$．
+\end{proposition}
+\begin{proof}
+在较长的公理表中，正则性就是 $x\notin a$ 的归纳实例．将 $x,y$ 放入同一集合，再取含有这个集合的域，即得式~\eqref{eq:cal-cover}．
+
+反向在 $\mathcal B$ 的外延模型中论证．反复应用式~\eqref{eq:cal-cover}，把已得的域和下一个参数一起放进下一个域，就能聚集任一标准有限列．由正则性，通过 $\operatorname{In}_S$ 的域含有空集．根据引理~\ref{lem:cal-join}、\ref{lem:cal-read}，域内的表规则可以推出有界分离．定理~\ref{thm:cal-compression} 证明中的这一部分不依赖域内归纳．因此母结构也有有界分离．将界集和全部参数放入这样一个共同域，在域内分离，再用传递性与有界绝对性即可．
+
+设有界公式 $A$ 满足归纳步而 $A(x)$ 不成立．由式~\eqref{eq:cal-cover} 取含有 $x$ 的传递域 $d$．用刚证得的分离，必要时在较大的域中形成 $\{y\in d\mid\neg A(y)\}$．其极小元的所有成员均在 $d$ 中，故与归纳步矛盾．至此已有有界归纳，可对每个通过 $\operatorname{In}_S$ 的域使用定理~\ref{thm:cal-compression}．在这样的域内取得两个界和一个归纳集，再带回母域，便得第一项结论．这里没有给母域增添收集公理．
+
+末项等价的两边都是存在见证加有界矩阵．把任一边的见证与 $\alpha$ 放进共同可容许域．在那里调用 KP 的定理，用有界绝对性把另一边的见证带回来．未指定高度时，再用一个集合把高度连同各见证装在一起．图 $g_p$ 的版本也可用同一局部论证．对各结果应用完备性即可．
+\end{proof}
+
+\subsection{改换母理论后仍成立的结论}\label{sec:cal-tails}
+
+固定标准自然数 $n$，令 $\mathcal T_n$ 在 $\mathrm{KP}_\omega$ 上对每个标准 $k\geq0$ 各加一条断言，要求存在 $n+1$ 个递归 Mahlo 集组成的列，其后再接 $k$ 个可容许集．相邻两点之间都是成员关系．形式地令
+\begin{align*}
+    Q_{n,0}(x)&\equiv\operatorname{Ch}^{F_*}_n(x),\\
+    Q_{n,k+1}(x)&\equiv\operatorname{In}_S(x)
+                      \land\exists y\in x\, Q_{n,k}(y).
+\end{align*}
+所加各句就是 $\exists x\,Q_{n,k}(x)$．不同 $k$ 的见证可以分别选取．特别地，$\mathcal T_0$ 在每条这样的列的底部要求一个递归 Mahlo 集．
+
+下面指定所用的数论检验．对于一个原始递归表达式 $q$，令 $\operatorname{Good}_q(w,\vec H)$ 断言 $w$ 为自然数序数，各集合 $\vec H$ 给表达式的每个结点提供一个满足相应定义方程的函数图．元组向右结合，以输出为末项．初始函数为零、后继和投影，规则为复合与原始递归．对 $w$ 的检验要求它是含零且对后继封闭的序数，每个成员为零或后继．单值性、处处有值和全部方程都以 $w$ 及各图为界．例如，递归方程对 $w$ 中的每组输入都检查零处的初值和每个后继步．对于二元 $q$，以 $R_q(x,y)$ 表示根图在 $(x,y)$ 处的输出为 $0$．取以 $\operatorname{Good}_q(w,\vec H)$ 为前件、分别以下两式为结论的全称闭包
+\begin{align*}
+ \operatorname{WF}_q:\quad&
+  \forall Z\subseteq w\
+ \Bigl(\forall x\in w\,\bigl((\forall y\in w\,
+     (R_q(y,x)\to y\in Z))\to x\in Z\bigr)\ \to\ w\subseteq Z\Bigr),\\
+ \operatorname{Search}_q:\quad&
+            \forall x\in w\,\exists y\in w\ R_q(x,y).
+\end{align*}
+第一行中的 $Z$ 量词遍及结构中的集合．算术句允许任意原始递归项、等号、合取、否定及 $w$ 上的量词．检验一个项是否有指定值，用全称式要求这个值出现在该 $w$ 上的每套合格图中．
+
+\begin{theorem}[固定长度及其并]\label{thm:cal-tails}\code{detail-cal-tails}
+设 $\sigma$ 是上述任一良基检验、搜索检验或算术句的译文．则有
+\begin{align*}
+ \mathcal B_n\vdash\sigma &\iff \mathcal T_n\vdash\sigma,\\
+ \bigcup_{n<\omega}\mathcal B_n\vdash\sigma
+       &\iff \mathcal E\vdash\sigma .
+\end{align*}
+各处比较的是同一程序或同一算术句．这里没有断言改换母理论后全部集合论推论一致．
+\end{theorem}
+
+\begin{proof}
+\emph{算术．}
+在可容许集中，每个给定的原始递归表达式都有合格图系，其数值唯一．对表达式作外部归纳即可．对原始递归，两个子图已给定，计算到某输入的运行是一张在 $w$ 的相应有限初段上记值的表，规定初值与后继步．局部检验有界．内部归纳每次添一项证明存在，并逐点证明唯一性．在输入元组集上收集这些表，再以所得集合为界分离出图．其余运算只使用已取得的图以及有限积上的有界检验，这些积由对配对的有界收集得到．这里没有假设模型中的每个数都是标准数．
+
+除全称的值检验外，再取一个全称断言，要求在指定 $w$ 上没有合格图系给出这个值．对可容许集中的数值实参，两种检验互补．在 $\mathcal B$ 的模型中也如此．若二者都成立，则在含有全部数据的共同可容许域中也都成立．若二者都失败，则把见证失败的两套图和全部数据放进这样的域．两种情形都与该域内的互补性矛盾．每个全称检验都可以沿保留 $w$ 和数据的传递包含关系下降．故若两个结构都满足互补性，值检验在其间绝对．再归纳可得算术公式的绝对性，包括否定步，因为同一 $w$ 上的量词有相同的范围．$w$ 的有界刻画是绝对的，在这些结构中也唯一，把两个候选一起放进共同可容许域即可看出．
+
+\smallskip
+\noindent\emph{向上转移归纳断言．}
+下面指出需要超出有界绝对性的地方．设 $M$ 满足 $\mathrm{KP}_\omega$，$d$ 是 $M$ 内的递归 Mahlo 集，且 $M|d$ 满足 $q$ 的良基检验．在 $d$ 内取一个可容许集 $a$，含有 $w$ 和 $q$ 的一套合格图．对带参数的恒真检验作反射即得这样的 $a$．三个结构对 $w$ 及其上的关系 $R=R_q$ 一致．记 $\lambda=\operatorname{ht}(a)\in d$．在 $d$ 中逐级形成直至 $\lambda$ 的各集
+\[
+     Z_\gamma=\{x\in w\mid\exists\xi<\gamma\
+                     \forall y\in w\,(R(y,x)\to y\in Z_\xi)\}.
+\]
+这是有界表递归．可用引理~\ref{lem:cal-processor}，取输出运算 $Z\mapsto\{x\in w\mid\forall y\in w\,(R(y,x)\to y\in Z)\}$，在每个序数处读取输入．$\gamma<\lambda$ 时，所需计算在 $a$ 内即有，且在三个结构中一致．由所列等式知各集单调增加．
+
+若 $x$ 的所有 $R$ 前驱都在 $Z_\lambda$ 中，则由于 $\lambda$ 为极限，每个这样的 $y$ 都在某个 $\xi<\lambda$ 的 $Z_\xi$ 中．在 $a$ 内对所有 $y\in w$ 收集序数和相应的计算见证，要求 $R(y,x)$ 成立时见证上述事实，其余情形可给默认答．对所给计算的检验是有界的．收集到的序数在 $a$ 内有共同上界 $\delta$．取 $\delta<\lambda$ 即得 $x\in Z_\lambda$．所以 $Z_\lambda\in d$ 满足归纳步，由 $d$ 内的假设得 $w\subseteq Z_\lambda$．给定 $M$ 内任意满足归纳步的 $w$ 的子集 $Y$，在 $M$ 内作序数归纳可得 $\gamma\leq\lambda$ 时 $Z_\gamma\subseteq Y$．故该检验在 $M$ 中成立，连 $d$ 中没有的 $Y$ 也包括在内．搜索断言只需用到对 $w$ 和图的一致性．
+
+\smallskip
+\noindent\emph{从 $\mathcal T_n$ 到 $\mathcal B_n$．}
+$\mathcal T_n$ 的一次推导至多用到某个有限尾长 $k$，因为较长列的见证给出所有较短列的见证．在 $\mathcal B_n$ 的任一模型中，取第四句的见证，用式~\eqref{eq:cal-cover} 延长 $k$ 次．再把最后一点及任给的有限个对象纳入共同可容许域．由有界绝对性，推导中用到的各条列公理在域中均有见证．若母模型中的良基句或搜索句失败，则有有限个对象见证失败，因为这两种句子都是全称块后接有界矩阵．将这些对象一起纳入，失败就会在该域内保留，矛盾．算术句则纳入 $w$ 后应用上面的算术论证．
+
+\smallskip
+\noindent\emph{从 $\mathcal B_n$ 到 $\mathcal T_n$．}
+设 $M$ 为 $\mathcal T_n$ 的外延模型．由引理~\ref{lem:cal-height} 与定理~\ref{thm:cal-projection}，每个有限配置都能换成一条标记域列，保留原高度和指定位置的递归 Mahlo 性．各标记域按成员关系线性排列．若对每个外部自然数 $k$，标记域 $a$ 上方都有一条再接 $k$ 个标记域的成员列，则称 $a$ 为深点．
+
+若带参数的一个固定有界性质在有任意长有限后续的标记域上分别能实现，则满足它的第一个标记域就是深点．在 $M$ 内，对标记与该性质之合取的否定使用集合归纳，可得这样的第一个域．由线性，它不晚于任何实现此性质的域，因而有每种所需的后续长度．先对 $\operatorname{Ch}^{F_*}_n(a)$ 应用此观察，再对每个深点 $a$，就标记域 $b$ 的性质 $a\in b$ 应用此观察．于是所需的列有一个深点作末项，而且每个深点上方仍有深点．在 $M$ 的归纳公式中从未使用深点这个谓词．
+
+取以下述集合为论域的外部子结构
+\[
+           X=\{x\in |M|\mid \exists a\text{ 为深点}\ (M\models x\in a)\}.
+\]
+它是传递的，且含有每个深点．给定 $X$ 的两个成员，取见证其所属的两个深点中较大者即可同时覆盖．外延性和正则性传到该子结构，关于列与域的有界检验也随之保留．因此 $M|X$ 满足 $\mathcal B_n$，这里的限制表示外部子结构．取列中的一个递归 Mahlo 点 $d\in X$．在 $M|X$ 中成立的良基句和搜索句因其全称有界形式而下降到 $M|d$．再按上面的论证从 $M|d$ 提升到 $M$．算术方面，$X$ 含有 $w$ 且值检验绝对．由完备性即得第一个等价．最后，各 $\mathcal T_n$ 的并与 $\mathcal E$ 的定理相同．尾长为 $k$ 的每条 $\mathcal T_n$ 公理都由 $n+k+1$ 个递归 Mahlo 集的列推出，反向取 $k=0$ 即可．对两个并理论中的有限推导应用第一个等价便得第二个等价．
+\end{proof}
+
+特别地，在上述任一比较中，把理论能证良基且实际为良序的原始递归线序的序型取上确界，结果均保持不变．若母理论按可证性介于 $\mathcal B$ 与 $\mathrm{KPM}$ 之间，相应并理论的比较也成立．对上界而言，在较强母理论中高度为 $n$ 的一次推导，可放在原列上方另一个递归 Mahlo 成员中读取，再对它应用提升论证．最后这一步改变了可用长度，因而没有给出只带极限公理时在固定长度上把完全集合归纳换成有界集合归纳的结果．
+
+\subsection{与文献表述的对照}\label{sec:cal-literature}
+
+\paragraph{保留参数的条件}
+\href{https://csetzer.github.io/articles/modelautomahlomain.pdf\#page=25}{Setzer，《Universes in Type Theory》第二篇，§5.2，第 25 页}的递归 Mahlo 集定义要求原集合可容许，并对每个成立的带参检验给出一个可容许成员，该成员含有参数且满足同一检验．按可容许性包含无穷的约定，这正是定理~\ref{thm:cal-compression} 第二个等价右边的条件．\href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=26}{第一篇 §5.2 第 26 页}的相应显示式对原集合重复了参数所属条件．若把两个主要变量限制到目标域，而在母结构中计算有界矩阵，可直接解决这一表面差别．
+
+\begin{lemma}[取回参数]\label{lem:cal-params}
+固定一类非空传递目标集．在 $\mathrm{KP}_\omega$ 上，对于每个有界 $B$，若反射到这样的 $d$ 时要求
+\[
+         \forall x\in d\,\exists y\in d\,B(y,x,\vec p)
+\]
+则整个模式与额外要求 $\vec p\in d$ 的反射模式等价．取回参数时还可同时要求 $d$ 有一个满足 $\operatorname{Inf}(u)$ 的成员 $u$．
+\end{lemma}
+\begin{proof}
+对新的回答变量 $Y$ 使用有界式
+\[
+ \bigwedge_k p_k\in Y\ \land\
+ \exists y\in Y\,B(y,x,\vec p)\ \land\
+ \exists u\in Y\,\operatorname{Inf}(u).
+\]
+由原来的全答前件，作有限打包可得这个公式的全答．对新检验应用反射．由 $d$ 中任意一点的答案，即知全体参数和一个满足 $\operatorname{Inf}(u)$ 的集合 $u$ 都在 $d$ 内．其余各答也给出所需的域内见证．此处用到了传递性，再由有界绝对性得到相对化公式．反向显然．若允许空目标域且不要求保留参数，则对每个矩阵，空集都满足所列结论，所以非空要求不能略去．
+\end{proof}
+
+\paragraph{集合、高度与函数}
+\href{https://csetzer.github.io/articles/kahleSetzerExtendedPredicativeMahloPohlersFestschrift.pdf}{Kahle 与 Setzer，\emph{An Extended Predicative Definition of the Mahlo Universe}，§2} 给出集合表述，又以高度或可构造层刻画相应的序数．定理~\ref{thm:cal-projection} 和~\ref{thm:cal-coincide} 在同一个序数上联系这些表述．在良基传递解释下，序数为 $\operatorname{Ord}\cap h$，由于 $h$ 可容许，它也就是 $h$ 内各序数的上确界．由此确定的是序数以及一个最小代表，任给的递归 Mahlo 集 $h$ 无须等于这个代表．本文采用通常的 Gödel 层下标．\href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=9}{Setzer 第一篇定义~2.3} 的 $L'_\xi=L_{\omega\cdot\xi}$ 是另一种下标约定，它也不定义本文的中间层 $C_\xi$．
+
+\href{https://csetzer.github.io/articles/inductionrecursion.pdf\#page=31}{Dybjer 与 Setzer，\emph{Induction-Recursion and Initial Algebras}，§6.1} 先要求反射到低层，再要求反射到可容许层，并允许第二个检验把目标加强为递归不可达层．按前述参数约定，定理~\ref{thm:cal-basic} 和命题~\ref{prop:cal-tier} 给出这一表述．正规化涵盖的具体语法见引理~\ref{lem:cal-normal}．对于 Setzer 第二篇及 Kahle 与 Setzer 的递归论措辞，本文约定带参数的 $\alpha$ 递归偏函数是由带参数的单值 $\Sigma_1(L_\alpha)$ 图给出的序数偏函数．依此约定，定理~\ref{thm:cal-functions} 给出了函数表述及其单公式版本．定理没有比较独立的超限机器计算模型．
+
+\paragraph{可容许谓词}
+为区分纯语言和有谓词 $\mathrm{Ad}$ 的语言，下面写明有限可容许尾列的一种形式读法．\href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=8}{Setzer 第一篇第 8--9 页}把标记集解释为含有 $\omega$ 的可容许集．所列公理 (Ad.1)--(Ad.3) 分别涉及传递性、在相等意义下按成员关系可比，以及相对化的配对、并、有界分离和有界收集．下面的演算明确要求含有一个满足 $\operatorname{Inf}(u)$ 的成员 $u$，不单从所列的闭包公理推断这项要求．这里也没有断言全体传递 KP 集线性排列．
+
+令 $\mathcal A^+$ 具有包含 $\mathrm{Ad}$ 同余的外延性、扩充语言全体公式的归纳、自然数集公理，以及在全域和每个标记集内成立的配对、并、有界分离与有界收集．此处的有界式允许含有 $\mathrm{Ad}$ 及其否定．要求标记集传递，含有一个满足 $\operatorname{Inf}(u)$ 的成员 $u$，并且满足上述可比性．最后，对纯有界反射矩阵的每个标准有限表和每个标准 $k$，要求有一个标记集满足表中全部反射实例，每次反射到含有参数的标记成员，且在该标记集上方还接有 $k$ 个标记集组成的成员列．
+
+\begin{proposition}[$\mathrm{KPM}^+$ 的有限尾列读法]\label{prop:cal-mark}\code{detail-cal-mark}
+演算 $\mathcal A^+$ 和 $\mathcal T_0$ 有相同的纯语言推论，包括含自由变元的相继式．
+\end{proposition}
+\begin{proof}
+在 $\mathcal A^+$ 的模型中，每个标记集都可容许．取闭包公理的纯语言实例，并按定理~\ref{thm:cal-compression} 继承归纳．对每个 $k$，只取含有 $U$ 的单项表．它的标记基座满足八项条件，因为作为反射目标的标记域均满足七项．因此忘掉谓词后得到 $\mathcal T_0$ 的模型．
+
+反向在 $\mathcal T_0$ 的外延模型中，以第~\ref{sec:cal-register} 节的有界标记解释 $\mathrm{Ad}$．该标记在母结构与标记成员之间绝对，即使出现在否定原子中也如此．将每次出现的 $\mathrm{Ad}$ 替换为这一公式，既保留有界性，又把归纳实例变成纯语言归纳实例．由此得到全域和局部的全部闭包规则．标记集恰为可容许代表 $C_\alpha$，所以相互可比．把对应 $k$ 的列投影到这些代表．由定理~\ref{thm:cal-projection}，首项对每个成立的检验都能反射到较低的标记成员，因而在同一首项上满足所给有限表的全部要求．对于有重复代表的结构，取外延商，由同余条件保证谓词不变．在推导层面，这一有界替换与否定及变量改名可交换，借完备性把每条公理送到定理，同时保持每个纯语言公式不变．因此允许在扩充语言中作任意切．
+\end{proof}
+
+\href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=26}{Setzer 第一篇 §5.2} 在有限尾列的表述旁还给出采用 $\mathrm{KPl}$ 的表述．比较时有两项选择值得注意．该稿的 $\mathrm{KPl}$ 删去母域有界收集，保留谓词公理并增加覆盖原则．在纯语言中保留母域全部 KP 再增加可容许覆盖，得到的公理有所不同．命题~\ref{prop:cal-mark} 讨论的是明确给定的有限尾列理论．命题~\ref{prop:cal-weak} 和定理~\ref{thm:cal-tails} 在数论检验的范围内给出了仅带母域有界归纳的纯语言极限表述．单凭这些结论，不能把固定长度处带标记且有全归纳的极限理论的全部定理也作同样认定．
+
+\subsection{形式化结果的位置及范围}\label{sec:cal-sources}
+
+
+这里要区分三个验证层面．第一，集合论可证性由 Lean 中的一阶演算及其可靠性与完备性定理给出．除明确指定一条固定句的地方外，对象理论中的公式和等价证明构成以标准公式或标准长度为指标的族．第二，投影、内部可构造层和图判据等模型构造是 Lean 中的经典结果，元理论允许命题外延、商与经典选择．第三，经 $H_\theta$ 解释真实传递集合以及对照所引文献的约定，属于检查器之外的经典数学论证．本节结论不依赖原始递归算术内部的统一推导．

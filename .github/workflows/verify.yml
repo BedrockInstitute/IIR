@@ -1,0 +1,36 @@
+name: Verify the classification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  classification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      LEAN_NUM_THREADS: "2"
+      LEAN_ABORT_ON_PANIC: "1"
+      RAYON_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: "false"
+          build: "true"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Check proof dependencies and paper references
+        run: |
+          lake env lean -DwarningAsError=true tools/Declarations.lean
+          python3 tools/paper.py
+      - name: Check the five statements, two definitions and axiom reports
+        run: python3 tools/registry.py --exports .lake/comparison
+      - name: Replay the theorem closure
+        run: python3 tools/replay.py

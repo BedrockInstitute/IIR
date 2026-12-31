@@ -1,0 +1,131 @@
+\section{What the formalisation establishes}\label{sec:verification}
+
+\paragraph{The object judgements.}
+The theorem is about finite proofs in two specified calculi. In the
+Lean development, a primitive recursive program is a single object
+indexed by its arity. On the type-theoretic side we give its closed
+type and ask for a derivation of a term at that type. On the set-theoretic
+side we give its sentence and ask for a derivation in a sequent calculus.
+Both implications concern the same program $q$. We restrict to actual
+well-orders only when comparing order types.\code{both-programs}
+
+There are two distinct questions about syntax. Section~\ref{sec:calculus}
+compares displayed proofs with the equational presentation. There is
+also a calculus obtained by dropping annotations from the raw terms.
+Erasure sends a typed proof to an unannotated proof. In the reverse
+direction on closed program tests one may interpret an unannotated
+derivation in the set theory and apply the lower bound. This produces
+a term at the required type, with no guarantee that its erasure is the
+given term. The finite resource measures in this paper refer to the
+displayed derivations.\code{unlabelled}
+
+\paragraph{An independent way to read the statement.}
+One can also state the comparison without referring to a calculus
+of set-theoretic proofs. Fix the height and the bound on effective
+levels, with $h\ge 2$. Take any extensional model of $\KP$, with no
+assumption that its membership relation is externally well founded.
+Require a chain for each of the words $W(h,b)\A^n$. Here $n$ runs
+over the ordinary natural numbers outside the model. The assertion
+to be checked in every such model is induction along $q$ for all
+subsets of its natural numbers \emph{represented by sets of the model}.
+Taking all external subsets would change the assertion.
+
+On the internal number domain, consider an interpretation of all
+primitive recursive programs satisfying their defining equations.
+Require the graph of each program on numerical tuples to be represented
+by a set in the model.
+The graph requirement is essential. On nonstandard inputs the recursion
+equations alone do not justify an external induction on the argument.
+For a fixed program, $\KP$ constructs the graphs of its subprograms.
+For primitive recursion it collects the finite computation sequences,
+where finiteness is internal to the model. Two proposed graphs agree
+by set induction on the internal argument. This gives existence and
+uniqueness on the specified tuples, without imposing any condition on
+the other elements of the representing sets. Consequently quantifying
+over all such interpretations gives precisely the sentence of
+Section~\ref{sec:domains}. In each such model the finite test for a letter
+characterises the corresponding property of a transitive domain. Soundness and completeness now give the desired
+equivalence with provability. With the bounds removed one requires a
+chain of recursively Mahlo domains for each external finite length.
+
+This formulation helps locate the checks that still call for a
+reader's judgement. The separate statement file in the repository
+spells out the inference rules, the two counts, and the model test.
+It leaves two pieces of syntax to the implementation. One gives the
+types and equations of the primitive constants. The other builds the
+closed accessibility type from a program. Both have concrete definitions
+in the proof file. Their types alone would permit many other choices.
+To identify the calculus being classified, one must read these two
+definitions against Section~\ref{sec:calculus}. The statement about
+well-orders separating the model tests mentions neither assignment.
+Its proof uses the classification for the specified calculus.
+
+\paragraph{Consistency.}
+The program constantly zero is useful precisely because its relation
+is ill founded. In $\KP$ the empty subset of $\omega$ is progressive for
+that relation, so a proof of its induction yields a contradiction.
+Conversely an empty sequent gives the induction sentence. On the type
+side elimination on accessibility along the loop yields an inhabitant
+of $\Id_{\mathbf2}(\mathsf t,\mathsf f)$. Given such an identity,
+Boolean elimination into types and transport produce an inhabitant
+of any of the program tests. This proves the consistency assertion of
+Theorem~\ref{thm:whole} in the metatheory.\code{consistency-loop}
+
+\paragraph{Proof checking and mathematical assumptions.}
+The formalisation uses Lean 4.36.0. The \ifdefined\gitref
+\href{https://github.com/BedrockInstitute/IIR/tree/\gitref}{companion repository}%
+\else
+\href{../online/index.html}{local proof index}%
+\fi{} lists the declarations. Links marked [Lean] lead to the corresponding source lines.
+The supplement gives the finite tests, the marking argument and
+the proof checks for the exact orders.
+For the bounds, it is important to follow the definitions of both tests
+and to check the axioms used transitively. A type-correct implication
+between two unspecified proof predicates would give little assurance
+that they present the intended theories.
+
+The comparisons use the classical metatheory of Lean, allowing
+propositional extensionality, quotient soundness and classical choice.
+Choice enters in particular through the model constructions and
+completeness. The direct proof from $\E$ to unrestricted type theory
+uses only the first two of these principles.\code{direct}
+We retain this argument separately from the derivation by finite
+classification. No such principles are added to the object rules.
+The identification of the printed specification with the formal
+one calls for mathematical review even after checking the proofs.
+
+\paragraph{Extent of the result.}
+For the unrestricted comparison on erased syntax we also give
+two maps on finite certificates. Each rejects an invalid input.
+On success it searches for a checked proof on the other side for
+the same $q$. The comparison guarantees termination in both
+directions.\code{upwards}\code{downwards} The search need not return
+the same proof on a round trip. We give no primitive recursive bound. A structural transformation and a reduction formalisable
+in primitive recursive arithmetic remain open. We have not proved
+arithmetic conservativity or mutual interpretability.
+
+Dybjer and Setzer conjecture that the $\omega$th admissible ordinal above
+a recursively Mahlo ordinal suffices to construct a model of general
+IIRD~\cite[long version, \S8]{DS06}. Their logical framework distinguishes
+\textsf{set}, \textsf{stype} and \textsf{type}. Section~7 of their paper
+treats elimination for operator codes as an additional rule.
+Our hierarchy allows repeated use of induction--recursion at independently
+chosen universe levels. Relating those rules to the original ones and
+bounding a set containing an entire interpretation of the latter are
+separate tasks. The present theorems do not settle that conjecture.
+Likewise an application to a proof assistant requires an interpretation
+of the fragment in use. Universe polymorphism, a termination checker,
+cumulativity and cubical operations are outside this calculation.
+The exact orders of Section~\ref{sec:orders} are given by programs.
+Identifying their order types in an existing system of collapsing functions
+would give an additional form of ordinal analysis.
+
+\paragraph{Research and use of AI.}
+Peter Zhang posed the problem and directed the research. \mbox{OpenAI} Codex
+agents developed and compared proof strategies, wrote the Lean
+formalisation, searched the literature and drafted the text. Separate
+agent runs checked the correspondence between statements and proofs
+and tested the build. These checks leave the identification of the
+formal systems with their intended mathematical readings open to
+scrutiny. Comments on the mathematics or the formalisation are
+welcome on the \href{https://github.com/BedrockInstitute/IIR/issues}{project issue tracker}.

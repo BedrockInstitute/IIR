@@ -1,0 +1,232 @@
+\section{From the published rules to the closed accessibility test}
+\begingroup
+
+\paragraph{Scope of the calculus}
+We use the finitary equational reading of
+\href{https://doi.org/10.1145/3776685}{A.~Kov\'acs, \emph{Canonicity
+for Indexed Inductive-Recursive Types}, POPL 2026, Article~43}
+(hereafter K). Section numbers in the table refer to
+\href{https://andraskovacs.github.io/pdfs/ir_canonicity.pdf}{K}.
+Section~4.2 spells out a quotient inductive-inductive syntax for
+the core and \emph{ordinary} IR. We include both that IR and the
+general indexed primitives of \S2.3. We read its inductive declaration
+of indexed signatures with the usual dependent eliminator and its
+three judgemental computations, following the ordinary case in
+\S4.2.8. This last convention makes explicit how we assemble the two
+sections. It matters even for an unrestricted comparison.
+
+\medskip
+\noindent
+\begin{tabular}{@{}p{.195\linewidth}@{\hspace{.025\linewidth}}p{.77\linewidth}@{}}
+\hline
+K & Equational reading used here\\
+\hline
+\S\S2.1, 4.2.1--2 &
+External levels, no cumulativity. Context comprehension has two projections,
+pairing, identity and composition laws. Types at $i$ are terms of
+$U_i:U_{i+1}$. This identification commutes with substitution.\\[3pt]
+\S4.2.3 &
+Opening a function in the extended context and abstracting are inverse.
+Further formers are stable term constants of iterated product type,
+so partial applications are terms.\\[3pt]
+\S\S4.2.4--7 &
+Dependent sums have projection and $\eta$ laws. Unit has judgemental
+uniqueness. Boolean case analysis and based identity elimination compute
+judgementally. We add no equality reflection rule and no axioms of UIP or function extensionality.\\[3pt]
+\S\S2.2, 4.2.8 &
+Ordinary IR has output type $O:U_j$, data level $i$ and signature
+level $(i+1)\vee j$. Its final input is $\mathbf1_i$.
+A unit index in the indexed rules would leave a path in that input.\\[3pt]
+\S2.3.1 &
+Given $I:U_k$, $O:I\to U_j$, put $d=i\vee k$ and
+$s=(i+1)\vee j\vee k$. At $\delta(A,r,C)$ the signature method
+gets hypotheses for $C(w)$ for \emph{every} $w:\Pi_{u:A}O(r(u))$,
+where $A:U_i$, $r:A\to I$. The final index can depend on $w$.\\[3pt]
+\S\S2.3.2--3 &
+K's $E,F,\mathsf{IH},\mathsf{map}$ are $E,F,H,M$ below. For
+$X:I\to U_d$, $e:\Pi_z X(z)\to O(z)$ and recursive field $f$,
+all continue at $C(\lambda u.\,e(r(u),f(u)))$. At $\iota(y,o)$
+the input at $z$ is $\mathsf{Id}_I(y,z)\times\mathbf1_i$ and the output
+on $x$ transports $o$ along $\pi_1x$.\\
+\hline
+\end{tabular}
+
+\paragraph{Type-directed readings.}
+For $\sigma:\Gamma\to\Delta$ and $t$ over $\Delta.A$ we use
+$(\lambda t)[\sigma]\equiv\lambda(t[\sigma^+])$ with
+$\sigma^+=(\sigma p,v)$, where $v$ is the last variable.
+The lifted substitution targets $\Delta.A$, so it acts on the body
+(\S4.2.3). For $P:\Pi_{y:A}\mathsf{Id}_A(x,y)\to U_j$, the base of
+$\mathsf J$ has type $P(x,r_x)$ (\S4.2.7). The terminal signature
+method $b_\iota:\Pi_{o:O}Q(\iota(o))$ returns $b_\iota(o)$ at
+$\iota(o)$ (\S4.2.8). These conventions fix the substitution direction
+and supply the arguments required by the displayed types.
+
+\paragraph{An open test.}
+With motive level $\ell$, put $L=i\vee\ell$. The four signature
+eliminations defining $E,F,H,M$ use motive levels
+$d+1,\ d\vee j,\ d\vee(L+1),\ d\vee L$ respectively.
+The extra successor for $H$ occurs because it produces a type in $U_L$.
+At a variable signature $S$ the decoder and data eliminator still obey
+\[
+ e_S(z,c_S(z,x))\equiv F_S(z,x),\qquad
+ L_S(z,c_S(z,x))\equiv b(z,x,M_S(L_S,z,x)).
+\]
+Here $L_S$ denotes the data eliminator with its motive and method fixed.
+After any typed substitution let $u\equiv v:A$ be either equation.
+Pairing gives $(\mathrm{id},u)\equiv(\mathrm{id},v)$, so for every type
+$B$ over the extension by $A$ we may convert between
+$B[\mathrm{id},u]$ and $B[\mathrm{id},v]$, even when a fold at $S$
+cannot reduce. In the construction from ordinary
+IR in K~\S3.3 the two laws at neutral $S$ are only propositional.
+Consequently that construction alone would not justify this step.
+
+\paragraph{Two directions for judgemental derivability.}
+Let $\mathcal S$ denote the open equations in their parameter contexts
+and $\mathcal D$ the checked finite trees. Use the same annotated
+expressions in both. They record the intermediate telescope of a
+composite, the target telescope and type of a substitution on a term,
+and both types on abstraction and application. For each context,
+substitution or term equality $c$ we have
+\[
+  \mathcal S\vdash c\quad\Longleftrightarrow\quad
+  \mathcal D\vdash c\quad\Longleftrightarrow\quad
+  c\text{ is represented in the typed quotient }Q.
+\]
+
+For the first equivalence, check the declarations once at arbitrary external
+levels. Insert their type formation proofs at constant and stability
+rules. For a primitive equation in $\mathcal D$, insert the formation
+derivation for the common closed type as well as both typing derivations. Open its closed equation by applying successively to the last
+variables. Conversely, abstract the open row over its parameter
+telescope in reverse order. The left and right abstractions reproduce
+the checked row. Opening $f$ means $f[p]\,v$, and binary application
+is recovered by substituting $(\mathrm{id},u)$ in the opening.
+The two descriptions agree by the comprehension and product laws.
+These operations extend by induction over a finite derivation.
+For example, the indexed data elimination row binds
+$I,O,S,P,b,z,x$ in that order. No constructor for $S$ is chosen.
+
+For the second equivalence, take well-typed representatives modulo derivable
+equality in each fibre. The annotation on an application gives
+$B[\mathrm{id},u]$ and on a substitution gives $A[\sigma]$.
+Simultaneous induction on typing and equality identifies these
+boundaries with the declared ones. The variable case decomposes
+equality of extended contexts, and conversion composes the two
+type equalities. Thus adjacent representatives may be converted at
+the common boundary. Typed congruence gives independence of the
+choice. In particular the quotient of terms at $U_i$ agrees with
+the quotient of types at $i$, including substitution along this
+identification. Conversely, equal representatives in a fixed fibre
+are related by its defining derivable equality.
+
+\paragraph{The closed fibre.}
+Take ordinary IR with $i=j=0$, $O=\mathbf1_0$. The Boolean alternatives
+for $N$ are an immediate end and a recursive field of width $\mathbf1_0$
+followed by an end. Evaluating at $\star_0$ suffices in the second
+case since $f\equiv\lambda u.\,f(\star_0)$ by product and unit $\eta$.
+For the primitive recursive program $q$ use the indexed signature at
+$i=j=k=0$ with $I=N$, constant unit output, and
+\[
+ B_q(x)=\Sigma_{y:N}\mathsf{Id}_N(\widehat q(y,x),0),\qquad
+ S_q=\sigma(N,\lambda x.\,\delta(B_q(x),\pi_1,\lambda w.\,\iota(x,\star_0))).
+\]
+The same program, with predecessor first, defines
+$A_q=\Pi_{x:N}D_{S_q}(x)$. Thus $Q$ has an inhabitant of $A_q$
+exactly when a closed term at $A_q$ has a checked tree. Each direction
+also holds with the open rules. Judgementally equal representatives
+of the type give the same answer by conversion.
+
+\paragraph{Scope of the comparison.}
+If there is an initial object among set-based categories with families
+carrying this very equational signature, the closed test has the same
+answer there. A displayed proof interprets in that algebra by the
+operations and equations just listed. In reverse, initiality supplies
+a structure-preserving map to $Q$ and hence a map on the indicated
+closed fibre. Morphisms here preserve all the specified structure.
+This is a mathematical observation conditional on that
+presentation of the signature. The Lean proof needs neither an
+independently formalised initiality theorem nor a general dependent
+eliminator for a quotient inductive-inductive type.
+
+The universal quantifier over presentations in the formal comparison
+ranges over algebras of labels for contexts, substitutions and terms.
+Operations on labels are total. Three typed partial equivalence relations
+satisfy the displayed laws and regularity, including recovery of the
+last type from a valid extension. If each such presentation has some
+term at $A_q$, take the syntactic one first. Its term is derivable,
+so interpreting the derivation supplies one common expression for
+every presentation. Erasing annotations gives a derivation of the
+erased expression. The converse for \emph{existence} at this $q$ also
+follows via the set-theoretic comparison. Erasure need not even
+determine the target context of a substitution.\code{erased-target}
+
+\paragraph{Two checks on the erased calculus.}
+First keep the \emph{same} raw judgement, including its context.
+One may ask for explicit typing premises at the rules for constants
+and equations. Prove admissibility by induction on derivations,
+using the lemma that a valid substitution judgement gives valid
+source and target contexts. In a valid context every symbol schema denotes a
+type.\code{erase-schemas} For each computation rule the common type is formed
+and the two sides have that type.\code{erase-laws} These verifications
+use the symbolic parameters, before any instance is substituted.
+Forgetting the extra premises in the other direction is immediate.
+Hence each open judgement has the same derivability in the two versions
+of the erased calculus.\code{erase-admissible} This in turn gives the
+comparison on closed programs in the version with explicit premises.
+\code{erase-comparison}
+
+Second, the unrestricted comparison on erased syntax gives a terminating
+search on finite proof certificates. The type-theoretic verifier accepts
+a certificate only at the intended conclusion,\code{term-sound} and every
+derivation of some inhabitant gives an accepted certificate.\code{term-complete}
+On the set side both directions use the actual lists of axioms allowed
+in the external union.\code{seq-sound}\code{seq-complete} Test the input
+first. On success, enumerate natural numbers and decode each as a finite
+tree, substituting a fixed tree for invalid codes. Every finite tree has
+a code. The provability comparison supplies existence of an accepted
+tree on the other side. Given any successful code $m$, induction on
+the distance to $m$ proves accessibility of the initial search state
+under the operation of advancing after failure. The search calls itself
+only in this case.\code{find-proof} Its stopping argument uses existence
+without computing an upper bound on the running time from the input proof.
+For these two functions the termination proof from type theory to set theory
+uses classical choice. The reverse direction uses the direct lower bound
+and needs no choice.
+
+\paragraph{Where heights are measured.}
+We measure $\mathcal D$ before taking quotients. In $J(h,b;q)$ the
+two universe rules require $r<h$. Thus $U_h$ can occur as the type
+of $U_{h-1}$. In $J^*(h,b;q)$ only IR and IIR heads and their equations
+are capped. Include $s,d$ and the motive level of any signature
+or data elimination, all strictly below $h$. In both cases traverse
+every premise, including declaration checks, and use one list of at
+most $b$ levels for the term and type formation. Record $d$ when
+$i=d<j$ at a family, constructor, decoder or data eliminator, or at
+a decoder or data computation equation. A signature fold carries
+a height restriction even though it records no effective level.
+For instance, at $i=j=0$ in ordinary IR, the data eliminator with
+$\ell=1$ passes the outer head test at $h=2$, yet its method type
+uses the fold for $H$ at level $2$. This fails even the primitive
+restriction. The bounds compare existence at the same $q$, without
+assigning a cost to a quotient class or renaming every proof.
+
+\paragraph{Formal checks.}
+The formalisation checks the table of constants and equations\code{spec-builder}
+and relates derivations by the displayed rules to derivation trees\code{spec-correspondence}.
+For open judgements the quotient construction recovers every cell\code{spec-cells}.
+The Russell correspondence commutes with substitution\code{spec-russell},
+and conversion along an instance of a rule preserves derivability in
+either direction\code{spec-law}. For the closed query one can use
+intrinsic terms\code{spec-typed} or quantify over presentations\code{spec-all}.
+The height bound records exactly the universe indices occurring in a
+tree\code{spec-height}.
+
+The identification of the printed rules above is a mathematical
+comparison. K~\S\S3.4 and 4.6 describe the scope of the
+\href{https://doi.org/10.5281/zenodo.17429493}{Agda supplement}.
+In particular the semantic formalisation uses a shallow interpretation
+of closed terms. The result here concerns the stated calculus and
+makes no claim about the full native language of Agda.
+
+\endgroup

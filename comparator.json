@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LevelTests.classification",
+    "LevelTests.unbounded",
+    "LevelTests.inclusion",
+    "LevelTests.shape",
+    "LevelTests.separation"
+  ],
+  "definition_names": [
+    "LevelTests.tables",
+    "LevelTests.target"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

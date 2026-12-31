@@ -1,5 +1,5 @@
 name = "IIR"
-defaultTargets = ["IIR"]
+defaultTargets = ["IIR", "Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -7,3 +7,12 @@ warningAsError = true
 
 [[lean_lib]]
 name = "IIR"
+
+[[lean_lib]]
+name = "Solution"
+
+# Statement only. The five claims and two data fields are left open for
+# Comparator. Challenge imports Std alone and is outside the proof library.
+[[lean_lib]]
+name = "Challenge"
+leanOptions = { warningAsError = false }

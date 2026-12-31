@@ -1,0 +1,196 @@
+\title{The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels}
+\hypersetup{pdftitle={The Proof-Theoretic Strength of General Indexed Induction–Recursion: An Exact Classification by Universe Levels},pdfauthor={Peter Zhang}}
+\author{\href{https://orcid.org/0009-0004-3750-8729}{Peter Zhang}\\[.2em]{\normalsize Bedrock Institute}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that general indexed induction--recursion (IIR) with countably
+many universes has the same proof-theoretic ordinal as KP extended by
+arbitrarily long finite membership chains of recursively Mahlo sets.
+We take KP with Infinity and add one axiom for each finite chain
+length. We sharpen this result to an exact classification of the finite
+fragments of IIR by bounding both the universe height and the number of
+distinct effective data levels in a single derivation. A data rule used
+in the derivation makes its data level effective if it permits both
+branching at that level and an output type in a higher universe.
+Each effective level contributes one recursively Mahlo set to the chain.
+The correspondence extends to provable well-foundedness, both for the
+full theory and for each finite fragment. For any primitive recursive
+program defining a binary relation, the type theory proves the relation
+well founded if and only if the corresponding set theory does so for
+the same program. We formalise these results in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose a constructor for well-founded trees can ask for a family of
+subtrees and then inspect a value attached to each of them before
+deciding what else to ask for. The choice of possible values matters.
+If the values are codes for small types, the next request can have
+one position for each element of the type just decoded. The tree and
+its interpretation must be generated together. We measure the strength
+of this principle and determine how it changes when we repeat the
+construction in higher universes.
+
+There is a distinction even at a fixed height. The decoder may have a large
+output type even though each family of recursive arguments must be
+indexed by a type in a universe below the data universe. Conversely,
+the indexing type for such a family may lie in the data universe
+while the output type lies there too. Neither use has the cost of their combination.
+An index type can separate the level of the data from the level of
+the branches. Counting all occurrences of a large codomain therefore
+gives the wrong measure.
+
+We work in the theory of general indexed
+induction--recursion, written $\GI$, with the countable hierarchy of Russell-style
+universes indexed in the metatheory as in Kov\'acs~\cite[\S\S 2, 4.2]{K26}.
+We specify the ordinary and indexed primitives together in
+Section~\ref{sec:calculus}. In particular a signature is itself a term,
+its recursive continuation can inspect a whole family of outputs, and the
+index of the result may depend on those outputs. The two computation rules for
+the generated family hold even at a variable signature.
+
+\paragraph{What is compared.}
+For a binary primitive recursive program $q$, write $y\prec_q x$
+if $q(y,x)=0$. In type theory we ask for one closed term giving
+accessibility at every input. In set theory we ask for a proof that
+every progressive subset of the natural numbers is the whole number
+domain. Write $\Acc(q)$ and $\WF(q)$ for the two tests.
+Both use the very same finite program, including the order of its
+arguments. In particular we can compare tests even when the relation is
+not linear or is not known to be well founded.
+
+Use $\KP$ with Infinity, and let $\A,\I,\M$ denote respectively
+admissible, recursively inaccessible and recursively Mahlo domains.
+Each domain is transitive. A word $w$ in these letters represents a
+chain linked by membership, read from the inside out.
+Let $\Th(w)$ assert the existence of such a chain over $\KP$,
+with $\Th(\varepsilon)=\KP$ for the empty word.
+Section~\ref{sec:domains} specifies the finite tests for the three
+letters and proves their adequacy. Every union of theories below is
+external. For each fixed finite length there is a separate assertion.
+Witnesses for different lengths need not agree.
+
+A derivation has height at most $h$ if the indices $i$ at its universe
+rules are all strictly less than $h$. We include their substitution
+rules and all the premises checking declarations and equations. At a
+use of the data operations, let $i$ be the level allowed for branching,
+$d$ the data level and $j$ the level of the output type. Call $d$
+\emph{effective} at this use if $i=d<j$. The operations counted here are
+formation of the family, introduction, decoding, data elimination, and
+the last two operations' computation rules. We count distinct levels.
+Write $J(h,b;q)$ if a single derivation of an inhabitant of $\Acc(q)$
+has height at most $h$ and uses at most $b$ effective levels.
+The test itself requires $h\ge2$.
+
+\begin{theorem}[Finite universes]\label{thm:joint}
+Let $h\ge2$, $b\ge0$ and $a=\min(b,h-1)$. Put
+\[
+  W(h,b)=
+   \begin{cases}
+      \varepsilon &(h,b)=(2,0),\\
+      \M^a\I^{h-1-a}&\text{otherwise},
+   \end{cases}
+ \qquad R(h,b)=\bigcup_{n<\omega}\Th(W(h,b)\A^n).
+\]
+For every $q$,
+\[
+       J(h,b;q)\quad\Longleftrightarrow\quad R(h,b)\vdash\WF(q).
+\]
+The equivalence still holds if we require that every effective level
+lie in $\{0,\ldots,a-1\}$. It also holds if we bound the height just
+at the induction--recursion primitives and their equations, allowing
+the other rules of type theory arbitrary finite height.
+\code{joint}\code{front}\code{primitive}
+\end{theorem}
+
+Read the first few cases as follows. Each entry gives the word
+\emph{before} the arbitrary admissible tail. In particular the top left
+entry allows as many admissible domains as a finite proof requires.
+\[
+\begin{array}{c|ccccc}
+ h\ \backslash\ b & 0 & 1 & 2 & 3 & 4\\ \hline
+ 2 & \varepsilon & \M & \M & \M & \M \\
+ 3 & \I^2 & \M\I & \M^2 & \M^2 & \M^2 \\
+ 4 & \I^3 & \M\I^2 & \M^2\I & \M^3 & \M^3 \\
+ 5 & \I^4 & \M\I^3 & \M^2\I^2 & \M^3\I & \M^4
+\end{array}
+\]
+In the second column increasing the height adds a recursively
+inaccessible domain above the one recursively Mahlo domain. Allowing
+arbitrary height gives precisely the union over $\M\I^n$. The theory with two
+recursively Mahlo domains has a strictly greater proof-theoretic
+ordinal than this union.
+In each row, the first entry from which the word stays constant is $\M^{h-1}$. Repeated use of an effective level adds nothing to the count.
+
+For any of the tests let $o$ denote the supremum of the order types of
+the \emph{actual} strict well-orders of $\N$ for which the test succeeds.
+Section~\ref{sec:orders} proves the following sharpness statement.
+\begin{theorem}[Strict comparison]\label{thm:lex}
+Take two feasible pairs $(h,b),(h',b')$ and form $a,a'$ as above.
+Then
+\[
+ o(R(h,b))<o(R(h',b'))\quad\Longleftrightarrow\quad
+      (a,h)<_{\lex}(a',h').
+\]
+Implication between the two tests for all programs is equivalent to
+the corresponding non-strict lexicographic inequality.
+\code{comparison}
+\end{theorem}
+
+The two bounds can be traded against each other. For any positive
+integer we construct a well-order for which one extra effective level
+saves exactly that many universe levels. Thus a proof of low height and a proof using few
+effective levels need not give a proof satisfying both bounds.
+This phenomenon already occurs at height two.
+
+\paragraph{Removing the bounds.}
+Every proof uses only finitely many levels. Each finite admissible tail
+above a given Mahlo chain fits below one more Mahlo domain. Conversely,
+already the empty tail suffices to recover each finite Mahlo chain. We
+deduce the comparison for the full theory.
+\begin{theorem}[Unrestricted theory]\label{thm:whole}
+Let $\E=\bigcup_{m\ge1}\Th(\M^m)$. For each $q$,
+\[
+ \GI\vdash\Acc(q)\quad\Longleftrightarrow\quad
+ \E\vdash\WF(q),\qquad
+ o(\GI)=o(\E)=\sup_{m\ge1}o(\Th(\M^m)).
+\]
+Moreover, the identity between the two Boolean constructors has no
+closed inhabitant in $\GI$ if and only if $\E$ has no derivation of
+the empty sequent.
+\code{exhaust}\code{whole}\code{wholecon}
+\end{theorem}
+
+The consistency equivalence is proved in the surrounding classical
+metatheory. Its proof uses the program constantly zero, whose
+predecessor relation has a loop. The restriction to actual well-orders of $\N$
+enters only in the ordinal comparison. We do not impose the arithmetic
+soundness of all the theories as a hypothesis for the program theorem.
+
+\paragraph{Background.}
+The calibration of universes and well-founded trees by admissible
+sets goes back in particular to Griffor and Rathjen~\cite{GR94}.
+Rathjen analysed recursively Mahlo reflection in set
+theory~\cite{R91}. Setzer's type theory with a Mahlo universe
+\cite{S96} and later work on its predicative justification
+\cite{DS24} address the problem of reflecting closure into smaller
+universes. The interpretation of constructive set theory with
+inaccessible sets by Takahashi~\cite{T25} gives a related use of
+reflection. Our lower bound must produce closed terms of the specified
+type from proofs in a classical theory. In particular the use of
+classical reasoning in the latter has to be accounted for.
+
+Dybjer and Setzer first gave finite presentations of
+induction--recursion~\cite{DS99,DS03} and then extended the construction
+to indexed families~\cite{DS06}. They asked how high in the
+admissible hierarchy one needs to go to construct a model of their
+theory. Setzer~\cite{S08} discusses the associated strength bounds.
+The possibility of iterating a definition at independently chosen
+universe levels changes this question. We separate the calculation for
+the modern calculus from the model question for the historical logical
+framework in Section~\ref{sec:verification}. Kov\'acs proves
+canonicity for closed terms~\cite{K26}. We determine exactly which
+programs give rise to inhabited accessibility types.

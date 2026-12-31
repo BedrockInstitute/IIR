@@ -1,0 +1,349 @@
+\section{Strictness and the cost of a proof}\label{sec:orders}
+
+We separate theories by a single primitive recursive order at
+each step. The weaker theory proves induction up to each specified
+standard point. Proving induction on the whole order requires handling proofs
+whose lengths can be nonstandard in a model of that theory.
+
+\subsection{An order built from proofs}
+
+Take $S=\KP+C$ for a membership sentence $C$, or
+$S=F_m=\bigcup_n\Th(\M^m\A^n)$ with $m\ge1$, or $S=\E$.
+In the unions each proof uses just one finite stage. Write $G(i)$
+for the existence of a table as defined below, expressing at standard $i$ the chain
+$\M^m\A^i$ or $\M^{i+1}$ respectively.
+
+Put $p(x,y)=(x+y)(x+y+1)/2+y+1$ and $[x,y,z]=p(x,p(y,z))$.
+Use finite Horn rules for computations, proofs and syntax checks.
+With bound $b$ search for $h,V<b$ and let the bit of $V$ at
+$p(i,z)$ record whether row $i$ contains fact $z$ for $i,z<h$.
+Require the target and justify each marked fact by a rule with
+arguments below $h$ and premises in earlier rows.
+We specify the pairing by
+$p(0,0)=1$, $p(x+1,0)=p(0,x)+1$ and $p(x,y+1)=p(x+1,y)+1$.
+We use two bounded checks.\code{check}\code{issuer}
+
+\begin{itemize}
+\item $D(k,u,y,x)$ checks that program number $k$ outputs zero at $(y,x)$, with bound $u$ and target $[k,p(y,p(x,0)),0]$.
+\item $H_S(k,d)$ checks a proof with bound $d$. Let $L(k)$ assert
+that for every number domain and total positive injective pairing
+satisfying the recursion equations for $p$, some set of numbers
+closed under the computation rules validates induction along the relation
+given by its zero-output entries for $k$. For $\KP+C$ check an $S$ proof of $L(\bar k)$. For a union find $i<d$ and check a $\KP$ proof of
+$G(\bar i)\to L(\bar k)$. Bars denote variables guarded by numeral
+descriptions, also checked within $d$.
+\end{itemize}
+
+On standard numbers, if $q$ compiles to $k$,
+$Q_k(y,x)\equiv\exists u\in\omega\,D(k,u,y,x)$ means $y\prec_q x$.
+A finite computation fits some bound, and row induction verifies it.
+In any $\KP$ model row induction puts every checked edge in every
+closed set, even on nonstandard inputs. For fixed $q$ each closed
+set contains its graph by induction on subprograms and numerical
+induction at recursion. Requiring agreement on the correct arities
+of these finitely many subprograms and auxiliary operations gives
+bounded conditions preserved by the rules. Separation thus gives a
+closed set exact at $q$, so $\WF(q)$ implies $L(\bar k)$.
+Consequently $S\vdash\WF(q)$ implies that for all sufficiently
+large standard $d$ we have $H_S(k,d)$, discharging the finite stage by
+$G(\bar i)$ if needed. Conversely standard success gives
+$S\vdash L(\bar k)$ since $S$ supplies that stage.\code{graph}\code{values}
+
+Decode triples by unique decomposition below the code. Define edges
+with predecessors on the left. Only the second rule requires
+$\ell=[k,d,0]$.
+\[
+ \begin{aligned}
+ {[\ell,x,0]}&\mathrel{R}[\ell,x,t] &&(t>0),\\
+ {[\ell,y,s]}&\mathrel{R}[\ell,x,t] &&
+ (H_S(k,d),\ \exists u<s\,D(k,u,y,x)).
+ \end{aligned}
+\]
+Thus computation witnesses remain unbounded at fixed proof bound.
+In a valid walk $[n,h,V]$ the bits of $V$ select in each row
+$0,\ldots,n$ exactly one vertex below $h$. Each successive vertex
+is an $R$-predecessor of the previous one. Compare walks numerically at the first difference, placing
+proper extensions before prefixes. Compare copies by code. Invalid
+codes come first in numerical order. On $\N$ this gives a primitive recursive
+strict linear order $W_S$.\code{walk}
+
+Suppose each accepted column supplies induction for $Q_k$.
+For an $R$-progressive set, separate in each column the $x$ with
+all $[\ell,x,t]$ in the set. Given this for the $Q_k$-predecessors,
+progressiveness gives row zero, then every row. Apply the
+assumed induction. Other columns need only these two steps, and
+unparsed vertices have no predecessors.
+
+For a progressive set on walks first handle invalid codes by numerical
+induction. Induct on the last vertex of a prefix to prove that all
+walks extending it, including copies, belong to the set if all walks
+smaller at a first difference within it do. This property quantifies
+over codes and admits bounded separation. Induct numerically on the
+next vertex, applying the outer hypothesis there, then on the codes
+of copies. Numerical induction on the first vertex finishes.
+\code{induction}\code{rows}
+
+Fix a standard $n$. Disable the second rule for $\ell\ge n$.
+In any model of $S$, retained proof checks have standard
+$k,d<\ell<n$. Induction from $L(\bar k)$ descends to the subrelation
+$Q_k$ by row induction, even for nonstandard computation bounds.
+Thus $S$ certifies the modified order by completeness.
+
+Comparisons agree on pairs from the \emph{original} closed segment
+through $n$. Invalid codes stay invalid. If $n$ is invalid only these
+occur. Otherwise each valid walk in the segment starts no higher
+than the first vertex of $n$, hence below the number $n$. If there are edges, all vertices have the first vertex's column
+by induction on position, and the column number is smaller still. Thus the original open and
+closed restrictions, with outside points isolated, are subrelations
+of the modified order in every model. Both are certified in $S$.
+The identity embedding of the segment need not have initial image.
+\code{pieces}
+
+In the classical metatheory assume every strict linear order certified
+by $S$ is well founded.
+By the comparison each point of $W_S$ lies in a well-founded segment
+and has rank below $o(S)$. Conversely take a certified linear order
+and its accepted column. Send $x$ to the least valid walk ending at
+$[\ell,x,0]$. Singletons exist. For $y\prec_q x$ use $D(k,u,y,x)$
+to append $[\ell,y,u+1]$ and $[\ell,y,0]$. The image
+of $y$ lies at or below this extension. This embeds the order, proving
+$\type(W_S)=o(S)$.\code{value}
+
+Even an arbitrary certified relation has a strictly increasing rank
+function into some $\alpha<o(S)$. Within a finite stage proving its
+induction, use the corresponding single column. Justify induction
+there as above and add a vertex above it. The walk argument still certifies the resulting linear order.
+Use the ranks of the least walks as above, taking $\alpha$ to be
+the rank of the least walk ending at the added vertex. In particular $S$ cannot certify
+$W_S$.\code{rank}\code{order}
+
+\subsection{Handling all columns at once}
+
+Work in an arbitrary model of the stronger theory. An internal
+proof may contain nonstandard formula codes. Moreover, a progressive
+set may be missing from the domain interpreting that proof.
+
+For the first issue fix an admissible $d$. Say a formula holds at an
+assignment in $d$ if the pair occurs in some valid graph in the
+ambient model. Each entry requires the atomic test or appropriate
+entries for its immediate subformulas. A universal requires every
+extension by an element of $d$. Validity is bounded and preserved
+by unions. Bounded collection over $d$, filtering out invalid graphs
+and taking the union, gives the converse universal clause. Induct
+on proof rows with simultaneous assertions for lookup, substitution,
+duality and sequent validity at all assignments. Duality handles
+cut. Ambient induction restricted to $d$ gives set induction.
+For bounded codes require evaluation records in $d$ for the true
+sign at each assignment. At a bounded universal collect the records
+in $d$ as in Section~\ref{sec:domains}. This handles separation and
+collection even for internal codes. The numeral guards now give
+in $d$ the assertion $L(k)$, provided in the union case that $d$ sees $G(i)$.
+\code{truth}\code{proof}
+
+Take an admissible $a\in d$. The number set and $Q_k$ agree in
+$a,d$ and the ambient model by uniqueness of arithmetic records.
+In $d$ the closed set given by $L(k)$ supplies induction for $Q_k$.
+It need not belong to $a$. Put $\theta=a\cap\mathrm{Ord}\in d$.
+In $d$ form the increasing stages
+\[
+ X_\alpha=\{x\in\omega\mid
+   \exists\beta<\alpha\ \forall y\in\omega\
+     (Q_k(y,x)\to y\in X_\beta)\},\qquad \alpha\le\theta .
+\]
+Stage tables have bounded verification. Collect earlier tables,
+filter, unite by uniqueness and append one row. In $a$ this gives the same
+stages below $\theta$. If all predecessors of $x$ lie in
+$X_\theta$, each lies in an earlier stage since $\theta$ is a limit.
+Collect witnessing tables and indices in $a$ over the predecessor
+set. The union of the successors of the indices bounds them below $\theta$.
+Thus $X_\theta$ is progressive, so in $d$ it equals $\omega$.
+Ambient induction puts every stage into any ambient progressive set.
+The argument also transfers induction for any fixed program.
+\code{closure}
+
+The assertion $G(i)$ asks for a set containing a domain $d$ and a
+valid table with row $(d,i)$. Each row $(u,j)$ requires for every
+$l\in j$ a row $(v,l)$ with $v\in u$. For $F_m$ each domain is
+admissible and each zero row ends an $\M^m$ chain. For $\E$ each
+domain is Mahlo and contains its index. Standard chains give such
+tables by transitivity and are recovered by following predecessors.
+
+At internal numerical indices, prove by induction on $j$ for all
+tables that in $u$ for each $l\in j$ we have $G(l)$. The chosen $v$ sees
+the earlier assertions by induction. In $u$ unite all valid tables
+belonging to $v$. Validity is bounded, and old rows retain their
+witnesses. Append $(v,l)$ and package the result with $v$. Thus
+the domain at $i+1$ can interpret the proof at $i$, with its member
+at $i$ available for transfer.\code{prepare}
+
+Put $P_m=\Th(\M^m)$. Inside the last Mahlo domain of $P_{m+1}$,
+start the $F_m$ table with the preceding chain. At each successor
+reflect a trivial request to get an admissible containing the previous
+table and last domain. Append the new row. Numerical induction and
+bounded collection over $\omega$ supply a set bounding witnesses for
+all internal indices. This verifies every column there. Transfer
+once more for the fixed walk order to obtain $P_{m+1}\vdash\WF(W_{F_m})$.\code{covered}
+
+Define $\KP\Pi_3$ by adjoining to $\KP$ the scheme \eqref{eq:reflect}
+with $T_B(p)$ replaced throughout by
+$\forall x\,\exists y\,\forall z\,D(z,y,x,p)$ for bounded $D$.
+A vacuous last quantifier recovers two-block reflection.
+Take the universal test $B$ of Proposition~\ref{prop:tests}.
+Let $C(x,p)$ say that $x$ passes the admissibility test, contains
+$p$ and satisfies $T_B^x(p)$. Apply three-block reflection with
+the seven tests and an arbitrary extra parameter to
+\[
+ \forall p\,\exists x\,\forall y\,(\neg B(y,x,p)\lor C(x,p)).
+\]
+Indeed, for a total request use two-block reflection, otherwise a
+counterexample. In the resulting domain totality applied at
+the chosen $x$ supplies a $y$, forcing $C(x,p)$. We thus have Mahlo domains above
+any parameter. Build the tables for $\E$ as before, including the
+index at each step from zero on. This gives
+$\KP\Pi_3\vdash\WF(W_{\E})$.\code{whole-order}
+
+In classical set theory with choice the hereditarily countable sets
+model $\KP\Pi_3$. For reflection close the parameters and $\omega$
+under elements and chosen witnesses on finite tuples in countably many
+steps to obtain a countable transitive elementary substructure.
+The ambient model of hereditarily countable sets contains every
+external subset of $\N$, including the accessible points. This gives
+actual well-foundedness for its certified orders and those of the
+theories compared below it. For arbitrary $C$ reliability remains
+a hypothesis.\code{hc}
+
+\subsection{Reading off the spectrum}
+
+Let $D(w)=\bigcup_n\Th(w\A^n)$ and
+$B_b=\bigcup_n\Th(\M^b\I^n)$. By the finite comparison $B_b$
+gives exactly the program tests obtainable with count bound $b$
+at some height. One further $\I$ supplies any finite admissible tail.
+Conversely take an empty tail at sufficient height. For $b=0$ the
+jump from $\varepsilon$ to $\I^2$ covers length one too.\code{unlimited}
+
+Write inequalities for ordinals. Each upward step also preserves
+all $\WF(q)$ consequences. For $w=\M^b\I^j\ne\varepsilon$ we have
+\[
+ \Th(w)<D(w)<\Th(w\I),\qquad B_b<P_{b+1},\qquad \E<\KP\Pi_3 .
+\]
+Indeed, admissibles $a\in d$ with $d$ satisfying a pure additional
+sentence $C$ suffice to certify $W_{\KP+C}$. Its rank bound in
+the certifying theory gives strictness. For the first step take the
+last domain of $w$ and the next admissible. The chain tests are bounded there. For the second, interpolate
+the sentence asserting $w$ and that every set belongs to an admissible.
+It supplies all standard tails, and the final $\I$ models it and
+contains an admissible. This also gives $D(\varepsilon)<\Th(\I)$
+using just the covering assertion.\code{mixed-rise}\code{mixed-next}\code{placement}
+
+Inside the last Mahlo domain of $P_{b+1}$ trivial reflection gives
+that covering assertion. Reflect it with any parameter and, for
+$b>0$, the preceding chain's top. This supplies an $\I$ above both.
+As before build tables whose rows are $\I$ domains containing their
+indices and each carrying a chain of $b$ Mahlo domains, possibly
+different chains. One sentence asserts a set bounding table witnesses
+for every internal index. Induction and collection prove it inside
+the last Mahlo domain. Reading off standard indices gives all of
+$B_b$, so $P_{b+1}$ certifies the interpolating theory's order.
+For $\E$ use $W_{\E}$.\code{pack}\code{separate-b}\code{whole-order}
+
+This proves Theorem~\ref{thm:lex}. At fixed $a$ each step adds an
+$\I$ except for the initial jump. Any larger count after truncation
+supplies $P_{a+1}$. Reverse implication on every program would
+reverse the ordinal inequality.\code{mixed-lex}\code{first-cell}
+In particular
+\[
+ \KPM<P_1<F_1<B_1<P_2<\E<\KP\Pi_3 .
+\]
+For the first step, Proposition~\ref{prop:tests} gives over $\KP$ a
+single reflection instance presenting $\KPM$. A Mahlo domain
+satisfies it and contains an admissible.
+
+The marked-domain theory $\mathrm{KPM}^{+}_{\mathrm{loc}}$ in the supplement
+agrees on membership sentences with the cell $(2,1)$, namely $F_1$.
+Marks are admissibles comparable by membership or equality.
+For every finite list of bounded tests allowing both positive and
+negative occurrences of the marking predicate, and every external
+natural number $n$, there is a single marked domain $d$ reflecting each
+test on the list, with a chain of $n$ further marked domains above $d$. The matrices have no extra bound naming $d$.
+Packing parameters with the witness forces their presence in the
+reflected domain. Conversely, to obtain comparable marks we replace
+domains by stages of one hierarchy generated by finite admissibility
+operations. Collecting earlier stage records transports reflection to the images.
+This specifies the convention used in comparing with
+Setzer~\cite{S08}. The original logical framework is a separate
+question.\code{first-gap}\code{marks}
+
+\subsection{The least cost for a single program}
+
+Given $\GI\vdash\Acc(q)$, minimise first the count $b$, then the
+height $s$. At height $s$
+at most $s-1$ levels can be effective, so the first feasible key is $(b,s)$. By Theorem~\ref{thm:lex},
+\[
+ J(h,c;q)\quad\Longleftrightarrow\quad
+ b\le c\ \land\ \big(s\le h\ \lor\ (b<c\land b+2\le h)\big).
+\]
+Indeed $\min(c,h-1)>b$ precisely when $c>b$ and $h\ge b+2$.
+When the minimum equals $b$ one needs $h\ge s$. The minimal pairs in the product
+order (count, height) are $(b,s)$ and, if $s>b+2$, $(b+1,b+2)$.
+\code{region}\code{optimum}
+
+At a minimal pair $(c,h)$ every qualifying proof has height $h$
+and uses exactly levels $0,\ldots,c-1$. For each effective $i$
+the allocation in Section~\ref{sec:upper} needs above the $c$ Mahlo domains
+at most $h-2-i$ recursively inaccessible domains. Indeed the highest
+effective position is at least $i$ and lower gaps can be filled
+inside the next Mahlo domain. The lower interpretation at count $c$ then gives
+height at most $c+1+(h-2-i)$. Minimality forces $i<c$
+and excludes a missing level below $c$.\code{position-upper}\code{pattern}
+
+Whenever $s\ge\max(2,b+1)$, a well-order realises $(b,s)$.
+Use the natural order at the bottom. Otherwise take the exact order
+for $\Th(W(s,b))$. Adding one more admissible domain suffices to prove it well founded.
+At the same count every smaller feasible height gives a proof-theoretic
+ordinal below this order type by the comparison with one more $\I$.
+For smaller counts, possible when $b>0$, use $B_{b-1}<P_b$.
+
+For $s=b+2+r$ one more effective level saves exactly $r$ units of height.
+For $2\le h\le b+1$ height alone implies the count bound. For $h\ge b+2$
+take $s=h+1$. The proofs at $(b,s)$ and $(b+1,b+2)$ meet the two
+bounds separately, while no single proof meets both.
+\code{witness}\code{saving}\code{simultaneous}
+
+\paragraph{Two accessibility proofs for one program.}
+Take $S=\Th(\M\I^4)$, and let $q$ be the program for $W_S$.
+In this example we can see both the saving and the obstruction
+on a single order. We claim that
+\[
+     J(6,1;q),\qquad J(3,2;q),\qquad \neg J(5,1;q).
+\]
+For the first assertion, one admissible domain above the chain
+suffices to verify $W_S$. It is available in $R(6,1)$.
+For the second, $R(3,2)$ starts with two recursively Mahlo domains.
+The last one contains the shorter chains needed for any fixed
+number of recursively inaccessible domains above the first.
+In particular it supplies the chain just used, including its final
+admissible domain. Both applications of the lower bound give a term
+at exactly the same closed type.
+
+For the third assertion the direction of the comparison matters.
+The upper bound would give a proof of $\WF(q)$ in
+$R(5,1)=D(\M\I^3)$. But the next-domain inequality gives
+\[
+      o(D(\M\I^3)) < o(\Th(\M\I^4)) = \type(W_S).
+\]
+Since $W_S$ really is a well-order, a proof in $D(\M\I^3)$
+would put its type among the ordinals in the supremum on the left.
+This rules out every attempt to combine height at most five with
+count at most one, irrespective of the shape of the proposed term.
+In fact, even an arbitrary height with count zero fails by $B_0<P_1$.
+Thus the two minimal pairs, written in the order (count, height),
+are $(1,6)$ and $(2,3)$.
+
+\paragraph{The cost of initial segments.}
+Finally in $W_{\E}$ choose the point of rank $o(P_{b+1})$.
+From that point on, the strict initial segment below each endpoint has at least this order type.
+Both restrictions have proofs at each standard endpoint. Count $b$
+would put the restriction in $B_b$, hence in a finite stage, giving
+ranks below $o(B_b)<o(P_{b+1})$. The rank bound for relations presented by arbitrary certified programs
+matters here because the program isolates outside points.
+\code{expense}

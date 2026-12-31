@@ -1,0 +1,278 @@
+\section{The calculus and its finite derivations}\label{sec:calculus}
+
+Here we fix the rules that are relevant to the numerical bounds.
+Level parameters range over external natural numbers, and $i\vee j$
+means their maximum. In particular there is no object variable ranging
+over levels. The system has no cumulativity rule.
+
+\subsection{Contexts and type formers}
+
+We use a category with families. Write $A:U_i$ over $\Gamma$ for a
+type of level $i$, $\Gamma.A$ for context extension, and $t:A$ for
+a term. Substitutions $\sigma:\Gamma\to\Delta$ compose associatively
+with identities, the empty context is terminal, and reindexing of
+types and terms is strictly functorial. For the projection $p$ and
+last variable $v:A[p]$, extension by $t:A[\sigma]$ satisfies
+\[
+  p(\sigma,t)\equiv\sigma,\qquad v[(\sigma,t)]\equiv t,\qquad
+  (p,v)\equiv\mathrm{id},\qquad
+  (\sigma,t)\tau\equiv(\sigma\tau,t[\tau]).
+\]
+Here $\equiv$ denotes judgemental (definitional) equality. We include typed
+congruence and conversion throughout. The universe $U_i:U_{i+1}$ is
+stable under substitution. Its terms are the types of level $i$,
+including their equality and reindexing.
+
+Dependent products and sums over $A:U_i$ with fibres in $U_j$ lie in
+$U_{i\vee j}$. For products, abstraction and application to the last
+variable are inverse and stable under reindexing. Under a binder
+$\sigma$ acts by $(\sigma p,v)$. Ordinary application follows by
+substitution for $v$. Sums have pairing, the two projections and
+the judgemental $\eta$-rule for pairs (surjective pairing). The unit type $\mathbf1_i:U_i$ has
+a unique term $\star_i$ judgementally. Thus
+$\mathsf{Lift}_j(A)=A\times\mathbf1_j$ raises the level to
+$i\vee j$ with inverse maps $a\mapsto(a,\star_j)$ and $\pi_1$.
+
+The Boolean type $\mathbf2:U_0$ has constructors $\mathsf t,\mathsf f$
+and dependent case analysis at every level with the two computation
+equations. For $x,y:A$ the type $\Id_A(x,y)$ lies in $U_i$.
+It has reflexivity $r_x$ and based elimination into any
+$P(y,e):U_j$ dependent on $y:A$ and $e:\Id_A(x,y)$.
+The value at $(x,r_x)$ is judgementally the given method at that
+pair. We write $\mathsf{tr}$ for the resulting transport.
+We assume no equality reflection rule and add no axioms for uniqueness
+of identity proofs or function extensionality. Except for the structural operations,
+universes and products, the primitives are constants of iterated
+product type. They can be partially applied. All their laws hold
+under substitution.
+
+\subsection{A signature is a term}
+
+For $I:U_k$, $O:I\to U_j$ and a branching level $i$ put
+\[
+  d=i\vee k,\qquad s=(i+1)\vee j\vee k,\qquad
+  V_X(r)=\Pi_{u:A}X(r(u))\quad(A:U_i,\ r:A\to I).
+\]
+The type $G=\sig_i(I,O):U_s$ has three constructors
+\[
+ \begin{aligned}
+ \iota&:\Pi_{z:I} O(z)\to G,\\
+ \sigma&:\Pi_{A:U_i}(A\to G)\to G,\\
+ \delta&:\Pi_{A:U_i}\Pi_{r:A\to I}(V_O(r)\to G)\to G .
+ \end{aligned}
+\]
+They finish with an index and an output, ask for an ordinary field, or
+ask for recursive arguments. For any $Q:G\to U_m$, the eliminator
+$R:\Pi_{S:G}Q(S)$ takes methods satisfying the following typing and
+computation convention. The method takes the displayed constructor
+arguments and one induction hypothesis for each indicated immediate
+subsignature, and returns an element of $Q$ at that constructor.
+The hypotheses are supplied as a dependent function. The equations are
+\[
+ \begin{aligned}
+ R(\iota(z,o))&\equiv b_\iota(z,o),\\
+ R(\sigma(A,C))&\equiv b_\sigma(A,C,\lambda u.\,R(C(u))),\\
+ R(\delta(A,r,C))&\equiv b_\delta(A,r,C,\lambda w.\,R(C(w))).
+ \end{aligned}
+\]
+In the last equation $w$ ranges over \emph{all} of $V_O(r)$.
+This is stronger as a specification of the method than asking only
+about outputs already known to be realisable.
+
+Four folds describe how a signature acts. Fix a prospective carrier
+$X:I\to U_d$ and a decoder $e:\Pi_{z:I}X(z)\to O(z)$. For $S:G$
+the first two folds give the input type $E_S(z):U_d$ and the output
+$F_S(z,x):O(z)$ for $x:E_S(z)$. Fix also a motive
+$P:\Pi_{z:I}X(z)\to U_\ell$. The other two folds give the hypotheses
+$H_S(z,x):U_{i\vee\ell}$ and an element $M_S(g,z,x)$ of this type
+from a section $g:\Pi_{z:I}\Pi_{w:X(z)}P(z,w)$.
+
+At $S=\iota(y,o)$ take $E_S(z)=\mathsf{Lift}_i(\Id_I(y,z))$
+and $F_S(z,x)=\mathsf{tr}_O(\pi_1x,o)$. The hypotheses form the unit
+type at level $i\vee\ell$ with its canonical element. For
+$S=\sigma(A,C)$ the input is $\Sigma_{u:A} E_{C(u)}(z)$.
+On $(u,x)$ the other three operations continue with $C(u)$ and $x$.
+For $S=\delta(A,r,C)$ write $C_f=C(\lambda u.\, e(r(u),f(u)))$.
+The clauses are
+\[
+ \begin{aligned}
+ E_S(z)&\equiv\Sigma_{f:V_X(r)} E_{C_f}(z),\\
+ F_S(z,(f,x))&\equiv F_{C_f}(z,x),\\
+ H_S(z,(f,x))&\equiv(\Pi_{u:A}P(r(u),f(u)))\times H_{C_f}(z,x),\\
+ M_S(g,z,(f,x))&\equiv(\lambda u.\,g(r(u),f(u)),\,M_{C_f}(g,z,x)).
+ \end{aligned}
+\]
+The carrier and decoder stay fixed as we pass to $C_f$. The four
+fold motives take values at levels $d+1$, $d\vee j$,
+$d\vee((i\vee\ell)+1)$ and $d\vee i\vee\ell$, respectively.
+The level of the type of hypotheses itself can be lower than the
+level of the motive defining it.
+
+\paragraph{Data.}
+At \emph{any} $S:G$ we now have a family $D_S:I\to U_d$ and
+a decoder $e_S:\Pi_{z:I}D_S(z)\to O(z)$. Use $X=D_S,e=e_S$ in the
+four folds. The constructor is $c_S:\Pi_{z:I} E_S(z)\to D_S(z)$.
+Given $P$ as above and a method
+$b:\Pi_{z:I}\Pi_{x:E_S(z)} H_S(z,x)\to P(z,c_S(z,x))$, the eliminator
+$L$ is a section of $P$. The judgemental laws are
+\begin{equation}\label{eq:data}
+ \begin{aligned}
+ e_S(z,c_S(z,x))&\equiv F_S(z,x),\\
+ L(z,c_S(z,x))&\equiv b(z,x,M_S(L,z,x)).
+ \end{aligned}
+\end{equation}
+If $S$ is a variable, the fold on the right may be stuck. The equation
+still authorises conversion in a dependent type. Replacing either
+equation by an inhabitant of an identity type would require a new
+comparison.
+
+Ordinary induction--recursion has a single $O:U_j$ and no index
+parameters. Delete $z$ and $r$ in the preceding rules, use $d=i$ and
+$s=(i+1)\vee j$, and read $V_X$ as $A\to X$.
+At $\iota(o)$ the input is $\mathbf1_i$ and the output is $o$.
+This convention matters because specialising the indexed rules to
+a unit index would retain an identity proof in the input. We read the indexed signature declaration of
+\cite[\S 2.3]{K26} with dependent elimination and three judgemental
+equations, following the ordinary presentation in \cite[\S 4.2.8]{K26}.
+The data laws at a variable signature come directly from \S2.3 of that paper.
+The propositional counterparts constructed there in \S3.3
+would not suffice here.
+
+\subsection{The program test}
+
+Take $i=j=0$ and $O=\mathbf1_0$ in the ordinary rules. Write $T=\iota(\star_0)$.
+The signature $\sigma(\mathbf2,C)$ with
+$C(\mathsf t)\equiv T$ and
+$C(\mathsf f)\equiv\delta(\mathbf1_0,\lambda v.\,T)$
+defines $N:U_0$. Its two inputs are $(\mathsf t,\star_0)$ and
+$(\mathsf f,(\lambda u.\,n,\star_0))$. Evaluating a recursive argument
+and its hypothesis at $\star_0$ gives the successor method of natural
+number recursion. In particular our choice of $N$ already involves
+Boolean elimination returning a signature in $U_1$.
+
+Programs have arity and are built from zero, successor, projections,
+composition and primitive recursion. In a recursion the first input
+varies. The step receives its predecessor and the preceding answer,
+then the remaining inputs. Using the recursor above gives the term
+$\widehat q$. Put $I=N$, $O(x)=\mathbf1_0$ and $i=j=k=0$ in the
+indexed rules, and define
+\begin{equation}\label{eq:program}
+ \begin{aligned}
+ B_q(x)&=\Sigma_{y:N}\Id_N(\widehat q(y,x),0),\\
+ S_q&=\sigma(N,\lambda x.\,\delta(B_q(x),\pi_1,\lambda v.\,\iota(x,\star_0))),\\
+ \Acc(q)&=\Pi_{x:N}D_{S_q}(x).
+ \end{aligned}
+\end{equation}
+At numerals the identity type selecting an edge has an inhabitant
+exactly when the program returns zero.\code{edge}
+The upper bound will also need the interpretation of this test at
+\emph{every} natural number in a possibly nonstandard structure.
+
+\subsection{Finite proofs and judgemental equality}
+
+We specify how we take the theory generated by these operations.
+A context is a telescope. A displayed derivation records the domain and
+codomain on abstraction and application, the intermediate telescope on
+composition, and the target telescope and type on a substituted term. Annotations are expressions
+in the same language. Our three judgements are
+\[
+ \Gamma\equiv\Delta,\qquad
+ \Gamma\vdash\sigma\equiv\tau:\Delta,\qquad
+ \Gamma\vdash t\equiv u:A .
+\]
+A typing judgement is the diagonal case. Take symmetry, transitivity
+with the identical displayed middle expression, change of base and
+target along context equalities, and conversion along a type equality.
+Extend equal contexts by types proved equal over the left context.
+Use typed congruence for each operation with the result stated at the
+left annotations. Thus from $\Delta\equiv\Delta'$, $\Delta\vdash
+A\equiv A':U_i$, $\Delta\vdash t\equiv u:A$ and
+$\Gamma\vdash\sigma\equiv\tau:\Delta$ one obtains
+\[
+ \Gamma\vdash t[\sigma]_{\Delta,A}\equiv
+   u[\tau]_{\Delta',A'}:A[\sigma].
+\]
+Every use of a constant, including its substitution rule, requires
+a derivation that its closed type is formed. Write a primitive
+equation as $l\equiv r:A$ after abstracting its parameters.
+Each use of the equation comes with three derivations in the empty
+context, namely $A:U_m$ for some $m$, $l:A$ and $r:A$.
+Both resource counts include all three derivations.
+These checks succeed for the whole family of declarations,
+at all choices of levels.\code{checked}
+
+A presentation here has total operations on labels for contexts,
+substitutions and terms. Its typed partial equivalence relations
+satisfy the displayed laws and regularity, including recovery of
+the last type from a valid extension.
+
+\begin{lemma}\label{lem:display}
+The generated judgements are exactly those with finite proof trees.
+Taking the quotient in each typed fibre preserves these judgements.
+In particular, for a closed type, inhabitation in all presentations
+of the rules is equivalent to the existence of a single displayed
+closed term derivable at that type.
+\end{lemma}
+
+\begin{proof}
+To form the fibres, attach to an expression a proof of its diagonal
+judgement. Identify two representatives just when there is a proof
+between their expressions. The boundary check is essential here.
+Reading an application with its annotations gives the type $B[t]$,
+and reading a substitution gives $A[\sigma]$. At the last variable
+read the last entry weakened by the projection. Simultaneous induction
+on the rules proves that the read type and target are equal to the
+declared ones, even when the reading starts in an equal context.
+In the variable case decompose equality of extensions. At conversion
+compose the equality already obtained with the converting equality.
+This also gives uniqueness up to judgemental equality of the type of
+each displayed term.\code{coherent}
+
+Consequently we can pick representatives of adjacent fibres and
+convert at their common boundary. Typed congruence makes the result
+independent of those choices. Each operation and equation descends,
+and every equality in the quotient is witnessed by a proof between
+representatives. In the other direction one interprets a finite proof
+in any system of judgements satisfying the displayed laws by induction.
+Applying this to the syntactic presentation itself recovers the finite
+proof, including a representative of a closed inhabitant. The same
+representative then works in every presentation.
+\code{cells}\code{surface}\code{uniform}
+\end{proof}
+
+The comparison concerns the equational judgements. It needs no
+induction principle over arbitrary displayed models of a quotient
+inductive-inductive type. Nor does it identify terms solely because
+their annotations erase to the same word.
+
+\paragraph{Measuring a proof.}
+We measure checked derivations before quotienting. Both conventions
+inspect the premises of each rule, including signature eliminations
+inside the type of a data operation.
+Record $r$ at each use of the formation rule for $U_r$ or its substitution equation, including
+the premises just specified. The condition $r<h$ on this list is
+equivalent to checking the height with all displayed annotations
+included. Indeed the declarations expose their indices in their types,
+and each equation exposes its indices on the two typed sides.
+Induction on the proof now gives the equivalence.\code{height}
+In particular the case analysis in $N$ forces height at least two
+even if the witness term itself uses no case analysis.\code{floor}
+
+For $J(h,b;q)$ take one such term derivation and a list of length
+at most $b$ covering every effective level in it. The interpretation
+will also need a derivation of $\Acc(q):U_0$. Use one list for both
+derivations. Forgetting formation restricts the list to the term proof.
+Conversely there is a fixed formation proof at height two with no
+effective level. Its branching and output types for numbers and
+accessibility are small, and case analysis only builds their signatures
+and folds. Adjoining this proof therefore preserves both bounds.
+\code{formation}\code{sharedBudget}\code{budget}
+Write $\front(h,a;q)$ when we require all effective levels to be
+below $a$ and keep the height bound $h$. For $J^*(h,b;q)$ impose
+the same common list condition, but apply the height bound only at ordinary and
+indexed induction--recursion symbols and equations. At each such use
+require $s\vee d<h$, and include the motive level in this maximum
+for either eliminator and its equations. The proof of
+Theorem~\ref{thm:joint} will go from $J^*$ to the set theory and
+from there to $\front$. There is no need to find a level renaming
+of the input derivation.

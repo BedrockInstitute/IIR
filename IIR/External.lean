@@ -1,9 +1,14 @@
-import IIR.SetTheory.Part14
+module
+
+public import IIR.SetTheory.Hierarchy
+
+@[expose] public section
 
 set_option autoImplicit false
 
-section
-/-! 用任意有限参数、任意有界矩阵和任意有限 KP 表陈述递归 Mahlo 反射。定义不引用 IIR 的语义或程序。 -/
+/-! Recursive Mahlo reflection for arbitrary finite tuples of parameters, bounded
+matrices and finite lists of KP axioms. These definitions use neither the semantics of
+IIR nor program codes. -/
 namespace IIR
 
 namespace RecursiveMahlo
@@ -74,12 +79,14 @@ end RecursiveMahlo
 
 end IIR
 
-end
+namespace SetLogic.Sharing
+variable {n : Nat}
+def ignore (B : F (n+1)) := ren (up (Fin.succ : Fin n → Fin (n+1))) B
+end SetLogic.Sharing
 
-section
 namespace SetLogic.Sharing
 open Seven.Graph Seven.Recode Formula
-variable {D : Type} {n m : Nat}
+variable {D : Type} {M : Model D} {v : D} {n m : Nat}
 
 open Slice Increment
 
@@ -97,12 +104,16 @@ def home (L : Fragment) (A : F n) : F (n+1) :=
 theorem home_bounded (L : Fragment) (b : SetLogic.Pure A) : Matrix (home L A) :=
   .both (matrix_inside ..) (parameters_bounded _ _ ((b.rename Fin.succ).within _))
 
+theorem read_home (L : Fragment) :
+    Sat M (cons v ρ) (home L A) ↔
+      Interior M v L ∧ Members M v ρ ∧ Scoped M v ρ A := by
+  rw [home,Sat,sat_inside,sat_parameters,sat_restrict,scoped_wk]
+  exact Iff.rfl
+
 end SetLogic.Sharing
 
-end
-
-section
-/-! 独立的有限公理模式。每个实例只指定需要在各传递集中成真的一张任意有限 KPM 公理表。 -/
+/-! The axiom scheme takes an arbitrary finite list of KPM axioms to hold in each
+transitive domain. The length of the chain is specified externally. -/
 namespace IIR
 
 namespace RecursiveMahlo
@@ -139,16 +150,24 @@ theorem bounded (j : Fin n) (L : Part) : Matrix (insidePart j L) := by
   | nil => exact matrix_inside _ _
   | cons a L ih => exact .both ((a.property.pure.rename _).within _) ih
 
+/-- A request of index k describes k+1 domains satisfying the same
+finite list L. Each smaller domain belongs to the preceding one. -/
 def many (L : Part) : Nat → F 1
   | 0 => insidePart 0 L
   | k+1 => .and (insidePart 0 L) (bex 0 (ren (fun _ => 0) (many L k)))
 
 def demand (k : Nat) (L : Part) : F 0 := .ex (many L k)
 
+/-- At fixed k the reflection tests still range over all external finite
+lists. Compressing those tests is a theorem of the calibration, not part of
+the definition of a stage. -/
 inductive stage (k : Nat) : AxSet where
   | base {a : F 0} : KP a → stage k a
   | levels (L : Part) : stage k (demand k L)
 
+/-- External union of the stage theories. A finite proof can use finitely
+many lengths and lists. This definition does not demand a sequence witnessing
+all lengths inside the object theory. -/
 def external : AxSet := fun a => ∃ k, stage k a
 
 theorem pure_demand (k : Nat) (L : Part) : Pure (demand k L) := by
@@ -181,5 +200,3 @@ theorem read_demand (k : Nat) (L : Part) :
 end RecursiveMahlo
 
 end IIR
-
-end

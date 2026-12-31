@@ -1,0 +1,926 @@
+\section{Strict bounds and an order of the exact type}\label{sec:hierarchy}
+
+We give a primitive recursive strict well-order whose order type is the
+proof-theoretic ordinal of $\mathsf{GIIR}$. Each restriction to a proper
+initial segment, with all other numbers left isolated, admits a closed
+accessibility proof. The minimum number of distinct effective levels
+needed for such proofs is unbounded. The construction also separates two readings of a proposed
+upper bound for induction--recursion.
+
+For a binary primitive recursive program $q$, the condition $q(y,x)=0$
+is written $y\prec_q x$.
+In set theory $\mathsf{WF}(q)$ asserts that every progressive subset of the
+number domain contains every number, using the computation graph of $q$.
+In the calculus $\mathsf{AccAll}(q)$ asks for a closed proof of accessibility
+at all inputs, including formation of its type. A set is progressive
+if it contains each point whose predecessors it contains.
+For either kind of theory $S$ take the actual strict well-orders on
+$\mathbb N$ whose programs pass the corresponding proof test in $S$.
+Write $o(S)$ for the supremum of their order types.
+The proof test applies to every binary primitive recursive program,
+regardless of whether its zero relation is linear or well founded. We use the same-program theorem of the main paper
+\[
+ \mathsf{GIIR}\vdash\mathsf{AccAll}(q)
+ \quad\Longleftrightarrow\quad
+ \mathsf E\vdash\mathsf{WF}(q).
+\]
+Its use here includes programs that leave most numbers isolated.
+\code{hierarchy-same}
+
+\subsection{The comparison theories}
+
+We use classical $\mathrm{KP}$ with extensionality, full set induction,
+pairing, union, bounded separation and collection, and infinity. The
+infinity axiom requires a nonempty set each of whose elements belongs
+to a further element of the set. A domain is a transitive set containing
+such a set. A domain satisfies a list if the relativisations of all
+its sentences hold there. An admissible domain satisfies $\mathrm{KP}$.
+The reflection scheme of $\mathrm{KPM}$ sends any true instance
+$\forall x\,\exists y\,B(y,x,\vec p)$ with bounded membership matrix to
+a domain containing the parameters and satisfying both the instance and
+any prescribed finite list of $\mathrm{KP}$ axioms. For $\mathrm{KP}\Pi_3$ use
+$\forall x\,\exists y\,\forall z\,B(z,y,x,\vec p)$ instead.
+A recursively Mahlo domain satisfies $\mathrm{KPM}$.
+\code{hierarchy-reflect}
+
+We use the finite tests for domains. Over an ambient $\mathrm{KP}$
+model, a fixed list of seven axioms suffices on a domain for
+admissibility. Adding a single reflection instance for a universal
+bounded test suffices for the recursively Mahlo property. The seven axioms give
+pairing and union bounds, four separations for exact pairs, unions
+and the handling of evaluation records, and one collection for such
+records. In the universal test one parameter carries a bounded formula
+code and its parameters. The responses include evaluations of that
+formula. Correctness for each external formula follows by induction
+on it. In particular we do not
+assume a predicate deciding truth for arbitrary internal formula codes.
+\code{hierarchy-seven}\code{hierarchy-fixed}
+
+\begin{definition*}[Two finite chains]
+Let $m\geq 1$. Over $\mathrm{KP}$ let $P_m$ assert that there are
+$m$ recursively Mahlo domains linked by membership. Let $F_m$ require,
+for each external $n\geq0$, a chain
+\[
+ d_1\in\cdots\in d_m\in a_1\in\cdots\in a_n
+\]
+with the $d_i$ recursively Mahlo and the $a_j$ admissible. The witnesses
+may change with $n$. Equivalently, use any finite list of axioms at each
+kind of domain, with one chain per request. Write $\mathsf E$ for
+the external union of the $P_m$. Every proof in it uses only a finite
+stage, since the longest chain suffices for every shorter one.
+\code{hierarchy-finite}
+\end{definition*}
+
+\begin{definition*}[The local reading of $\mathrm{KPM}^{+}$]
+Add a predicate $\mathrm{Ad}$ respecting extensional equality to
+ambient $\mathrm{KP}$. Set induction uses the expanded
+language, as do bounded separation and collection, with either sign
+of $\mathrm{Ad}$. Marked sets are domains comparable by membership
+or equality. They satisfy pairing, union and the same separation and
+collection schemes internally. For any finite list of bounded matrices
+in this language and any external $n$, require one marked $d$ with
+$n$ successive marked sets above it by membership. For each listed
+matrix take arbitrary parameters in $d$. For every such tuple
+$\vec p$ require
+\[
+\begin{aligned}
+ &\forall x\in d\,\exists y\in d\,B(y,x,\vec p)\\
+ &\qquad\Longrightarrow
+ \exists w\in d\,
+    \bigl(\mathrm{Ad}(w)\land
+            \forall x\in w\,\exists y\in w\, B(y,x,\vec p)\bigr).
+\end{aligned}
+\]
+In $B$ the only permitted free variables are $y,x,\vec p$. Its bounds are variables
+in scope. In particular $d$ is
+unavailable as a further bound. We denote this theory by
+$\mathrm{KPM}^{+}_{\mathrm{loc}}$.
+\end{definition*}
+
+\begin{theorem}[The hierarchy]\label{thm:hierarchy-main}\code{hierarchy-placement}
+For every $m\geq1$,
+\[
+\begin{aligned}
+ o(\mathrm{KPM})&<o(P_1)<o(\mathrm{KPM}^{+}_{\mathrm{loc}})
+     =o(F_1)<o(P_2),\\
+ o(P_m)&<o(F_m)<o(P_{m+1}),\\
+ \sup_{m\geq 1} o(P_m)&=o(\mathsf E)=o(\mathsf{GIIR})
+                 <o(\mathrm{KP}\Pi_3).
+\end{aligned}
+\]
+All inclusions of well-foundedness consequences used in this chain
+preserve the original program.
+\end{theorem}
+
+\begin{lemma}[Eliminating the marks]\label{lem:hierarchy-marks}\code{hierarchy-marks}
+$\mathrm{KPM}^{+}_{\mathrm{loc}}$ and $F_1$ prove the same membership
+sentences.
+\end{lemma}
+
+\begin{proof}
+Pass to extensional quotients. Given the finite list, replace each
+matrix in it, before choosing $d$, by
+\[
+ \bigwedge_i p_i\in u\ \land\ \exists y\in u\,B(y,x,\vec p)
+\]
+with witness $u$. Pairing and union in $d$ give such witnesses.
+Since the returned $w$ is nonempty, one of its answers puts all the
+parameters in $w$ by transitivity. Every answer supplies a $y$ there.
+Each marked domain inherits set induction from the ambient model by
+restriction. Consequently the pure universal test, so strengthened,
+makes the first mark recursively Mahlo. The later marks are admissible.
+This gives every required chain for $F_1$.
+
+Conversely, arbitrary admissibles in a model of $F_1$ may be
+incomparable. We shall interpret the mark by a bounded formula in
+that model, including when it occurs negatively.
+
+\paragraph{A comparable family.}
+Let $w$ be the number set. Let $\Gamma(X)$ consist of $X$, $w$,
+their elements, and the results of the four separations in the
+seven-axiom test on inputs from $X$. Each result is a subset of
+one of the inputs. Use the recursion
+\[
+ J(x)=\bigcup_{v\in x}\Gamma(J(v)).
+\]
+In a record, each row $(x,Y)$ requires for every $v\in x$ a row
+$(v,X)$ with $\Gamma(X)\subseteq Y$. For each input tuple from
+$X$ the latter check asks for its separation result in $Y$, verified
+by a bounded formula. Conversely each element of $Y$ must be
+accounted for by such a child and its $\Gamma$ step. These bounded
+conditions persist under unions of valid records. For existence
+use set induction, collect and filter child records, unite them,
+form the four families of results by bounded collection and
+separation, then append the new row. Set induction gives uniqueness
+across records and transitivity of the values.
+
+Two nested set inductions compare $J(x)$ and $J(y)$. If an element
+of $J(y)$ is outside $J(x)$ it comes from $\Gamma(J(v))$ for
+$v\in y$. The inner induction compares $J(v)$ with $J(x)$.
+The case $\Gamma(J(v))\subseteq J(x)$ is excluded. Equality or
+$\Gamma(J(x))\subseteq J(v)$ gives $\Gamma(J(x))\subseteq J(y)$.
+For a difference in the other direction use the outer induction.
+In the absence of a difference use extensionality. In particular
+the values are comparable by membership or equality.
+
+We also have $J(x)\subseteq J(J(x))$. Indeed, for $v\in x$ let
+$X=J(v)\in J(x)$. By induction $X\subseteq J(X)$. Comparison
+gives equality or $\Gamma(X)\subseteq J(X)$, since the reverse
+alternative would imply $J(X)\in J(X)$. In either case
+$\Gamma(X)\subseteq\Gamma(J(X))\subseteq J(J(x))$.
+\code{hierarchy-linear}
+
+\paragraph{Records inside the mark.}
+Mark $h$ if it passes the finite admissibility test and contains
+a number set $w$ such that for each $z\in h$ there are $x,X,R\in h$
+with $z\in X$ and $R$ a valid record exhibiting $X=J(x)$.
+The number set has a bounded test as the least nonzero limit
+ordinal. All these checks are bounded.
+
+Every admissible $h$ contains the same $w$ and for every $x\in h$
+computes $J(x)$ with a record. Bounded absoluteness and uniqueness
+identify these with the ambient values. For $z\in J(h)$ choose
+$v\in h$ giving $z\in\Gamma(J(v))$. Enclose $v$ in a set $x\in h$.
+Then $z\in J(x)\in h$. Thus $J(h)\subseteq h$, and the record
+requirement gives the other inclusion for marked $h$. All marks
+are therefore comparable.
+
+Conversely, for any admissible $h$, $J(h)$ is marked. First check
+admissibility. It is transitive and contains $w$. Finitely many
+inputs belong together to a stage $J(x)$ for $x\in h$, by putting
+their generators together in a member of $h$. This stage itself
+bounds a pair and, by transitivity, the union of an input. Its
+$\Gamma$ step supplies the four separations. For the collection
+test let $a\in J(h)$ be the input set. For each $t\in a$ an
+answer in $J(h)$ lies in some $J(v)$ with $v\in h$. In $h$ collect
+packets containing $v$, its value, a record and an answer in that
+value, with the original bounded matrix verified. If $b$ bounds
+these packets, $J(\bigcup b)$ contains the answers since each
+such $v$ is in $\bigcup b$. This stage is a member of $J(h)$.
+The seven tests now give admissibility. Finally for $z\in J(h)$
+take a stage $X=J(x)\in J(h)$ containing it as above. Then $z\in J(X)$.
+Use $X$ as generator and compute this last stage with its record
+\emph{inside} $J(h)$. The original $x$ need not belong to $J(h)$.
+\code{hierarchy-image}
+
+\paragraph{Transporting reflection.}
+Suppose $h$ is recursively Mahlo. For any listed matrix replace
+both signs of the mark by its bounded definition. Assume the request
+total on $J(h)$. In $h$ ask for each $x$ for one package containing
+$J(x)$, a record, and a set of the preceding packets giving answers
+to all inputs in $J(x)$. The preceding collection argument proves
+this two-block assertion in $h$. Reflect it there with the seven
+tests, $w$, the parameters and generators of stages containing
+them. For the returned admissible $u\in h$, those stages lie in
+$J(u)$, so the parameters are present. Every input in $J(u)$ lies
+in a stage with generator in $u$. Apply the reflected request there.
+The packet for that input has a generator in $u$, so its answer
+belongs to $J(u)$. Bounded absoluteness applies also to the translated
+negative atoms. Thus $J(u)$ is a marked response in $J(h)$.
+
+This works at the same $J(h)$ for every listed test.
+Membership along the chain is preserved since $x\in y$ implies
+$J(x)\in J(y)$. The bounded translation gives the expanded
+separation and collection schemes in the ambient model and at every
+mark, and the formula translation gives expanded set induction.
+Completeness finishes the proof without requiring external
+well-foundedness of the model.\code{hierarchy-relay}
+\end{proof}
+
+\subsection{One order and its actual restrictions}
+
+We describe the program for $S=\mathsf E$ or $F_m$. The same method
+works over $\mathrm{KP}$ with one additional membership sentence.
+A proof uses only a finite part of $S$. For each of the two schemes
+let $G(i)$ say there is a table with a row at height $i$. A row
+$(d,j)$ requires for each $l\in j$ a row $(u,l)$ with $u\in d$.
+For $\mathsf E$, $d$ is recursively Mahlo and contains $j$.
+For $F_m$, $d$ is admissible. At zero $d$ ends a chain of $m$
+recursively Mahlo domains. Assert the
+existence of the domain and table together in a bounding set.
+The check on the bound is a bounded formula. At any standard $i$,
+$G(i)$ amounts to a chain of $i+1$ recursively Mahlo domains or a chain with
+$i$ admissibles added, respectively. In one direction retain the
+rows of the chain. In the other follow the immediate predecessor
+indices. We will need the table formulation at nonstandard heights.
+\code{hierarchy-gates}
+
+Fix the pairing $p(i,j)=(i+j)(i+j+1)/2+j+1$ and write
+$r(i,x,t)=p(i,p(x,t))$. A triple is read by bounded search for
+its components below the code, checking uniqueness there.
+Use the following convention to check a finite Horn derivation with
+bound $b$. Search for $h,V<b$. For $i,x<h$ the bit of $V$ at position
+$p(i,x)$ says whether row $i$ contains fact $x$. Check each set bit in that
+square against a rule with arguments below $h$ and each premise
+present at a strictly earlier row. Require the target to occur.
+\code{hierarchy-check} We use this check in two ways.
+\begin{itemize}
+\item $D(k,b,y,x)$ checks that program number $k$ outputs zero at
+$(y,x)$ in a computation with bound $b$. A fact $r(k,z,t)$
+says that $k$ maps $z$ to $t$. The target is
+$r(k,p(y,p(x,0)),0)$. On standard numbers, for the compiled
+number of $q$, this succeeds for some $b$ exactly when
+$y\prec_q x$. The search is primitive recursive at each bound.
+\item $H_S(k,d)$ checks, with bound $d$, a proof authorising induction
+for $k$. Write $L(k)$ for the following fixed first-order assertion.
+For the number domain and any total single-valued positive injective
+pairing $p$ satisfying the equations
+\[
+ p(0,0)=1,\quad p(i+1,0)=p(0,i)+1,\quad p(i,j+1)=p(i+1,j)+1,
+\]
+there exists
+a set closed under the computation rules such that induction holds for
+the zero-output entries of $k$ in it. In the two schemes the check
+finds $i<d$ and two numeral codes below $d$. It checks these codes
+and a proof of
+$G(\bar i)\to L(\bar k)$ in $\mathrm{KP}$. Numerals here abbreviate variables with guards
+defining their values. For a single extra sentence $C$, check a proof
+of $L(\bar k)$ over $\mathrm{KP}+C$.
+\end{itemize}
+
+To spell out the computation rules, put $c_j=r(j,0,0)$.
+On any input the first three, $c_0,c_1,c_2$, return zero, the input,
+and its successor, respectively. On $p(x,y)$ the next two return
+$x,y$, respectively. Program $r(5,a,b)$ pairs the results of
+$a,b$ on the input. Program $r(6,a,b)$ runs $b$ and then $a$.
+For $k=r(7,a,b)$ use two rules. On $p(0,z)$ take the output of
+$a$ on $z$. Given that $k$ on $p(j,z)$ yields $t$, use the result
+of $b$ on $p(j,p(t,z))$ as the output on $p(j+1,z)$.
+A vector is nested to the right with terminal zero. A projection
+uses repeated right projections followed by a left projection.
+Successor on a one-entry vector first projects its head.
+Composition constructs the argument vector by pairing with a
+terminal zero. These nine rules require no total universal
+primitive recursive evaluator.
+
+The proof rules likewise use a finite program. Its facts include
+well-formedness at an arity, validity of variable indices, duals,
+environment operations for renaming and substitution, and derivable
+sequents. A rule introducing a new variable checks the body at the
+successor arity. Bounded formulas carry separate instructions for
+both signs, as described below. The logical rules include cut, and
+the nonlogical rules check the axiom schemes, including any
+restriction to bounded formulas. Numeral descriptions are built
+from zero and successor. For the schemes one checks a sequent
+expressing that the two descriptions, at variables for the stage
+and program, imply the displayed implication. Thus the two numerals
+are checked separately from the proof using them. In each case
+a fixed rule checks a fixed number of earlier entries.
+
+\begin{lemma}[Standard certificates]\label{lem:hierarchy-issuer}\code{hierarchy-issuer}
+If $H_S(k,d)$ holds on standard numbers, then $S\vdash L(\bar k)$.
+Conversely, if $S\vdash\mathsf{WF}(q)$ then for $q$ with compiled number $k$
+and all sufficiently large standard $d$, the check $H_S(k,d)$ succeeds.
+\end{lemma}
+
+\begin{proof}
+On standard numbers follow the proof rows in order. Each auxiliary
+fact is witnessed by the indicated syntax operation and each proof
+fact is derivable by the indicated rule. The numeral tests identify
+the two arguments. Since $S$ supplies the specified standard stage,
+this proves the first assertion. For a single extra axiom no stage
+is needed.
+
+Conversely, fix a proof and take the largest stage used, if any.
+Its axiom follows in $\mathrm{KP}$ from the corresponding table
+by induction on the external length. In $\mathrm{KP}$ take any
+number set and pairing as in $L$. The equations determine the
+pairing by numerical induction along the diagonals. For each
+subprogram of the fixed $q$, require every fact for its code on
+a packed input of the right arity to have the value specified by
+its graph. Include the conditions for the vector and projection
+operations used by the compiler. Impose all relevant conditions
+if the same code occurs several times.
+
+These are finitely many bounded tests with the arithmetic graphs
+as parameters. To see closure, inspect the last rule. Injectivity
+separates the tags and recovers the arguments. A pairing rule uses
+the two component tests. In a composition the vector test fixes
+the intermediate vector, so the outer test applies at the proper
+arity. A recursion step uses the condition on the earlier fact for
+the same code, then that for the step at the enlarged arity.
+Bounded separation therefore gives a closed set exact on these
+inputs. For the reverse inclusion in any closed set, induct on
+the program, using numerical induction at recursion.
+\code{hierarchy-graph}\code{hierarchy-values}
+Thus the assumed set induction entails $L$ for this number. This
+argument takes place in arbitrary models of $\mathrm{KP}$. It does
+not infer correctness of an arbitrary internal program from the
+external syntax of $q$.
+
+Discharge the stage assumption. The resulting finite proof and its
+syntax checks give Horn derivations by induction on their finite
+trees. Choose a bound exceeding all codes, arguments, row indices
+and the bit table. It still works at every larger bound. Likewise
+each standard evaluation of $q$ has a finite computation derivation.
+In any model, row induction puts every checked computation into
+every closed set, since each premise occurs earlier. This last
+implication applies also to nonstandard tables and program numbers.
+\code{hierarchy-tailissuer}
+\end{proof}
+
+A column is a number $l=r(k,d,0)$, retaining the proof bound $d$.
+Its vertices are $r(l,x,t)$. Put the following edges in a graph $R$,
+with predecessors on the left.
+\[
+\begin{aligned}
+ r(l,x,0)&\ R\ r(l,x,t) &&(t>0),\\
+ r(l,y,s)&\ R\ r(l,x,t)
+   &&(s>0,\ H_S(k,d),\ \exists b<s\, D(k,b,y,x)).
+\end{aligned}
+\]
+The first rule is used for \emph{any} $l$, even an invalid column.
+Only the second decodes $l$. Thus even with $d$ fixed the computation
+bound $b$ may vary with each edge. Each certified comparison from $y$
+to $x$ gives two edges from $r(l,y,0)$ via $r(l,y,b+1)$ to $r(l,x,0)$.
+\code{hierarchy-columns}
+
+Let $W_S$ compare codes of nonempty descending walks in $R$.
+A code $r(n,h,e)$ has last index $n$ and entry bound $h$.
+At each $i\le n$ require a unique $x<h$ with $e$
+having a set bit at $p(i,x)$. Check that every next entry is a predecessor of the
+current one. Invalid codes come first in numerical order.
+For valid codes compare the entries numerically at the first
+difference, putting a proper extension before its prefix. Break ties
+between copies of the same walk by numerical code. This is a strict
+linear order on all numbers. The tests are bounded, so the comparison
+compiles to a primitive recursive program.
+\code{hierarchy-walk}
+
+\begin{lemma}[Induction on walks]\label{lem:hierarchy-walk}\code{hierarchy-induction}
+In any model of $\mathrm{KP}$, suppose every accepted $(k,d)$ supplies
+set induction for the relation $\exists b\,D(k,b,y,x)$.
+Then set induction holds for $W_S$. For any fixed numeral $n$ this also holds
+after limiting the second edge rule to $l<n$, assuming
+induction only for the retained columns.
+\end{lemma}
+
+\begin{proof}
+For a progressive set on $R$, separate, in each column, the inputs
+$x$ all of whose rows belong to it. Given this for the predecessors
+of $x$, first put the row at zero into the progressive set and then
+every other row. This proves progressiveness for the input relation.
+Use the assumed induction where the second rule applies. Where it
+cannot apply, the same two steps are unconditional. Unparsed vertices
+have no predecessors.
+
+Now let $A$ be progressive on the walk order. Numerical induction
+handles invalid codes. For each $x$ impose the following condition on
+every valid prefix ending at $x$. If all walks smaller at a first
+difference within the prefix belong to $A$, all walks starting with
+that prefix belong to $A$. This property defines a set by bounded
+separation, using a walk and an index to specify a prefix.
+Apply induction on $R$. For proper extensions use numerical induction
+on the next entry $y$. All smaller possibilities at that position have
+been treated. As $y\,R\,x$, the outer induction handles all walks
+through $y$. For copies ending at the prefix, only the code tie remains,
+settled by numerical induction and progressiveness. Numerical induction
+on the first entry completes the proof. The reasoning includes walks
+of nonstandard length.
+\code{hierarchy-rows}
+\end{proof}
+
+For $\epsilon\in\{0,1\}$ put
+\[
+\begin{aligned}
+ I_{n,\epsilon}(x)&\ \longleftrightarrow
+ x\,W_S\,n\ \lor\ (\epsilon=1\land x=n),\\
+ y\,W_S^{n,\epsilon}\,x&\ \longleftrightarrow
+ y\,W_S\,x\ \land\ I_{n,\epsilon}(y)\ \land\ I_{n,\epsilon}(x).
+\end{aligned}
+\]
+The displayed restriction is itself the specification of the program,
+also on the internal numbers of a model. Outside the segment all
+points are isolated.
+\code{hierarchy-internal}
+
+\begin{theorem}[The exact order]\label{thm:hierarchy-order}\code{hierarchy-order}
+For $S=\mathsf E,F_m$, the order $W_S$ has type $o(S)$ and
+\[
+ S\vdash\mathsf{WF}(W_S^{n,\epsilon})
+ \quad(n\in\mathbb N,\ \epsilon=0,1),
+ \qquad S\nvdash\mathsf{WF}(W_S).
+\]
+For $W_{\mathsf E}$ one can replace the two proof tests by
+$\mathsf{GIIR}$ accessibility. The endpoint belongs to the indicated segment exactly when
+$\epsilon=1$.
+\code{hierarchy-former}\code{hierarchy-tailcuts}\code{hierarchy-proper}
+\end{theorem}
+
+\begin{proof}
+Fix a standard $n$. In an arbitrary model of $S$ disable the second
+edge rule for $l\ge n$. Each retained proof test uses standard numbers
+since $k,d<l<n$ and the proof witnesses are bounded by $d$.
+By Lemma~\ref{lem:hierarchy-issuer} each accepted column has $L(k)$
+in the model. Every edge of $\exists b\,D(k,b,y,x)$ belongs to its
+closed graph by row induction, with $b$ still ranging over all
+internal numbers. Induction descends to subrelations, so
+Lemma~\ref{lem:hierarchy-walk} applies to the modified order.
+
+Compare two codes from the \emph{original} closed segment through
+$n$. An invalid code stays invalid. If $n$ is invalid there are no
+valid codes in this segment. Otherwise each valid walk there starts
+with a vertex no greater than the first of $n$, hence strictly below
+the number $n$. A singleton uses no edge. In a longer walk, uniqueness
+of decoding and induction on position show that all edges use the
+first vertex's column. Its number is smaller than that vertex.
+Thus every required edge survives and the comparison of the two
+codes agrees. Both actual restrictions are subrelations of the
+modified order, giving both proofs by completeness. This argument
+uses standardness separately for each endpoint.
+\code{hierarchy-pieces}
+
+The identity embedding need not have initial image. For example,
+take $n$ coding the singleton walk with vertex zero. All triples are
+positive, so zero is not a triple. Take a program for the usual
+order with a standard proof bound so large that its accepted column
+has $l\ge n$. A two-vertex walk in this column using the second
+rule from input one down to zero comes after $n$ in the original
+order. It becomes invalid and precedes $n$ in the modified order.
+
+For the external argument assume for now that every strict linear
+order certified in $S$ is well-founded. Each closed segment embeds
+in a certified strict linear order. Thus $W_S$ is well-founded and
+each point has rank below $o(S)$. Conversely, for any certified
+$q$ choose an accepted column and send $x$ to the least walk ending
+at $r(l,x,0)$. Singletons exist. For $y\prec_q x$ append the two
+steps ending at $r(l,y,0)$. This gives a smaller walk, still at
+least the least walk for $y$. The map is strictly increasing,
+hence an embedding for a strict linear order. Taking suprema gives
+equality.\code{hierarchy-value}
+
+In fact every certified relation admits a ranking into some
+$\alpha<o(S)$. Work at a finite stage proving its induction.
+Use the corresponding single column and code copies of its vertices
+by pairs. Compare copies by their underlying edges and put a new
+vertex above all copies. The stage proves induction here by
+separating the vertices all of whose copies are in the progressive
+set, applying column induction, then treating the added vertex.
+The prefix argument of Lemma~\ref{lem:hierarchy-walk} used only
+induction on the vertices, so it applies to this graph as well.
+It gives a certified strict linear order. Assign to each input the
+rank of the least walk ending at a fixed copy of its row-zero vertex.
+Each rank is strictly below that of the least walk ending at the
+added vertex. This last rank serves as $\alpha$ and is itself
+strictly below $o(S)$. The argument also works for
+$\mathrm{KP}$ with a single additional sentence under the same
+reliability hypothesis. In particular $S$ cannot certify $W_S$.
+For the theories in the theorem we verify reliability below.
+\code{hierarchy-rank}
+\end{proof}
+
+\subsection{Proving induction for the whole order}
+
+The difficulty in a stronger theory is that $H_S(k,d)$ may now
+refer to a nonstandard proof and a nonstandard height. We first
+explain how to take induction out of the domain in which the proof
+is interpreted.
+
+\begin{lemma}[Two admissible domains]\label{lem:hierarchy-domains}\code{hierarchy-ascend}
+In a model of $\mathrm{KP}$, let $a\in d$ be admissible domains.
+If $d$ satisfies $L(k)$, then set induction for
+$R_k(y,x)\equiv\exists b\,D(k,b,y,x)$ holds in the ambient model.
+Here $k$ is any internal number.
+\end{lemma}
+
+\begin{proof}
+The number set and the bounded arithmetic operations agree in all
+three structures, by the characterisation of the least nonzero limit
+ordinal and uniqueness of the recursion records. Because $b$ ranges over the number set,
+$R_k$ agrees too. In $d$ restrict the induction from
+$L(k)$ to $R_k$ by checking the computation rows. The closed graph
+chosen there need not belong to $a$.
+
+Put $\theta=a\cap\mathrm{Ord}$. This ordinal belongs to $d$ by
+bounded separation and is a limit since $a$ contains zero and is
+closed under ordinal successor. In $d$ for $\alpha\le\theta$ form
+\[
+ U_\alpha=\{x\in\omega\mid
+ \exists\beta\in\alpha\,\forall y\in\omega\,
+       (R_k(y,x)\to y\in U_\beta)\}.
+\]
+Tables up to a given ordinal have a bounded check. To construct one
+collect tables at all earlier indices and join the valid ones,
+which agree by induction, then append the indicated set by separation.
+The same uniqueness ensures that in $d$ we obtain the ambient
+$U_\theta$. For $\beta<\theta$ the stages computed in $a$ agree
+with the ambient $U_\beta$ as well.
+
+The stages increase by definition. An entry in $U_\theta$ obtained
+using index $\gamma$ already occurs at $\gamma+1<\theta$.
+Suppose every predecessor of $x$ lies in $U_\theta$. The predecessor
+set belongs to $a$ by separation with the arithmetic graphs.
+In $a$ collect stage indices with tables for all these predecessors,
+filter for validity, and take the union of the successors of the
+indices. This common ordinal bound belongs to $a$, so is below
+$\theta$. It witnesses $x\in U_\theta$, proving progressiveness.
+Induction in $d$ gives $U_\theta=\omega$. Ambient set induction
+shows that any ambient progressive set contains all the stages.
+\code{hierarchy-closure}
+\end{proof}
+
+\code{hierarchy-domainlemma}
+The argument also transfers $\mathsf{WF}(q)$ out of any recursively
+Mahlo domain. For this use its reflection with a trivial matrix to
+obtain a smaller admissible containing the computation graph.
+\code{hierarchy-up}
+
+\begin{proposition}[Induction one step higher]\label{prop:hierarchy-higher}\code{hierarchy-covered}\code{hierarchy-whole}
+\[
+ P_{m+1}\vdash\mathsf{WF}(W_{F_m}),\qquad
+ \mathrm{KP}\Pi_3\vdash\mathsf{WF}(W_{\mathsf E}).
+\]
+\end{proposition}
+
+\begin{proof}
+First suppose that for every internal $i\in\omega$ there is
+a table for $G(i)$. Given a check with index $i$, take a row $(d,i+1)$.
+At index $i$ there is an admissible $a\in d$. We need $d$ to satisfy
+$G(i)$ \emph{internally}. The original table was supplied outside $d$.
+
+Induct on numerical $j$ in the ambient model, quantifying over
+all tables and rows $(d,j)$. We show that $d$ contains for each
+$l\in j$ witnesses to $G(l)$. Choose the required row $(u,l)$ with
+$u\in d$. All these numbers belong to every admissible domain.
+By induction, for each $h\in l$ there is in $u$ a table at $h$
+with corresponding domain also in $u$. In $d$ separate out all
+valid tables belonging to $u$ and take their union. Validity is
+bounded and every old row retains all its earlier witnesses.
+Append $(u,l)$ using the tables just included, and in $d$ package the
+new table with $u$. This proves the assertion without
+moving the original table into $d$.\code{hierarchy-prepare}
+
+\paragraph{Soundness at internal bounds.}
+Read the checked proof over $d$ by induction on the \emph{internal}
+rows of the check. An assignment is a member of $d$, with variables
+read from an initial string of nested pairs of the required length.
+Only that much of the assignment is used. Say a formula holds if
+the formula and assignment occur together in a graph in the ambient
+model. Each entry in the graph must pass its atomic test or cite
+entries at immediate subformulas. Negation is at atoms. A universal
+requires an entry for the body at the assignment extended by each
+member of $d$. These conditions are bounded. The references to other
+entries are positive, so valid graphs can be united. Conversely, to
+unfold a universal, from a graph for each extension collect graphs
+over $d$, filter by validity, take their union and add the universal
+entry. Existentials use a single graph. Thus the existence of such
+a graph satisfies the quantifier clauses.\code{hierarchy-truth}
+
+Here are the simultaneous induction assertions. A variable check
+gives a successful lookup on every sufficiently long assignment.
+A substitution check preserves truth when the assignment is changed
+by the indicated lookup map. In passing a binder the map fixes the
+new head and acts on the tail. A duality check gives complementary
+truth values by the atomic tests, the Boolean clauses and the
+quantifier clauses. A proof row requires the sequent to hold under
+every assignment of the indicated length. In particular cut uses
+the duality assertion. The ambient formula asserting graph existence
+is available for set induction restricted to $d$.
+
+For a boundedness check carry in addition two instructions whose
+evaluation records in $d$ express truth and falsity, respectively.
+Read them on the same assignments. At atoms use the lookup checks.
+At a conjunction combine the positive instructions by conjunction
+and the negative ones by disjunction, with the reverse choices at a
+disjunction. Passing a bounded universal introduces a guard saying
+that the new head is outside the old bound, disjoined with the body.
+The shifted index reads exactly the old bound. Use the bounded
+universal on the positive body and the bounded existential on the
+negative body, interchanging these choices at a bounded existential.
+Translation of an index or instruction into the table notation is
+local to $d$. Combine its verified constituent records in $d$ and
+append one row. At a bounded universal collect the required records
+\emph{in} $d$ over the set read as bound. Thus these two instructions
+satisfy the invariant even at nonstandard codes.
+
+For separation, collect for each input a record for one sign.
+Filter by a positive record in the collected set. For collection,
+collect packets with an output and a positive record. Both tests are
+bounded. This proves the required axiom cases without using an
+external induction on the internal formula. The two numeral guards
+identify $i,k$, and the reconstructed $G(i)$ shows that $d$ satisfies $L(k)$.
+The target after the guards has fixed external syntax, so the
+graph clauses there agree with ordinary satisfaction by formula
+induction.\code{hierarchy-proof}
+Lemmas~\ref{lem:hierarchy-domains} and~\ref{lem:hierarchy-walk}
+give induction for the whole order.
+
+It remains to produce the tables. In $P_{m+1}$ work inside the last
+recursively Mahlo domain. The preceding $m$ domains give the zero
+row for $F_m$. At a successor reflect a trivial total request with
+the preceding table and domain as parameters and the seven tests.
+Append the new admissible as last domain. All earlier indices have
+a row below this domain by transitivity. Numerical induction now
+gives a package at each internal height. Since the test on a package
+is bounded, one collection over $\omega$ gives a set bounding
+such witnesses simultaneously. No choice of a coherent sequence
+of tables is required. Transfer induction for the fixed program
+$W_{F_m}$ once more from the last recursively Mahlo domain to the
+ambient model.\code{hierarchy-stack}
+
+For $\mathsf E$ we need recursively Mahlo domains containing
+any given parameter. Let $B(y,x,p)$ be the universal bounded test,
+and let $C(x,p)$ say that $x$ is admissible by the finite test,
+contains $p$ and satisfies $\forall u\,\exists v\,B(v,u,p)$.
+This last condition is relativised to $x$, so $C$ is bounded.
+In $\mathrm{KP}\Pi_3$ we have
+\[
+ \forall p\,\exists x\,\forall y\,
+       \bigl(\neg B(y,x,p)\lor C(x,p)\bigr).
+\]
+For a total test use two-block reflection, available by adding a
+vacuous final quantifier. Otherwise take a counterexample. Reflect
+this three-block sentence with the seven axioms, carrying the
+given parameter in the context even though the matrix ignores it.
+In the returned domain, whenever the test is total at $p$, apply
+it at the displayed $x$. Some $y$ eliminates the first disjunct,
+forcing $C(x,p)$. This is exactly the extra reflection instance
+in the finite test.\code{hierarchy-third}
+Now form the tables as before, putting the new index among the
+parameters at each step, including zero. Completeness gives both
+derivability assertions.\code{hierarchy-allheights}\code{hierarchy-top}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hierarchy-main}]
+In the classical metatheory with choice the hereditarily countable
+sets satisfy $\mathrm{KP}\Pi_3$. For collection, countably many
+chosen witnesses again form a hereditarily countable set. For
+reflection start with the parameters and $\omega$. Close under
+elements and a choice of witnesses for each formula on each finite
+tuple, iterating countably often. The result is countable, transitive
+and elementary by formula induction. The ambient structure of
+hereditarily countable sets represents every external subset of the
+number set. Applying internal induction there to the accessible
+points gives actual well-foundedness. All the smaller theories used
+here hold in their pure presentations in this model by the domain
+constructions above. This discharges the reliability hypothesis of
+Theorem~\ref{thm:hierarchy-order}.\code{hierarchy-hc}
+
+For an additional membership sentence $C$, suppose a stronger theory
+provides admissibles $a\in d$ with $d$ satisfying $C$.
+Use the same program with the $\mathrm{KP}+C$ proof test. Interpret the
+checked proofs in $d$, using $C$ there for the extra axiom.
+Apply Lemma~\ref{lem:hierarchy-domains} to certify the whole order
+in the stronger theory.\code{hierarchy-singular}
+Every line certified in the weaker theory embeds into this order.
+For the reliable theories considered here the strict rank bound
+in the proof of Theorem~\ref{thm:hierarchy-order} puts its type
+strictly below the stronger ordinal. In a union take the finite
+stage supplying the proof. For arbitrary additional sentences
+reliability must be checked separately.
+
+For $\mathrm{KPM}$ take $C$ to be the universal reflection instance.
+The domain of $P_1$ supplies $d$ and contains a smaller admissible.
+For $P_m$ take $C$ to be the chain sentence using the finite tests.
+The first admissible above that chain in $F_m$ supplies $d$, with
+the last recursively Mahlo member as $a$.
+\code{hierarchy-first}\code{hierarchy-tail}
+Proposition~\ref{prop:hierarchy-higher} and the same rank bound
+give the two remaining strict steps. The maps from certified
+relations into the corresponding whole order give the ordinal
+comparison. For same-program inclusion at the
+first step use transfer out of the Mahlo domain. At the other
+steps the requisite finite chains exist in the stronger theory.
+Lemma~\ref{lem:hierarchy-marks}, finiteness of proofs in $\mathsf E$
+and the same-program theorem finish the comparison.
+\code{hierarchy-sup}
+\end{proof}
+
+\subsection{Lower bounds on the number of effective levels}
+
+In a fully displayed derivation let $i$ be the level of recursive
+arguments, $k$ the level of indices, $j$ the level of outputs,
+and $d=\max(i,k)$ the data level. For ordinary induction--recursion
+put $d=i$. When $i=d<j$, record $d$ at uses of the family,
+constructor, decoder, eliminator or either computation law.
+Inspect every premise, including those for declarations, substitutions
+and equations. Count distinct recorded levels. When measuring the count alone, other universe levels and
+motive levels are unrestricted.
+\code{hierarchy-level}
+
+\paragraph{From a finite comparison to a count bound.}
+Let $\mathrm A,\mathrm I,\mathrm M$ stand for admissible, recursively
+inaccessible and recursively Mahlo domains. Here $\mathrm I$ means
+an admissible in which every set belongs to an admissible. Write
+$\mathcal T(w)$ for $\mathrm{KP}$ with a membership chain of type
+$w$, read from the inside out. Put
+\[
+ D(w)=\bigcup_n\mathcal T(w\mathrm A^n),\qquad
+ B_b=\bigcup_n\mathcal T(\mathrm M^b\mathrm I^n).
+\]
+These unions are external. A proof at height $h$ uses only universe
+indices below $h$, including in all substitution and formation
+premises. We use the finite comparison of the main paper in the
+following precise form. At height at most $h\ge2$ and count at
+most $b$, accessibility is equivalent, program by program, to
+provability of set induction in $D(W(h,b))$, where
+$a=\min(b,h-1)$ and
+\[
+ W(h,b)=\mathrm M^a\mathrm I^{h-1-a}\quad((h,b)\ne(2,0)),
+ \qquad W(2,0)=\varepsilon.
+\]
+This is the input from the two interpretations.\code{joint}
+It implies that with only the count bound one obtains exactly
+the tests of $B_b$. For the forward direction keep the finite
+initial chain and obtain the required finite admissible tail by
+iterated covering in one more recursively inaccessible domain.
+If $a<b$, the unused Mahlo domains are also recursively inaccessible
+by trivial reflection. Conversely take a sufficiently high cell
+with $a=b$ and use the empty admissible tail. At $b=0$ the first
+nonempty word is $\mathrm I^2$, which also covers length one.
+\code{unlimited}
+
+\paragraph{The finite gaps.}
+Write inequalities between theories for inequalities of their
+ordinals. For a nonempty $w=\mathrm M^b\mathrm I^j$,
+\[
+ \mathcal T(w)<D(w)<\mathcal T(w\mathrm I).
+\]
+For the first gap an extra admissible above the chain models
+the chain sentence, by boundedness of its tests, and contains
+the last domain. The two-domain argument certifies the exact order
+of $\mathcal T(w)$ in the theory with this extra admissible.\code{mixed-rise}
+For the second gap use one additional sentence asserting both the
+chain and coverage of every set by an admissible. By finitely many
+applications of coverage this theory proves all the standard
+instances required by $D(w)$. The last recursively inaccessible
+domain in the longer chain models the sentence and contains an
+admissible, giving strictness again. For $w=\varepsilon$ use just
+coverage for the second gap.\code{mixed-next}
+In particular the first jump to the word of length two is strict.
+
+\paragraph{A single bound on all the columns.}
+Put $P_0=\mathrm{KP}$. Let $C_0$ be extensionality and let
+$C_{r+1}$ require every parameter to belong to an admissible domain
+satisfying $C_r$. We prove
+\[
+   o(B_b)<o(P_b+C_2)<o(P_{b+1}).
+\]
+For the first inequality form a single sentence $U_b$.
+Use tables as for $G$, requiring for each row $(d,j)$ that
+$d$ contain $j$, be recursively inaccessible and contain a chain
+of $b$ recursively Mahlo domains. For $b=0$ omit the chain.
+The sentence asks for the number set and a set bounding table
+packages at every index in that number set. With these two sets
+given, verification is bounded. Reading predecessors from the row
+at a standard $n$ yields $n+1$ recursively inaccessible domains
+above the chain inside the zero row. Other rows need not use the
+same Mahlo chain. Hence $\mathrm{KP}+U_b$ proves all the external
+instances of $B_b$.\code{pack}
+
+In $P_b+C_2$ every given parameter belongs to a recursively
+inaccessible domain which, when $b>0$, can also contain the top
+of a chosen Mahlo chain by pairing. Thus numerical induction
+builds the row packages. At successors include the previous package
+and the new index in the parameter. One bounded collection over
+$\omega$ supplies a single bounding set. Apply $C_2$ again to
+put the two sets of $U_b$ in a recursively inaccessible domain.
+It satisfies $U_b$ by bounded absoluteness and contains an admissible.
+The two-domain argument now certifies the exact order of
+$\mathrm{KP}+U_b$.\code{separate-b}
+
+For the second inequality, inside the last Mahlo domain of $P_{b+1}$
+reflect a trivial request to get $C_1$. Reflect $C_1$ itself,
+a two-block assertion by the finite test, with an arbitrary
+extra parameter to get $C_2$. This last Mahlo domain models
+$P_b+C_2$ and contains an admissible. We can again certify the
+exact order. These arguments also preserve each program test in
+the upward direction.\code{hierarchy-levelbound}\code{hierarchy-bound-order} At a fixed truncated count the finite gaps give strict
+growth with height. If the previous truncated count is $b$, a larger one supplies
+$P_{b+1}$. This proves strict
+lexicographic growth and excludes reverse implication on all
+programs.\code{mixed-lex}
+
+\begin{proposition}[Unbounded use of levels]\label{prop:hierarchy-levels}\code{hierarchy-expense}
+For every $b$, in $W_{\mathsf E}$ there is a point $z$ such that
+from $z$ onwards, at each endpoint $n$, every displayed
+accessibility proof of either restriction records more than $b$ levels.
+\end{proposition}
+
+\begin{proof}
+Every displayed proof has some finite height. The comparison above
+therefore puts every program test obtainable at count at most $b$
+in $B_b$, hence also in $P_b+C_2$. The latter inclusion for proof
+tests also has a direct finite interpretation.\code{hierarchy-cost}
+In $W_{\mathsf E}$ take the point of rank $o(P_b+C_2)$ as $z$. Such a point
+exists by the strict bounds above and
+Theorem~\ref{thm:hierarchy-main}. At or after $z$ even the open
+segment has type at least that rank. A qualifying proof of either
+restriction would rank that open segment strictly below this ordinal
+by the rank bound for relations presented by arbitrary certified programs in $P_b+C_2$.
+This is impossible. The main text takes the later point of rank
+$o(P_{b+1})$ and applies the rank bound in a finite stage of
+$B_b$. Both choices apply to the very same order and restrictions.
+\code{hierarchy-growth}
+\end{proof}
+
+\subsection{Scope of the comparison}
+
+Setzer's \href{https://csetzer.github.io/articles/uppermahlo.pdf}{1996
+draft on the Mahlo universe}, Definition~3.1(a)--(c), p.~5, introduces
+a constant naming the distinguished domain. In specifying the local
+reading above we have made explicit which bounds a matrix may use.
+We make no inference about the author's intended convention
+for such bounds from the presence of the constant alone.
+
+\begin{proposition}[One additional bound]\label{prop:hierarchy-name}\code{hierarchy-bound}
+Extend $\mathrm{KPM}^{+}_{\mathrm{loc}}$ by requiring a common marked
+$d$ for any finite list of pure bounded tests and tests of the form
+\[
+       \forall z\in d\,B(z,y,x,\vec p)
+\]
+with $B$ pure bounded and independent of $d$. Use the versions
+packing the parameters with the witness as in
+Lemma~\ref{lem:hierarchy-marks}. In the conclusion either keep the
+bound $d$ or change it to $w$. For every $q$, if $\mathrm{KP}\Pi_3$ proves
+$\mathsf{WF}(q)$ then so does each extension.
+\end{proposition}
+
+\begin{proof}
+The added three-block tests use the packed matrix
+\[
+ \bigwedge_i p_i\in u\ \land\
+    \exists y\in u\,\forall z\in d\,B(z,y,x,\vec p).
+\]
+In particular one $y$ must serve for all $z$. Collect the instances
+of a given finite proof and include also the packed pure universal
+two-block test. In their common $d$ the latter ensures
+$\mathrm{KPM}$. For each three-block instance total in $d$ the
+packed request is total there by pairing and union. The returned
+mark $w\in d$ is nonempty, contains the parameters by transitivity
+and satisfies the required finite part of $\mathrm{KP}$.
+If the bound stays $d$, the returned witness for a given $x\in w$
+works for all $z\in d$, hence for all $z\in w$. If the bound changes
+to $w$, the last block already gives this conclusion. Bounded
+absoluteness of $B$ gives the required instance inside $d$. Soundness
+for the given finite proof there and transfer from the Mahlo domain
+give the result. No upper chain of marks is needed for the added
+list. The argument with a fixed bound also applies when arbitrary
+pure bounded matrices may mention that bound, since it only uses
+the displayed special case and the packed pure tests.
+\end{proof}
+
+Dybjer and Setzer's
+\href{https://csetzer.github.io/articles/indexedinductionrecursionlong.pdf}{\emph{Indexed Induction-Recursion}}
+(2006, \S8, pp.~48--50 of the authors' manuscript) gives a full
+function space model using a Mahlo cardinal and an inaccessible
+above it. Their conjecture concerns building a model at the
+$\omega$th admissible above a recursively Mahlo ordinal. Their
+\href{https://research.chalmers.se/publication/536011/file/536011_Fulltext.pdf\#page=3}{2024 discussion}
+(footnote~2 on p.~2 of the linked advance online version) mentions a proposed bound using one recursively
+Mahlo ordinal and finitely many higher admissibles.
+Neither a model height nor the three sorts of the earlier logical
+framework specify the external hierarchy of universes of
+$\mathsf{GIIR}$. In particular the earlier framework admits a
+type expression depending on $i:I$ without a type of all such
+type families (\S2, pp.~6--7 of the 2006 manuscript).
+
+The $F_1$ bound fails for the modern hierarchy, both for these
+well-foundedness consequences and for their ordinal. Already $W_{F_1}$ witnesses
+failure, with every specified proper segment provable on both sides.
+\code{hierarchy-historical}
+The proposed model construction is a separate question.
+A comparison with the earlier system would also require a translation
+of its judgements. The exact order
+above is specified by a program. No identification with a traditional
+collapsing term is used.

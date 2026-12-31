@@ -1,0 +1,234 @@
+\section{The unrestricted lower bound without choice}
+
+For every binary primitive recursive program $q$ we prove
+\[
+             \E\vdash\WF(q)\quad\Longrightarrow\quad\GI\vdash\Acc(q).
+\]
+There are two proofs. By the finite classification, a proof using chains
+of at most $n+1$ Mahlo domains gives a derivation at height $n+2$.
+For the direct proof below we allow height $n+3$. We use the extra
+level to verify set induction on transitive copies of domains. At the starting point we
+verify the full program table. This lets us work directly with the
+given proof, without assuming linearity or well-foundedness of the
+relation.\code{dir-classification}\code{dir-lower}
+
+\subsection{The two changes of input}
+
+We use the presentation of $\E$ by all external finite lists from
+$\KPM$, as in the main paper's section on the set theories. For $L$ put
+\[
+ \begin{aligned}
+ I_L(d)&=\operatorname{Trans}(d)\land
+       (\exists u\in d\,\operatorname{Inf}(u))\land\bigwedge_{A\in L} A^d,\\
+ H_0^L(d)&=I_L(d),\qquad H_{k+1}^L(d)=I_L(d)\land\exists e\in d\,H_k^L(e).
+ \end{aligned}
+\]
+Add to $\KP$ the axioms $\exists d\,H_k^L(d)$ for each $k,L$.
+The seven axioms and the specified reflection instance used in the
+fixed test for $\M$ are themselves such a list. We need no conversion
+from the fixed test to arbitrary instances by completeness.\code{dir-theory}
+
+Write $g$ for the root entry of the vector $G$ of graphs. We carry the
+bounded formula
+\[
+ B(w,G,X)=\operatorname{Tab}_q(w,G)\land\neg\mathrm{TI}(w,g,X).
+\]
+Here $\mathrm{TI}$ says that a progressive subset $X$ of $w$ contains
+all of $w$, for the edges recorded by $g$. The condition
+$\operatorname{Tab}_q$ in $\WF(q)$ requires totality, uniqueness and
+the program equations on number tuples. It leaves unrelated entries
+unconstrained. The fixed-height test $D_q$ checks every record for a
+justification but allows missing inputs. A proper subgraph can suffice.
+In a $\KP$ model induction on the program and, internally, on the
+recursion argument shows that every recorded edge is an actual edge.
+Given all actual predecessors in $X$, one then has all recorded
+predecessors in $X$, so progress for the recorded edges suffices.
+The fixed-height proof appeals to completeness for this implication. We shall
+instead exhibit the graphs for
+$\operatorname{Tab}_q$ directly.\code{dir-partial}\code{dir-table}
+
+\subsection{The finite demands of one proof}
+
+Use the stable interpretation of the main paper's fixed-height lower
+bound. At a point $p$, denial of $A$ means that at every future point
+where $A$ holds there is stopping. Existence means denial of universal
+denial. Thus to use an existential for a stable conclusion, pass to a
+future denying that conclusion and show stopping at every further point
+with an actual witness. This convention applies also to membership in
+a list of names.
+
+Read the axiom leaves of the given derivation. Keep its ambient $\KP$
+instances in a list $J$, concatenate the lists of $\KPM$ instances into
+$L$, and let $n$ be the maximum chain index, defaulting to zero.
+In any diagram validating $J$, one name $d$ satisfying $H_n^L(d)$
+suffices for every leaf. For a shorter request discard the outermost
+domains, eliminating each bounded existential as above. For a sublist restrict
+the conjunction at each remaining domain. Even $I_{\varnothing}$ retains
+transitivity and the
+witness to Infinity. Soundness for the original classical sequent
+calculus now gives
+\[
+   J,\quad H_n^L(d),\quad B(w,G,X)\quad\Longrightarrow\quad
+      \text{stopping}.
+\]
+This holds for arbitrary values of $w,G,X$ in that diagram. The
+soundness induction allows arbitrary cuts. Only $B$ and the marked
+domain tests have to travel between diagrams.\code{dir-project}\code{dir-collect}
+
+\subsection{Reflection for the lists as given}
+
+We extend the argument for effective levels in the main paper's
+\emph{The positions that require induction--recursion} to arbitrary inner lists.
+
+Fix one reflection instance, with bounded matrix $P(y,x,p)$ and
+finite $\KP$ list $K$. We must reflect $\forall x\,\exists y\,P(y,x,p)$
+at arbitrary later points and with their actual parameters $p$.
+From $K$ form two lists of bounded matrices, one for separation and one
+for collection, retaining each parameter arity. Concatenate the lists
+for successive axioms. A domain meeting the combined requests meets
+each component by restriction. The following checks account for all
+the other axioms.\code{dir-rows}
+\begin{itemize}
+\item Include the elementary operations giving pair and union bounds.
+Require transitivity and a member witnessing Infinity even for empty
+$K$. Bounded absoluteness gives the relativised Infinity axiom from
+this member.
+\item In the next universe list the whole current name type with true
+guards. Its copy is transitive. A transitive subdomain of the current
+domain is transitive there too, by bounded absoluteness. On either
+copy use extensionality and tree induction for the given formula
+relativised to that copy, with the position and parameters free.
+The relativisation is bounded even for an unbounded induction formula.
+The copy comparison therefore returns the required instance.\code{dir-induction}
+\end{itemize}
+
+Once totality and the parameters are given, form one small address
+type with the commands for $P$ and both lists. At a generic input and
+projection the reply command registers an extension and a list. Its
+entry command takes an index in that very list. Substitution specialises
+this one open construction to later inputs. For collection, mask each
+child's task by the denial of its guard and flatten the simultaneous
+replies by registered dependent sums. Register the name listing the
+answers, so the bound itself lies in the domain. The
+separation commands restrict guards by the indicated matrices.
+These operations use widths already decoded by addresses. To form
+the domain $z$ itself we can list all decoded candidates externally
+using the address type as width. No address decoding to the address
+type is needed.
+
+For the current question $f$ the enlarged question at $x$ is
+$f(y)\lor\ulcorner P(y,x,p)\urcorner$. Under refusal of $f$ on $z$,
+denial of all answers in $z$ to a registered $x$ refuses the enlarged
+question on its registered list and gives stopping. The simultaneous
+reply and removal arguments of the main paper therefore give internal
+totality and both lists of tests on the same $z$ containing $p$. In the stable
+interpretation this says that denial of every future witness to
+\[
+ I_K(z)\land p\in z\land
+              \forall x\in z\,\exists y\in z\,P(y,x,p)
+\]
+gives stopping, where $p\in z$ is componentwise. This proves the
+reflection instance. The ambient $\KP$ instances use the same elementary
+operations, collection argument and induction on the whole copy.
+We have proved each instance at one point, allowing the reflected
+witness to vary with the request.\code{dir-actual}\code{dir-instances}
+
+\subsection{Transferring the stopping condition back to the starting point}
+
+Set $h=n+3$ and allow effective levels $0,\ldots,n$. Thus $i+3\le h$
+even at the last effective level. At each such level $i$ use the
+preceding point to validate the sentences of $L$ and Infinity.
+Apply the change of site from the main paper to a bounded assertion
+$C(\rho)$. To prove stopping it suffices to derive stopping at every
+receiving point with $C(\rho')$, $I_L(d)$ and $\rho'$ componentwise
+in $d$.
+First use $C=B$. On each further step take
+$C=B\land H_j^L(e)$, with $e$ an extra parameter. The image of $e$
+belongs to $d$, so existential introduction gives $H_{j+1}^L(d)$.
+This is the use of membership between stages.\code{dir-port}
+
+For $i<n$ pass to the next level. For $i=n$ use the first change of
+language at fixed height from the admissible-tail construction.
+It carries the relativised sentences of the old domain and validates
+the ambient list $J$ by the collection and induction arguments on the
+new names. No further tail is required. The terminal implication above
+returns stopping through all these changes. Even when $n=0$ we make
+this last domain step. In particular $J$ is verified in the receiving
+diagram, independently of $L$.\code{dir-last}\code{dir-dismiss}
+
+\subsection{The full graphs and the closed term}
+
+At the starting site use the number name $w$ listing the finite ordinal
+names $\bar a$ for $a:N$. The ordinal and successor tests follow as in
+the main proof. For the predecessor test split the open number at
+zero or successor under denial of the required disjunction. For each occurrence
+$r$ of arity $j$
+list the records
+\[
+ \langle\bar a_1,\langle\bar a_2,\ldots,
+     \langle\bar a_j,\overline{\widehat r(\vec a)}\rangle
+                  \ldots\rangle\rangle
+\]
+over the type of input tuples, using the output alone at arity zero.
+The tuple $\vec a$ may contain variables. We need to recover values
+even from records given only by membership.
+
+Suppose $u_i\simeq\bar a_i$ for each input name. Then the record
+$(\vec u,v)$ belongs to $G_r$ precisely when
+$v\simeq\overline{\widehat r(\vec a)}$. For the forward implication,
+eliminate membership into this stable equality. At a future witness
+the record equals the displayed record for some $\vec b$.
+To see why $\langle x,y\rangle\simeq\langle x',y'\rangle$ recovers
+both coordinates, observe that every member of
+$\langle x,y\rangle$ contains $x$ and is included in $\{x,y\}$.
+Comparing the singleton members gives $x\simeq x'$, and comparing
+the other members gives $y\in\{x',y'\}$ and $y'\in\{x,y\}$.
+Split the first membership under denial of $y\simeq y'$. In the case
+$y\simeq x'$ the set $\{x,y\}$ collapses to a singleton.
+Iterate over the tuple.\code{dir-pairs}
+
+To change an argument from $b_i$ to $a_i$, compare the open numbers
+under denial of the desired equality. Either strict comparison makes
+an ordinal name a member of itself. In the equality case transport
+the evaluation along the number identity. Repeat for the finitely many
+coordinates. The converse is substitution into the record at $\vec a$. This
+proves the equivalence and hence totality and uniqueness
+on number tuples.\code{dir-computed}
+
+Zero, successor and projections now follow by computation. In a
+composition read the intermediate values by the equivalence and apply
+it to the outer program. For primitive recursion use the base equation
+at zero. The set successor of $\bar a$ equals $\overline{a+1}$ by
+mutual inclusion. Given $a$, read its previous value $v$, then the
+step value with arguments $a,v,\vec x$ in this order. The successor
+equation puts this value in the required graph. This argument works
+with an open $a$. There is no appeal to standardness of a number
+domain. Concatenate the finite blocks of columns by induction on the
+program tree to obtain $\operatorname{Tab}_q$.\code{dir-eq}\code{dir-witness}
+
+At the free starting number $s$ use the test set $X$ with guard
+\[
+ F_x(s)=\prod_{t:N}(s\leadsto t)\to(x\leadsto t)\to D_{S_q}(t)
+\]
+from the main paper. Any later denial of induction gives $B$, hence
+stopping. Stability gives induction. Each edge $y\prec_q x$ writes a
+root record $(\bar y,\bar x,\bar 0)$. Since $\bar y\in X$ reads as
+$F_y(s)$, the predecessor-product law for $F$ proves progress of $X$.
+Thus $\bar s\in X$. Applying $F_s(s)$
+to the two empty paths gives accessibility at $s$. Abstraction and
+forgetting the bounds on the resulting derivation give the closed
+inhabitant with its type formation judgement.\code{dir-read}\code{dir-release}
+
+The Lean dependencies of the direct implication are propositional
+extensionality and quotient soundness. Classical choice enters the
+proof by classification through completeness. Erasing annotations
+in the direct proof still needs no choice. Nor does the implication
+from absence of a closed term of $\Id_{\mathbf2}(\mathsf t,\mathsf f)$
+in the unannotated calculus to consistency of $\E$.
+Indeed an empty sequent proves induction for the constantly zero
+program, whose loop turns accessibility into such a term.
+\code{dir-erase}\code{dir-consistency}
+The object sequent calculus remains classical. This dependency claim
+is specific to the indicated directions. Existence of proofs here
+carries no claim of a primitive recursive bound, reduction in primitive
+recursive arithmetic or arithmetic conservativity.

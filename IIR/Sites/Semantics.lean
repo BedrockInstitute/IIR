@@ -1,0 +1,569 @@
+module
+
+public import IIR.Sites.Truth
+
+@[expose] public section
+
+set_option autoImplicit false
+
+/-! External observation points carry bases. Each edge may change context and
+strengthen the condition. An edge to a higher level must also project to a successor
+in the old base. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+structure World where
+  X : Type
+  base : Base X
+  height : Nat
+  bound : Deep height
+  room : Room X
+  site : Site base height room
+  term : Obj X
+  here : Here base room term
+  seed : {z : Obj X // TermAt base z (localNames height room)}
+
+namespace World
+variable (w : World)
+instance : Deep w.height := w.bound
+abbrev F := family w.height w.room.pt
+abbrev names := localNames w.height w.room
+abbrev D := {x : Obj w.X // TermAt w.base x w.names}
+abbrev endAt := Halt w.base w.room w.term
+abbrev args (k : Nat) := Fin k → w.D
+abbrev sees (P : Place.Row w.X) := Has w.base P w.term
+
+def after {Y : Type} {L : Base Y} {m : Y → w.X} {t : Obj Y}
+    (r : Arrow L w.base m) (u : Here L (w.room.to m) t) : World :=
+  ⟨Y,L,w.height,w.bound,w.room.to m,w.site.pull r,t,u,⟨_,w.seed.property.pull r⟩⟩
+def expand [Deep (w.height+1)] {t : Obj w.X} (u : Here w.base (Inner.stage w.height w.room) t) : World :=
+  ⟨w.X,w.base,w.height+1,inferInstance,Inner.stage w.height w.room,Inner.large w.site,t,u,⟨_,Inner.lift w.site w.seed.property⟩⟩
+
+def defaultD : w.D := w.seed
+def past {Y : Type} {L : Base Y} {m : Y → w.X} {t : Obj Y}
+    (r : Arrow L w.base m) (u : Here L (w.room.to m) t) (x : w.D) :
+    (w.after r u).D := ⟨x.val ∘ m,x.property.pull r⟩
+def embed [Deep (w.height+1)] {t : Obj w.X} (u : Here w.base (Inner.stage w.height w.room) t) (x : w.D) :
+    (w.expand u).D := ⟨_,Inner.lift w.site x.property⟩
+end World
+
+inductive Step (gate : World → Prop) : World → World → Type 1 where
+  | stay (w : World) : Step gate w w
+  | comp {w v u : World} (a : Step gate w v) (b : Step gate v u) : Step gate w u
+  | along (w : World) {Y : Type} {L : Base Y} {m : Y → w.X} {t : Obj Y}
+      (r : Arrow L w.base m) (u : Here L (w.room.to m) t)
+      (l : Way L (w.room.to m) (w.term ∘ m) t) : Step gate w (w.after r u)
+  | lift (w : World) [Deep (w.height+1)] (g : gate w) {t : Obj w.X} (u : Here w.base (Inner.stage w.height w.room) t)
+      (l : Way w.base w.room w.term (atW (Inner.projectAt w.height w.room) t)) :
+      Step gate w (w.expand u)
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+
+def send : {w v : World} → Step gate w v → w.D → v.D
+  | _, _, .stay _, x => x
+  | _, _, .comp a b, x => send b (send a x)
+  | _, _, .along w r u _, x => w.past r u x
+  | _, _, @Step.lift _ _ _ _ w inst _ _ u _, x => @World.embed _ _ _ w inst _ u x
+
+theorem pass (a : Step gate w v) : w.endAt → v.endAt := by
+  induction a with
+  | stay => exact id
+  | comp _ _ h k => exact k ∘ h
+  | along w r u l =>
+    exact fun h => w.site.pass r (w.here.pull r) u l (h.pull r)
+  | lift w g u l =>
+    let q := Inner.reserved w.site
+    exact fun h => q.finish (GeneralIIR.Tight.Section.Arrow.refl _) u (w.site.pass (GeneralIIR.Tight.Section.Arrow.refl _) w.here
+      (q.maps (GeneralIIR.Tight.Section.Arrow.refl _) u) l h)
+
+def frame (gate : World → Prop) : Frame where
+  World := World
+  D := World.D
+  Map := Step gate
+  stay := .stay _
+  comp := .comp
+  send := send
+  here _ := rfl
+  path _ _ _ := rfl
+  stop := World.endAt
+  keep := pass
+  seed := World.defaultD
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Open bounded formulas persist along any finite path. On moving up a level, first
+advance to the projected point by persistence of the old small assertion, then apply
+Kept pointwise at the new position. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+
+open Bounded (Code)
+def values (w : World) (ρ : w.args k) : Fin k → Obj w.X := fun z => (ρ z).val
+omit [WithTrees] in
+theorem valuesAt (w : World) (ρ : w.args k) :
+    Bounded.Env w.base w.height w.F (values w ρ) := fun t => (ρ t).property
+
+def move (a : Step gate w v) (ρ : w.args k) : v.args k := fun t => send a (ρ t)
+def test (w : World) (A : Code k) (ρ : w.args k) :=
+  Bounded.val w.height w.height w.F w.room (words w.height w.room) A (values w ρ)
+abbrev reads (w : World) (A : Code k) (ρ : w.args k) := w.sees (test w A ρ)
+
+theorem fixed (w : World) (A : Code k) (ρ : w.args k) :
+    Fixed w.base w.room w.height (test w A ρ) :=
+  (Bounded.semantics (localWords w.site) A).point (valuesAt w ρ)
+
+theorem rolled {Y : Type} {L : Base Y} {m : Y → w.X} {t : Obj Y}
+    (r : Arrow L w.base m) (z : Here L (w.room.to m) t)
+    (e : Way L (w.room.to m) (w.term ∘ m) t) (A : Code k) (ρ : w.args k) :
+    test w A ρ ∘ m = test (w.after r z) A (move (Step.along (gate:=gate) w r z e) ρ) :=
+  Bounded.shiftVal A (values w ρ) m
+
+theorem pushed (A : Code k) (a : Step gate w v) (h : reads w A ρ) :
+    reads v A (move a ρ) := by
+  induction a with
+  | stay => exact h
+  | comp _ _ g k => exact k (g h)
+  | along w r z e =>
+    unfold reads
+    rw [← rolled]
+    exact (fixed w A ρ).move r (w.here.pull r) z e (h.pull r)
+  | lift w g z e =>
+    let q := Inner.reserved w.site
+    let b := Bounded.portable w.height w.height (w.height+1) A (Inner.shift w.site)
+      q (valuesAt w ρ)
+    exact b.liftAt q.toView z (b.before.move (GeneralIIR.Tight.Section.Arrow.refl _) w.here
+      (q.maps (GeneralIIR.Tight.Section.Arrow.refl _) z) e h)
+
+theorem contradicted (w : World) (A : Code k) (ρ : w.args k)
+    (h : reads w (.deny A) ρ) (p : reads w A ρ) : w.endAt :=
+  w.site.against (fixed w A ρ).typed w.here h p
+
+theorem absence (gate : World → Prop) (w : World) (A : Code k) (ρ : w.args k) :
+    reads w (.deny A) ρ ↔
+      ∀ {v : World} (a : Step gate w v), reads v A (move a ρ) → v.endAt := by
+  constructor
+  · intro p v a h
+    exact contradicted v A _ (pushed _ a p) h
+  · intro f
+    refine w.site.dismiss (fixed w A ρ).typed w.here ?_
+    intro Y L m t r z e h
+    change Has L (test w A ρ ∘ m) t at h
+    rw [rolled (gate:=gate) r z e] at h
+    exact f (.along w r z e) h
+
+theorem restore (A : Code k) (ρ : w.args k)
+    (e : ∀ {v : World} (a : Step gate w v),
+      (∀ {u : World} (b : Step gate v u), reads u A (move b (move a ρ)) → u.endAt) → v.endAt) :
+    reads w A ρ :=
+  (fixed w A ρ).extract w.here
+    ((absence gate w (.deny A) ρ).mpr fun a h => e a ((absence gate _ A _).mp h))
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Eliminate bounded existence both internally and externally. Worlds may rise
+arbitrarily, but an available witness is accessed at the current level. Existence on
+the old small branches therefore agrees with existence in the whole IIR.Beth domain. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+open Bounded (Code formula)
+open SetLogic (cons)
+
+def truth (gate : World → Prop) (A : Code k) : (frame gate).Truth k where
+  atW := fun {w} ρ => reads w A ρ
+  push := fun {_ _} a {_} h => pushed A a h
+  stable := fun {_ _} h => restore (gate:=gate) A _ h
+
+omit [WithTrees] in
+theorem valuesCons (x : w.D) (ρ : w.args k) :
+    values w (cons x ρ) = cons x.val (values w ρ) := by
+  funext t
+  cases t using Fin.cases <;> rfl
+
+theorem notAt (gate : World → Prop) (A : Code k) :
+    truth gate (.deny A) = (truth gate A).deny :=
+  Frame.Truth.equal fun ρ => absence gate _ A ρ
+
+theorem bothAt (gate : World → Prop) (A B : Code k) :
+    truth gate (.meet A B) = (truth gate A).meet (truth gate B) :=
+  Frame.Truth.equal (fun {w : World} ρ => paired (fixed w A ρ) (fixed w B ρ) (World.here w))
+
+def condition (d : Fin k) (A : Code (k+1)) := Code.meet (.mem 0 d.succ) A
+
+theorem witness (d : Fin k) (A : Code (k+1)) (x : w.D)
+    (h : reads w (condition d A) (cons x ρ)) : reads w (.seek d A) ρ := by
+  let p := (Bounded.semantics (localWords w.site) A).scope (valuesAt w ρ)
+  let u := (paired (fixed w (.mem 0 d.succ) (cons x ρ)) (fixed w A (cons x ρ)) w.here).mp h
+  refine p.give (ρ d).property w.here x.property u.1 ?_
+  rw [Bounded.entry,← valuesCons x]
+  exact u.2
+
+theorem use (gate : World → Prop) (d : Fin k) (A : Code (k+1))
+    (h : reads w (.seek d A) ρ)
+    (g : ∀ {v : World} (a : Step gate w v) (x : v.D),
+      reads v (condition d A) (cons x (move a ρ)) → v.endAt) : w.endAt := by
+  let p := (Bounded.semantics (localWords w.site) A).scope (valuesAt w ρ)
+  refine p.useAt (ρ d).property w.here w.site.stopped h ?_
+  intro Y L m t y r z e y₀ hy h₀
+  let v := w.after r z
+  let a := Step.along (gate:=gate) w r z e
+  let x : v.D := ⟨y,y₀⟩
+  let σ := cons x (move a ρ)
+  apply g a x
+  refine (paired (fixed v (.mem 0 d.succ) σ) (fixed v A σ) v.here).mpr ⟨hy,?_⟩
+  rw [Bounded.shiftOpen,Bounded.entry] at h₀
+  unfold test σ
+  rw [valuesCons]
+  exact h₀
+
+theorem seekAt (gate : World → Prop) (d : Fin k) (A : Code (k+1)) :
+    truth gate (.seek d A) = (truth gate (condition d A)).someAt := by
+  apply Frame.Truth.equal
+  intro w ρ
+  constructor
+  · intro h v a k₀
+    exact use gate d A (w:=v) (ρ:=move a ρ) (pushed _ a h)
+      (fun b x e => k₀ b x (Step.stay _) e)
+  · intro h
+    refine restore (gate:=gate) (.seek d A) ρ ?_
+    intro v a e
+    apply h a
+    intro u b x o c jh
+    have r := Frame.insert (M:=frame gate) c ((frame gate).move b ((frame gate).move a ρ)) x
+    rw [r] at jh
+    exact e (.comp b c) (witness d A _ jh)
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Interpret the original SetLogic.Matrix and prove persistence for any policy of
+extensions, independently of the extra unary predicate. Different codes for the same
+formula thus give the same external assertion. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+open Bounded (Code formula)
+open SetLogic (cons)
+variable {ad : (frame gate).Truth 1}
+
+def diagram (gate : World → Prop) (ad : (frame gate).Truth 1) :
+    Diagram (frame gate) where
+  mem := truth gate (.mem 0 1)
+  ad := ad
+
+theorem interpretation (ad : (frame gate).Truth 1) (A : Code k) :
+    (diagram gate ad).val (formula A) = truth gate A := by
+  induction A with
+  | mem x y => rfl
+  | deny t h => rw [formula,Diagram.opposite,h,notAt]
+  | meet t u h g => rw [formula,Diagram.val,h,g,bothAt]
+  | seek y t h =>
+    rw [formula,SetLogic.bex,Diagram.val,Diagram.val,h,seekAt,condition,bothAt]
+    rfl
+
+abbrev Sat (ad : (frame gate).Truth 1) (w : World) (ρ : w.args k) (A : SetLogic.F k) :=
+  (diagram gate ad).Holds (w:=w) ρ A
+
+theorem matrixAt (ad : (frame gate).Truth 1) (w : World) (ρ : w.args k) (A : Code k) :
+    Sat ad w ρ (formula A) ↔ reads w A ρ := by
+  unfold Sat Diagram.Holds
+  rw [interpretation]
+  rfl
+
+def blank (gate : World → Prop) : (frame gate).Truth 1 where
+  atW := fun {_} _ => True
+  push := fun {_ _} _ {_} _ => trivial
+  stable := fun {_ _} _ => trivial
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Name equality and membership across levels allow genuinely new names later.
+Equality of the members of two names under all open substitutions at the old level
+suffices for equality of their members at every future position. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+open Bounded (Code formula)
+open SetLogic (cons)
+variable {ad : (frame gate).Truth 1}
+
+abbrev related (w : World) (x y : w.D) :=
+  w.sees (similar w.height w.height w.F w.room (words w.height w.room) x.val y.val)
+abbrev inside (w : World) (x y : w.D) :=
+  w.sees (member w.height w.height w.F w.room (words w.height w.room) x.val y.val)
+theorem persist (a : Step gate w v) (p : inside w x y) :
+    inside v (send a x) (send a y) :=
+  pushed (.mem 0 1) a (ρ:=cons x (fun _ : Fin 1 => y)) p
+
+theorem relay (a : Step gate w v) (p : related w x y) :
+    related v (send a x) (send a y) := by
+  induction a with
+  | stay => exact p
+  | comp _ _ a b => exact b (a p)
+  | along w r z e =>
+    exact ((localWords w.site).similarAt x.property y.property).move r
+      (w.here.pull r) z e (p.pull r)
+  | lift w _ z e =>
+    let q := Inner.reserved w.site
+    let b := (Inner.shift w.site).equality q x.property y.property
+    exact b.liftAt q.toView z (b.before.move (GeneralIIR.Tight.Section.Arrow.refl _) w.here
+      (q.maps (GeneralIIR.Tight.Section.Arrow.refl _) z) e p)
+
+theorem relatedRefl (x : w.D) : related w x x :=
+  (localWords w.site).self x.property w.here
+
+theorem resize {x' y' : w.D} (p : related w x x') (q : related w y y') :
+    inside w x y ↔ inside w x' y' :=
+  (localWords w.site).replace x.property y.property x'.property y'.property w.here p q
+
+theorem extent (gate : World → Prop) (w : World) (x y : w.D) :
+    related w x y ↔ ∀ {v : World} (a : Step gate w v) (z : v.D),
+      (inside v z (send a x) ↔ inside v z (send a y)) := by
+  constructor
+  · exact fun p {_} a z => resize (relatedRefl z) (relay a p)
+  · intro h
+    refine ((localWords w.site).extension x.property y.property w.here).mpr ?_
+    intro Y L m t u r z e u₀
+    exact h (.along w r z e) ⟨u,u₀⟩
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! With the level fixed, any finite sequence of changes of base reduces to one.
+Neither the policy for level changes nor the unary predicate affects the current value
+of a bounded formula. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+open Bounded (Code formula)
+open SetLogic (cons)
+variable {ad : (frame gate).Truth 1}
+
+def flat (_ : World) : Prop := False
+
+theorem single (a : Step flat w v)
+    (P : (v : World) → (w.D → v.D) → Prop)
+    (h : ∀ {Y : Type} {L : Base Y} {m : Y → w.X} {t : Obj Y}
+      (r : Arrow L w.base m) (u : Here L (w.room.to m) t),
+      Way L (w.room.to m) (w.term ∘ m) t → P (w.after r u) (w.past r u)) : P v (send a) := by
+  induction a with
+  | stay w => exact h (GeneralIIR.Tight.Section.Arrow.refl _) w.here (w.site.stay (GeneralIIR.Tight.Section.Arrow.refl _) w.here)
+  | along w r z e => exact h r z e
+  | lift _ g _ _ => exact g.elim
+  | @comp w v u a b k l =>
+    refine k (fun v f => ∀ {u : World} (g : v.D → u.D),
+      (∀ (R : (t : World) → (v.D → t.D) → Prop),
+        (∀ {Y : Type} {L : Base Y} {m : Y → v.X} {t : Obj Y}
+          (r : Arrow L v.base m) (z : Here L (v.room.to m) t),
+          Way L (v.room.to m) (v.term ∘ m) t → R (v.after r z) (v.past r z)) →
+        R u g) → P u (g ∘ f)) ?_ (send b) l
+    intro Y L m t r z e u g i
+    apply i (fun u g => P u (g ∘ w.past r z))
+    intro Z K n f d f₀ j
+    exact h (r.comp d) f₀
+      (w.site.chain (r.comp d) (w.here.pull (r.comp d)) (z.pull d) f₀ (e.pull d) j)
+
+abbrev At (w : World) (ρ : w.args k) (A : SetLogic.F k) := Sat (blank flat) w ρ A
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Local tests at the same height determine the truth of any pure formula relativised
+to a domain supplied as a parameter. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {gate : World → Prop} {w v u : World} {k : Nat}
+variable {ρ σ : w.args k} {x y : w.D}
+open Bounded (Code formula)
+open SetLogic (cons)
+variable {ad : (frame gate).Truth 1}
+
+omit [Book] [Recipes] [WithTrees] in
+theorem restricted {A : SetLogic.F k} (h : SetLogic.Pure A) (d : Fin k) :
+    SetLogic.Matrix (SetLogic.restrict d A) := by
+  induction h with
+  | pos => exact .pos
+  | negative => exact .negated
+  | both _ _ p q => exact .both (p d) (q d)
+  | join _ _ p q => exact .either (p d) (q d)
+  | each _ p => exact .every (p d.succ)
+  | some _ p => exact .some (p d.succ)
+
+omit [Book] [Recipes] [WithTrees] in
+theorem pureRen {A : SetLogic.F k} (h : SetLogic.Pure A) {n : Nat} (r : SetLogic.Ren k n) :
+    SetLogic.Pure (SetLogic.ren r A) := by
+  induction h generalizing n with
+  | pos => exact .pos
+  | negative => exact .negative
+  | both _ _ p q => exact .both (p r) (q r)
+  | join _ _ p q => exact .join (p r) (q r)
+  | each _ p => exact .each (p (SetLogic.up r))
+  | some _ p => exact .some (p (SetLogic.up r))
+
+def limit (A : SetLogic.F k) := SetLogic.restrict 0 (SetLogic.wk A)
+
+abbrev Real (w : World) (d : w.D) (ρ : w.args k) (A : SetLogic.F k) :=
+  At w (cons d ρ) (limit A)
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo
+
+/-! Relativisation, renaming and parameter substitution use the original de Bruijn
+syntax of SetLogic throughout. -/
+namespace Annotated.Layered.Mahlo
+open Canopy (Recipes WithTrees)
+variable [Book] [Recipes] [WithTrees]
+open Annotated.Write hiding U
+open Annotated.Layered.Script IIR.Beth
+namespace VTree.Tower
+open Place
+
+variable {w v u : World} {k n l : Nat} {d x y z : w.D}
+variable {ρ σ : w.args k} {A B : SetLogic.F k}
+open SetLogic (F cons Ren up ren neg ball bex imp)
+open Bounded (Code formula)
+
+omit [Book] [Recipes] [WithTrees] in
+theorem upComp (a : Ren k n) (b : Ren n l) : up (b ∘ a) = up b ∘ up a := by
+  funext t
+  cases t using Fin.cases <;> rfl
+
+omit [Book] [Recipes] [WithTrees] in
+theorem twice (a : Ren k n) (b : Ren n l) (A : F k) :
+    ren b (ren a A) = ren (b ∘ a) A := by
+  induction A generalizing n l with
+  | mem | nmem | ad | nad => rfl
+  | and _ _ h p | or _ _ h p => simp only [ren,h,p]
+  | all _ h | ex _ h => simp only [ren,h,upComp]
+
+omit [Book] [Recipes] [WithTrees] in
+theorem cutRename (d : Fin k) (f : Ren k n) (A : F k) :
+    ren f (SetLogic.restrict d A) = SetLogic.restrict (f d) (ren f A) := by
+  induction A generalizing n with
+  | mem | nmem | ad | nad => rfl
+  | and _ _ h p | or _ _ h p => simp only [ren,SetLogic.restrict,h,p]
+  | all _ h | ex _ h =>
+    simp only [ren,SetLogic.restrict,ball,bex,h]
+    rfl
+
+omit [Book] [Recipes] [WithTrees] in
+theorem cutNeg (d : Fin k) (A : F k) :
+    SetLogic.restrict d (neg A) = neg (SetLogic.restrict d A) := by
+  induction A with
+  | mem | nmem | ad | nad => rfl
+  | and _ _ h p | or _ _ h p => simp only [neg,SetLogic.restrict,h,p]
+  | all _ h | ex _ h => simp only [neg,SetLogic.restrict,ball,bex,h]
+
+omit [Book] [Recipes] [WithTrees] in
+theorem negRename (f : Ren k n) (A : F k) :
+    ren f (neg A) = neg (ren f A) := by
+  induction A generalizing n with
+  | mem | nmem | ad | nad => rfl
+  | and _ _ h p | or _ _ h p => simp only [neg,ren,h,p]
+  | all _ h | ex _ h => simp only [neg,ren,h]
+
+omit [Book] [Recipes] [WithTrees] in
+theorem limitNeg (A : F k) : limit (neg A) = neg (limit A) := by
+  unfold limit SetLogic.wk
+  rw [negRename,cutNeg]
+omit [Book] [Recipes] [WithTrees] in
+theorem limitImpl (A B : F k) : limit (imp A B) = imp (limit A) (limit B) := by
+  change SetLogic.F.or (limit (neg A)) (limit B) = _
+  rw [limitNeg]
+  rfl
+
+omit [Book] [Recipes] [WithTrees] in
+theorem shiftLimit (a : Fin n) (f : Ren k n) (A : F k) :
+    ren (cons a f) (limit A) = SetLogic.restrict a (ren f A) := by
+  unfold limit SetLogic.wk
+  rw [cutRename,twice]
+  rfl
+
+abbrev localDiagram := diagram flat (blank flat)
+
+theorem namedAt (ρ : w.args n) (a : Fin n) (f : Ren k n) (A : F k) :
+    At w ρ (SetLogic.restrict a (ren f A)) ↔ Real w (ρ a) (ρ ∘ f) A := by
+  rw [← shiftLimit]
+  have e : ρ ∘ cons a f = cons (ρ a) (ρ ∘ f) := by
+    funext t
+    cases t using Fin.cases <;> rfl
+  change localDiagram.Holds (w:=w) ρ _ ↔ _
+  unfold Diagram.Holds
+  rw [Diagram.renamed]
+  change At w (ρ ∘ cons a f) (limit A) ↔ _
+  rw [e]
+
+theorem realRename (d : w.D) (ρ : w.args n) (f : Ren k n) (A : F k) :
+    Real w d ρ (ren f A) ↔ Real w d (ρ ∘ f) A := by
+  change At w (cons d ρ) (SetLogic.restrict 0 (ren Fin.succ (ren f A))) ↔ _
+  rw [twice]
+  exact namedAt _ _ _ _
+
+theorem added (d x : w.D) (ρ : w.args k) (A : F (k+1)) :
+    At w (cons x (cons d ρ)) (SetLogic.restrict 1 (ren (up Fin.succ) A)) ↔
+      Real w d (cons x ρ) A := by
+  have e : cons x (cons d ρ) ∘ up Fin.succ = cons x ρ := by
+    funext t
+    cases t using Fin.cases <;> rfl
+  rw [namedAt,e]
+  rfl
+
+end VTree.Tower
+
+end Annotated.Layered.Mahlo

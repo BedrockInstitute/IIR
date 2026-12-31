@@ -1,0 +1,432 @@
+Annotated.Comparison.reliability	Classical.choice Quot.sound propext
+Annotated.Comparison.surface	Classical.choice Quot.sound propext
+Annotated.Comparison.zeroCriterion	Quot.sound propext
+Annotated.Layered.Direct.Universal.localAt	Quot.sound propext
+Annotated.Layered.Direct.access	Quot.sound propext
+Annotated.Layered.Direct.actual	Quot.sound propext
+Annotated.Layered.Direct.allAt	Quot.sound propext
+Annotated.Layered.Direct.collect	Quot.sound propext
+Annotated.Layered.Direct.dismiss	Quot.sound propext
+Annotated.Layered.Direct.lowerWith	Quot.sound propext
+Annotated.Layered.Direct.project	Quot.sound propext
+Annotated.Layered.Direct.read	Quot.sound propext
+Annotated.Layered.Direct.requestsFor	Quot.sound propext
+Annotated.Layered.Ground.Canopy.fromOrdinaryW	Quot.sound propext
+Annotated.Layered.Ground.HeightTransfer.more	Quot.sound propext
+Annotated.Layered.Ground.Numerical.Source.answer	Classical.choice Quot.sound propext
+Annotated.Layered.Ground.Numerical.Source.ready	Quot.sound propext
+Annotated.Layered.Ground.Primer.origin	Quot.sound propext
+Annotated.Layered.Hull.simultaneous	Quot.sound propext
+Annotated.Layered.Mahlo.ObjectTrees.Free.Width.merge	Quot.sound propext
+Annotated.Layered.Mahlo.Place.AddressClosure.Free.land	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.DomainTests.Folio.extractList	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.Inner.Company.unify	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.Inner.fit	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.Inner.houseFor	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.ReflectionStep.Admit.deliver	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.SmallNames.cellEverywhere	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.SmallNames.collection	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.SmallNames.matrixCode	Quot.sound propext
+Annotated.Layered.Mahlo.VTree.SmallNames.tableAt	Quot.sound propext
+Annotated.Layered.NamesModel.computed	Quot.sound propext
+Annotated.Layered.NamesModel.coordinates	Quot.sound propext
+Annotated.Layered.NamesModel.recursive	Quot.sound propext
+Annotated.Layered.NamesModel.witness	Quot.sound propext
+Annotated.Layered.Nova.Free.emptyAt	Quot.sound propext
+Annotated.Layered.Nova.Upper.realize	Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.Port.run	Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.axes	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.coalesce	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.exactThree	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.expensive	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.floorPlan	Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.freeFront	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.freeOrdinal	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.freeRow	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.ordinaryAtZero	Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.paid	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.precise	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.saturated	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.sharpSize	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.HeightTransfer.threshold	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.Stage.answer	Classical.choice Quot.sound propext
+Annotated.Layered.StableTest.Width.SameLevel.NextDomain.Renew.equalHeight	Quot.sound propext
+Annotated.Layered.StableTest.Width.SameLevel.NextDomain.inaugural	Quot.sound propext
+Annotated.Layered.StableTest.Width.SameLevel.NextDomain.succeeding	Quot.sound propext
+Annotated.Layered.StableTest.Width.SameLevel.Roster.challenge	Quot.sound propext
+Annotated.Layered.Tableau.Certified.cut	Quot.sound propext
+Annotated.Layered.Tableau.offerAll	Quot.sound propext
+Annotated.Layered.Tableau.provide	Quot.sound propext
+Annotated.Layered.Tall.blastAt	Quot.sound propext
+Annotated.Layered.formFree	Classical.choice Quot.sound propext
+Annotated.Wrap.translate	Quot.sound propext
+Annotated.checkedW	Quot.sound propext
+GeneralIIR.Anchor.coherent	propext
+GeneralIIR.Builder.checked	Quot.sound propext
+GeneralIIR.Builder.correspondence	Quot.sound propext
+GeneralIIR.Builder.faithful	Quot.sound propext
+GeneralIIR.Builder.ready	Quot.sound propext
+GeneralIIR.CwF.Audit.exactEdge	Classical.choice Quot.sound propext
+GeneralIIR.CwF.Audit.noUniqueTarget	Classical.choice Quot.sound propext
+GeneralIIR.CwF.Audit.realUse	Quot.sound propext
+GeneralIIR.CwF.Presentation.allTypes	Quot.sound propext
+GeneralIIR.CwF.Presentation.criterion	Quot.sound propext
+GeneralIIR.CwF.Presentation.equivalent	Classical.choice Quot.sound propext
+GeneralIIR.CwF.Presentation.surfaceCriterion	Quot.sound propext
+GeneralIIR.CwF.Subsyntax.generated	Quot.sound propext
+GeneralIIR.CwF.allCells	Quot.sound propext
+GeneralIIR.CwF.intrinsic	Quot.sound propext
+GeneralIIR.CwF.judgment	Classical.choice Quot.sound propext
+GeneralIIR.CwF.pointwise	Classical.choice Quot.sound propext
+GeneralIIR.CwF.representative	Quot.sound propext
+GeneralIIR.CwF.russellSubstitution	Quot.sound propext
+GeneralIIR.CwF.total	Quot.sound propext
+GeneralIIR.Joint.Back.writeKey	Classical.choice Quot.sound propext
+GeneralIIR.Joint.Gate.freeLaws	Classical.choice Quot.sound propext
+GeneralIIR.Joint.Gate.readExtended	Classical.choice Quot.sound propext
+GeneralIIR.Joint.Link.issue	Classical.choice Quot.sound propext
+GeneralIIR.LevelSemantics.saturate	Classical.choice Quot.sound propext
+GeneralIIR.Measure.floor	Classical.choice Quot.sound propext
+GeneralIIR.Measure.forBoth	Classical.choice Quot.sound propext
+GeneralIIR.Measure.heightIff	Classical.choice Quot.sound propext
+GeneralIIR.Measure.heightOnTerm	Classical.choice Quot.sound propext
+GeneralIIR.Measure.sameBudget	Classical.choice Quot.sound propext
+GeneralIIR.Measure.sameTheory	Classical.choice Quot.sound propext
+GeneralIIR.Measure.unavoidable	Classical.choice Quot.sound propext
+GeneralIIR.Section.TermAt	
+GeneralIIR.Section.lambda	
+GeneralIIR.Standard.erase	Quot.sound propext
+GeneralIIR.Subgraph.convert	Classical.choice Quot.sound propext
+GeneralIIR.Tight.Section.applyTerm	propext
+GeneralIIR.Tight.freeTwo	Classical.choice Quot.sound propext
+GeneralIIR.atFiniteHeight	Classical.choice Quot.sound propext
+GeneralIIR.equiconsistency	Classical.choice Quot.sound propext
+GeneralIIR.exactOrdinal	Classical.choice Quot.sound propext
+GeneralIIR.finiteSupremum	Classical.choice Quot.sound propext
+GeneralIIR.lower	Quot.sound propext
+GeneralIIR.rawUpper	Classical.choice Quot.sound propext
+GeneralIIR.sameCode	Classical.choice Quot.sound propext
+GeneralIIR.sameJudgment	Classical.choice Quot.sound propext
+GeneralIIR.upper	Classical.choice Quot.sound propext
+IIR.Access.available	Classical.choice Quot.sound propext
+IIR.Access.close	Classical.choice Quot.sound propext
+IIR.Access.cover	Classical.choice Quot.sound propext
+IIR.Access.reading	Classical.choice Quot.sound propext
+IIR.Audited.Script.allLaws	Quot.sound propext
+IIR.Audited.Script.allTypes	Quot.sound propext
+IIR.Audited.Script.substitution	Quot.sound propext
+IIR.Audited.admissibility	Quot.sound propext
+IIR.Audited.lawTypes	Quot.sound propext
+IIR.Audited.sameProgram	Classical.choice Quot.sound propext
+IIR.Audited.schemas	Quot.sound propext
+IIR.Beth.Diagram.sound	Quot.sound propext
+IIR.Calibration.exactOrdinal	Classical.choice Quot.sound propext
+IIR.Calibration.finiteSupremum	Classical.choice Quot.sound propext
+IIR.Calibration.sameCode	Classical.choice Quot.sound propext
+IIR.Calibration.toExternal	Classical.choice Quot.sound propext
+IIR.Calibration.toIIR	Quot.sound propext
+IIR.Carrier.Focus.betaJointCap	Classical.choice Quot.sound propext
+IIR.Carrier.elim_beta	Classical.choice Quot.sound propext
+IIR.Carrier.laws	Classical.choice Quot.sound propext
+IIR.Carrier.out_beta	Classical.choice Quot.sound propext
+IIR.Counting.interpret_rep	Classical.choice Quot.sound propext
+IIR.Counting.num_total	Classical.choice Quot.sound propext
+IIR.Counting.number_relation	Classical.choice Quot.sound propext
+IIR.Deriv.sound	Quot.sound propext
+IIR.Descent.transfer	Classical.choice Quot.sound propext
+IIR.Effective.Finite.success	Quot.sound propext
+IIR.Effective.backward	Quot.sound propext
+IIR.Effective.complete	Quot.sound propext
+IIR.Effective.correct	Quot.sound propext
+IIR.Effective.everySet	Quot.sound propext
+IIR.Effective.forward	Classical.choice Quot.sound propext
+IIR.Effective.search	Quot.sound propext
+IIR.Effective.validSet	Quot.sound propext
+IIR.Epoch.Bounded.records	Classical.choice Quot.sound propext
+IIR.Epoch.Scan.rankGraph	Classical.choice Quot.sound propext
+IIR.Epoch.reflectCut	Classical.choice Quot.sound propext
+IIR.FiniteTarget.ascend	Classical.choice Quot.sound propext
+IIR.FiniteTarget.extract	Classical.choice Quot.sound propext
+IIR.FiniteTarget.prepare	Classical.choice Quot.sound propext
+IIR.FiniteTarget.same	Classical.choice Quot.sound propext
+IIR.Heights.Domain.kp	Classical.choice Quot.sound propext
+IIR.Heights.Domain.reflect	Classical.choice Quot.sound propext
+IIR.Heights.move	Classical.choice Quot.sound propext
+IIR.Machine.Exact.curried	Quot.sound propext
+IIR.Mahlo.Direct.allCodes	Quot.sound propext
+IIR.Mahlo.Direct.equalCon	Classical.choice Quot.sound propext
+IIR.Mahlo.Direct.lowerCon	Quot.sound propext
+IIR.Numeric.Full.single	Classical.choice Quot.sound propext
+IIR.Numeric.Visible.build	Classical.choice Quot.sound propext
+IIR.Numeric.exactMachine	Classical.choice Quot.sound propext
+IIR.Numeric.holdsDigits	Classical.choice Quot.sound propext
+IIR.Numeric.sameAp	Classical.choice Quot.sound propext
+IIR.Realize.F_rec	Quot.sound propext
+IIR.RecursiveMahlo.KPM	propext
+IIR.RecursiveMahlo.expose	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.external	propext
+IIR.RecursiveMahlo.finite	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.first	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.fixedPart	propext
+IIR.RecursiveMahlo.from_bundle	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.models	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.proof_up	Classical.choice Quot.sound propext
+IIR.RecursiveMahlo.sufficient	Classical.choice Quot.sound propext
+IIR.Reduce.Slice.spread	Classical.choice Quot.sound propext
+IIR.Schema.equations	Classical.choice Quot.sound propext
+IIR.Schema.fold_valid	Classical.choice Quot.sound propext
+IIR.Script.declarations	Quot.sound propext
+IIR.Script.equations	Quot.sound propext
+IIR.Script.stableType	Quot.sound propext
+IIR.Script.substitution	Quot.sound propext
+IIR.Table.Field	
+IIR.Table.Limit.allRequests	Classical.choice Quot.sound propext
+IIR.Table.Limit.full	Classical.choice Quot.sound propext
+IIR.Table.Limit.ordinary	Classical.choice Quot.sound propext
+IIR.Table.Limit.solid	Classical.choice Quot.sound propext
+IIR.Table.Run.keep	Classical.choice Quot.sound propext
+IIR.Table.Run.soundAt	Classical.choice Quot.sound propext
+IIR.Table.Series.derive	Classical.choice Quot.sound propext
+IIR.Table.Series.subtype	Classical.choice Quot.sound propext
+IIR.Table.assemble	Classical.choice Quot.sound propext
+IIR.Table.carrierEq	Classical.choice Quot.sound propext
+IIR.Table.computation	Classical.choice Quot.sound propext
+IIR.Table.elimination	Classical.choice Quot.sound propext
+IIR.Table.exportTable	Classical.choice Quot.sound propext
+IIR.Table.extensionDescribes	Classical.choice Quot.sound propext
+IIR.Table.fill	Classical.choice Quot.sound propext
+IIR.Table.formCarrier	Classical.choice Quot.sound propext
+IIR.Table.fullLimit	Classical.choice Quot.sound propext
+IIR.Table.highSig	Classical.choice Quot.sound propext
+IIR.Table.hypEquivalent	Classical.choice Quot.sound propext
+IIR.Table.issueCarrier	Classical.choice Quot.sound propext
+IIR.Table.issueSig	Classical.choice Quot.sound propext
+IIR.Table.readCarrier	Classical.choice Quot.sound propext
+IIR.Table.readSig	Classical.choice Quot.sound propext
+IIR.Table.reads	Classical.choice Quot.sound propext
+IIR.Table.saveNode	Classical.choice Quot.sound propext
+IIR.Table.signatureMin	Classical.choice Quot.sound propext
+IIR.Table.signaturePer	Classical.choice Quot.sound propext
+IIR.Table.unpack	Classical.choice Quot.sound propext
+IIR.bundleProof	Classical.choice Quot.sound propext
+IIR.hasInterpretation	Classical.choice Quot.sound propext
+IIR.realization	Classical.choice Quot.sound propext
+MahloDomains.Books.inKP	Classical.choice Quot.sound propext
+MahloDomains.Depth.accounted	Classical.choice Quot.sound propext
+MahloDomains.Depth.book	Classical.choice Quot.sound propext
+MahloDomains.Depth.chain	Classical.choice Quot.sound propext
+MahloDomains.Depth.firstLevel	Classical.choice Quot.sound propext
+MahloDomains.Depth.higher	Classical.choice Quot.sound propext
+MahloDomains.Depth.real	Classical.choice Quot.sound propext
+MahloDomains.Depth.sameSentences	Classical.choice Quot.sound propext
+MahloDomains.Depth.spectrum	Classical.choice Quot.sound propext
+MahloDomains.Floor.compare	Classical.choice Quot.sound propext
+MahloDomains.Godel.atOne	Classical.choice Quot.sound propext
+MahloDomains.Godel.coincide	Classical.choice Quot.sound propext
+MahloDomains.Godel.externalCodes	Classical.choice Quot.sound propext
+MahloDomains.Graphs.exactOrdinal	Classical.choice Quot.sound propext
+MahloDomains.Limits.finiteProof	Classical.choice Quot.sound propext
+MahloDomains.MatrixBounds.Mark.effect	Classical.choice Quot.sound propext
+MahloDomains.MatrixBounds.Range.separate	Classical.choice Quot.sound propext
+MahloDomains.MatrixBounds.jointExtensional	Classical.choice Quot.sound propext
+MahloDomains.OrdinalCode.equivalent	Classical.choice Quot.sound propext
+MahloDomains.OrdinalCode.series	Classical.choice Quot.sound propext
+MahloDomains.Positions.heightBound	Classical.choice Quot.sound propext
+MahloDomains.Stages.equivalence	Classical.choice Quot.sound propext
+MahloDomains.Tails.codes	Classical.choice Quot.sound propext
+MahloDomains.Tails.meaning	Classical.choice Quot.sound propext
+MahloDomains.Tails.weakCodes	Classical.choice Quot.sound propext
+MahloDomains.Tails.zeroProof	Classical.choice Quot.sound propext
+MahloDomains.admits	Classical.choice Quot.sound propext
+MahloDomains.demandAll	Classical.choice Quot.sound propext
+MahloDomains.exactDomain	Classical.choice Quot.sound propext
+MahloDomains.exactSet	Classical.choice Quot.sound propext
+MahloDomains.oneRule	Classical.choice Quot.sound propext
+SetLogic.Action.closed_witness	Classical.choice Quot.sound propext
+SetLogic.Action.includes_emit	Classical.choice Quot.sound propext
+SetLogic.Basis.lift_proof	Classical.choice Quot.sound propext
+SetLogic.Basis.second	Classical.choice Quot.sound propext
+SetLogic.Cert.equiv	Classical.choice Quot.sound propext
+SetLogic.HC.well_founded	Classical.choice Quot.sound propext
+SetLogic.Increment.in_theory	Classical.choice Quot.sound propext
+SetLogic.PR.Good	propext
+SetLogic.PR.WF	propext
+SetLogic.PR.matrix_good	propext
+SetLogic.PR.wf_arithmetic	Classical.choice Quot.sound propext
+SetLogic.Seven.all_KP	Classical.choice Quot.sound propext
+SetLogic.Seven.table	propext
+SetLogic.Test.eval_check	Classical.choice Quot.sound propext
+SetLogic.World.collect_graphs	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Above.above	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Above.funded	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Above.location	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Above.paid	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Browse.internal	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Browse.strict	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.admitted	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.allLater	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.allProper	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.attained	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.currentInKP3	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.currentPay	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.formerInStage	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.formerPay	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.formerType	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.growsOn	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.internalCut	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.namedReading	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.pieces	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.proper	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.pureGate	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.sectionFor	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Capped.value	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Ribbon.certify	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Scale.space	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Series.atLevel	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Series.big	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.Series.each	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.codes	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.counted	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.joint.project	Quot.sound propext
+Stratification.FiniteBounds.result	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.steps	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.tower	Classical.choice Quot.sound propext
+Stratification.FiniteBounds.union	Quot.sound propext
+Stratification.FiniteBounds.whereActive	Classical.choice Quot.sound propext
+Stratification.Hierarchy.Context.reflectOne	Classical.choice Quot.sound propext
+Stratification.Hierarchy.image	Classical.choice Quot.sound propext
+Stratification.Hierarchy.linear	Classical.choice Quot.sound propext
+Stratification.MarkedTheory.Name.Rebind.bothReadings	Classical.choice Quot.sound propext
+Stratification.MarkedTheory.Name.Rebind.location	Classical.choice Quot.sound propext
+Stratification.MarkedTheory.Name.pureAgreement	Classical.choice Quot.sound propext
+Stratification.MarkedTheory.sequents	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.Basement.late	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.Window.selectAt	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.distinguish	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.freeBase	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.noActiveLevel	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.realize	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.same	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.sameProgram	Classical.choice Quot.sound propext
+UniverseLevels.Bottom.value	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.absent	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.budgetLimit	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.chargedNeeded	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.completeAt	Quot.sound propext
+UniverseLevels.ExactHeight.finiteTest	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.gradedTest	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.grows	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.increases	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.interleave	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.limit	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.neverFinal	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.one	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.openLevels	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.ordinalTwo	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.position	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.positive	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.price	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.same	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.saturated	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.separates	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.shrink	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.strict	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.two	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.value	Classical.choice Quot.sound propext
+UniverseLevels.ExactHeight.zeroSeparate	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.both	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.closed	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.enter	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.erase	Quot.sound propext
+UniverseLevels.Exhaustion.leave	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.lower	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.onSurface	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.sameCode	Classical.choice Quot.sound propext
+UniverseLevels.Exhaustion.upper	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.above	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.allocate	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.allowExtra	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.freeBase	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.lowerGap	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.ordered	Classical.choice Quot.sound propext
+UniverseLevels.Mixed.read	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.budgetOnly	Quot.sound propext
+UniverseLevels.Spectrum.Least.first	Quot.sound propext
+UniverseLevels.Spectrum.Least.heightOnly	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.limits	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.optimal	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.region	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.second	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Least.unique	Quot.sound propext
+UniverseLevels.Spectrum.Optimal.clearance	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Optimal.forces	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.Optimal.pattern	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.accepts	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.advance	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.allShapes	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.anySaving	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.arbitrarySaving	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.belowOrdinary	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.between	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.budgetOnly	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.budgetValue	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.calibrated	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.classification	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.climbs	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.compares	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.corner	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.displayed	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.everyCell	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.exactValue	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.exchange	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.finiteGap	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.first	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.firstActive	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.firstHeight	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.firstWellFounded	Quot.sound propext
+UniverseLevels.Spectrum.freeBelowKPM	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.freeToKPM	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.full	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.gapAt	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.growsWithin	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.hasLeast	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.increases	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.jointSpectrum	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.jointValue	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.keyTest	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.limits	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.linear	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.mixed	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.naturalFamily	Quot.sound propext
+UniverseLevels.Spectrum.necessary	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.noEarlier	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.onDerivation	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.ordinal	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.ordinaryLevels	Quot.sound propext
+UniverseLevels.Spectrum.primitiveFloor	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.primitiveHeight	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.primitiveStrength	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.ranking	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.realizes	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.reflexive	
+UniverseLevels.Spectrum.rowLimit	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.same	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.sameDerivation	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.samePrefix	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.sameProgram	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.separateExample	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.separateGap	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.separatingCosts	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.singleHeight	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.sound	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.strict	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.topBound	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.unbounded	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.unlimited	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.unlimitedValue	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.witnessProperties	Classical.choice Quot.sound propext
+UniverseLevels.Spectrum.zeroOrdinary	Classical.choice Quot.sound propext
+UniverseLevels.minimum	Classical.choice Quot.sound propext
+UniverseLevels.pack	Classical.choice Quot.sound propext
+UniverseLevels.readColumn	Classical.choice Quot.sound propext
+UniverseLevels.strict	Classical.choice Quot.sound propext

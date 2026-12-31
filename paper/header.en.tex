@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,fancyvrb,enumitem,xcolor,hyperref}
+\IfFontExistsTF{DejaVu Sans Mono}
+  {\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}
+  {\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]}
+\definecolor{linkblue}{HTML}{2A5189}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+\pagestyle{plain}
+\raggedbottom
+\emergencystretch=3em
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\setlength{\skip\footins}{32pt plus 4pt minus 4pt}
+\renewcommand{\footnoterule}{\kern-3pt{\color{black!20}\hrule width \textwidth height .4pt}\kern 2.6pt}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition*}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+
+\newcommand{\GI}{\mathsf{GIIR}}
+\newcommand{\Acc}{\mathsf{AccAll}}
+\newcommand{\WF}{\mathsf{WF}}
+\newcommand{\KP}{\mathrm{KP}}
+\newcommand{\KPM}{\mathrm{KPM}}
+\newcommand{\Th}{\mathcal{T}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Id}{\mathsf{Id}}
+\newcommand{\sig}{\mathsf{Sig}}
+\newcommand{\front}{J_{\mathrm{in}}}
+\newcommand{\den}[1]{\llbracket #1\rrbracket}
+\newcommand{\type}{\operatorname{ot}}
+\newcommand{\lex}{\mathrm{lex}}
+\newcommand{\GIheight}[1]{\GI_{#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\code}[1]{\ifcsname proof:#1\endcsname
+  \ifhmode\unskip\nobreak\hspace{.28em}\else\leavevmode\fi\csname proof:#1\endcsname
+  \else\errmessage{Unknown theorem key #1}\fi}
+\IfFileExists{gitref.tex}{\input{gitref.tex}}{}
+\newcommand{\proofsource}[3]{%
+  \expandafter\def\csname proof:#1\endcsname{%
+  \ifdefined\gitref
+    \href{https://github.com/BedrockInstitute/IIR/blob/\gitref/#2\#L#3}{\textup{\footnotesize[Lean]}}%
+  \else
+    \href{../online/source/#2.html\#L#3}{\textup{\footnotesize[Lean]}}%
+  \fi}}
+\input{codelinks.tex}

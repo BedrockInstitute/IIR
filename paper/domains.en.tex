@@ -1,0 +1,168 @@
+\section{The set theories}\label{sec:domains}
+
+When describing the letters of a word we abbreviate
+\emph{recursively Mahlo} to \emph{Mahlo}. Each letter in a word $w$
+must test a particular set. For example,
+a recursively inaccessible set above a Mahlo set has to contain that
+Mahlo set. A replacement of each set by one of the right strength,
+made independently, could lose the membership relation.
+
+\subsection{Domains and reflection}
+
+Work in classical first-order logic with membership. Write $x=y$ for
+mutual inclusion. Extensionality makes this a congruence, so one can
+also work in the extensional quotient. Bounded formulas are built from
+membership and nonmembership by conjunction, disjunction and bounded
+quantification, with negation given by duality.
+
+Use $\KP$ with extensionality, set induction for every formula with
+parameters, pairing, union, Infinity, bounded separation and bounded
+collection. It suffices to have a set containing $x,y$ and a set
+containing all members of members of $x$. Separation gives the exact
+pair and union. For Infinity we ask for a set $u$ satisfying
+\[
+ \operatorname{Inf}(u)\ \equiv\
+ u\ne\varnothing\ \land\ \forall x\in u\,\exists y\in u\ (x\in y).
+\]
+In $\KP$ this is equivalent to the existence of an inductive set.
+Indeed set induction and bounded collection give a table assigning
+ordinal bounds to a set and its descendants. Each row $(v,\xi)$ needs a
+row $(z,\eta)$ with $\eta<\xi$ for every $z\in v$. To get a new row,
+collect and join such tables for the members and bound their labels.
+Let $\lambda$ be the least ordinal such that each $x\in u$ has a label
+below $\lambda$. Then $\lambda$ is a nonzero limit ordinal. If it were $\xi+1$, a row for $y$ as in the display
+would give a label below $\xi$ for $x$.
+An inductive set conversely has the displayed property.
+
+For a list $L$ of sentences write
+\[
+ I_L(d)=\operatorname{Trans}(d)\land
+  (\exists u\in d\,\operatorname{Inf}(u))\land\bigwedge_{C\in L} C^d ,
+\]
+where the superscript restricts all unbounded quantifiers to $d$.
+For a bounded matrix $B$ put $T_B(p)=\forall x\,\exists y\,B(y,x,p)$,
+allowing $p$ to be a tuple. Add to $\KP$ the universal closures of
+\begin{equation}\label{eq:reflect}
+ T_B(p)\ \longrightarrow\
+   \exists d\,\big(I_L(d)\land p\in d\land T_B^d(p)\big)
+         \qquad (L\subseteq_{\rm fin}\KP).
+\end{equation}
+Here $p\in d$ means that each component belongs to $d$.
+This defines $\KPM$.\code{kpm}
+
+In an arbitrary model of $\KP$, call a transitive set $d$ admissible
+if its members with the inherited relation satisfy $\KP$. Call it
+recursively inaccessible if in addition every element belongs to an
+admissible set in $d$. Call it recursively Mahlo if in addition to
+admissibility, every $T_B(p)$ true in $d$ reflects to an admissible
+member of $d$ containing the parameters. These are $\A,\I,\M$,
+respectively. Formula schemes range externally over standard formulas.
+Their parameters range over all elements of the given domain.
+
+\subsection{One test for each letter}
+
+\begin{proposition}\label{prop:tests}
+There is a list $S$ of seven $\KP$ axioms and a single instance $R$
+of \eqref{eq:reflect} with $L=S$ such that in every $\KP$ model
+\[
+ \begin{aligned}
+ \A(d)&\ \longleftrightarrow\ I_S(d),\\
+ \I(d)&\ \longleftrightarrow\ I_S(d)\land
+                  \forall p\in d\,\exists t\in d\,(p\in t\land I_S(t)),\\
+ \M(d)&\ \longleftrightarrow\ I_{S\cup\{R\}}(d).
+ \end{aligned}
+\]
+The last condition is equivalent to transitivity and satisfaction of
+$\KPM$ on $d$. All three tests on the right are bounded.
+\code{seven}\code{admitset}\code{column}\code{mahloset}
+\end{proposition}
+
+\begin{proof}
+The issue is to collect witnesses before the general collection scheme
+is available. Use tables of \emph{positive} evidence. A table has a
+workspace and a set of rows. A lookup row reads a position of a
+stack, either its head or a position of its tail. A truth row verifies a
+formula on a stack. Atomic rows cite lookups and check membership or
+nonmembership. A conjunction cites both subrows, a disjunction one.
+A bounded universal cites a subrow on the extended stack for each
+member of the set read at the bound, and an existential does so for
+one member. All auxiliary records are sought within the workspace or
+the row set. In particular the universal rule keeps its original bound
+when the workspace grows.
+
+Let $P(e,x,p,Y)$ say that $Y$ contains the two sets of such a checked
+table witnessing the instruction $e$ with $x$ pushed on the parameter
+stack $p$. Write $U(Y,x,\langle e,p\rangle)$ for the version in
+which $Y$ also contains an answer $y$ and the table verifies $e$ on
+the stack with $x$ and then $y$ pushed. Use the two bounding axioms,
+four separations and one collection. The separations extract the
+exact pair, the exact union, the rows of all checked tables packaged
+in members of $W$, and the elements $x$ for which
+$\exists Y\in W\,P(e,x,p,Y)$. The single collection matrix is tagged
+to request either $U$ or a package for
+$P(e,x,p,Y)\lor P(f,x,p,Y)$. Its bounds, including those for decoding
+the tags, are part of the fixed formula.
+
+Given $W$, two union bounds supply a common workspace and a bound
+on all rows. The third separation joins the valid tables. Each
+retained row still passes its check. Induct now on a fixed standard
+bounded formula. A row for it implies its truth, whatever other rows
+there may be. Conversely, truth gives a table. For a true bounded
+universal, use the second tag with the same subformula twice to
+collect tables for every member of the bound. Join them and add the
+universal row. The other steps use only finite extensions.
+This argument requires no well-foundedness of the ambient structure.
+
+With a formula and its dual in the second tag, collect packages on
+a given set and apply the fourth separation. With the first tag,
+collect packages containing the answers and take their union.
+Thus all bounded separation and collection instances hold.
+Extensionality descends by transitivity. For set induction apply
+ambient induction to $x\in d\to C^d(x,p)$, a bounded formula even
+when $C$ has unbounded quantifiers. This proves the first equivalence
+and hence the second.
+
+For $R$ take the matrix $U$. Code a given $B$ and its parameters as
+one pair. By the reading argument $T_B$ implies $T_U$ for that pair.
+The reflected domain passes $I_S$, hence is admissible. Transitivity
+recovers the parameters there, and reading the rows again gives
+the desired $T_B$ inside it. Conversely, full reflection applies to
+$U$ itself. This proves the last equivalence.
+\code{singlelaw}\code{sameDomain}
+\end{proof}
+
+By completeness each fixed implication from the finite tests to a
+specified finite fragment is provable in $\KP$. The same domains
+and edges therefore witness the word with that fragment. In
+particular using all finite lists of $\KPM$ axioms at the $\M$
+positions gives the same theory as using the displayed test.
+The proof has used neither a general truth predicate in the language
+nor an internal sequence of domains.\code{chain}\code{tails}
+The technical supplement gives the bounded formulas and treats
+internal verification records separately.
+
+\subsection{The sentence for a program}
+
+Let $w$ be an ordinal containing zero, closed under successor, such that
+each nonzero member is a successor. Use one set $G_v$ at each node
+$v$ of the program, including each occurrence of a repeated subprogram.
+On tuples of members of $w$ require existence and uniqueness of a
+value in $w$, and impose the equation of the node. The tuple of
+inputs and output is encoded by pairing from the right with the output
+last. The test concerns only these tuples. Let $\operatorname{Tab}_q(w,G)$ be this
+bounded condition including the test on $w$. With $g$ the root graph,
+write $y\prec_g x$ for the presence of the tuple $(y,x,0)$ in $g$.
+Our sentence is
+\[
+ \begin{aligned}
+ \WF(q)=\forall w,G,X\ \big(&\operatorname{Tab}_q(w,G)\land X\subseteq w\\
+ &{}\land\forall x\in w\,((\forall y\in w\,(y\prec_g x\to y\in X))
+                                      \to x\in X)\\
+ &{}\longrightarrow \forall x\in w\,(x\in X)\big).
+ \end{aligned}
+\]
+Here $G$ denotes a fixed finite tuple of variables.
+The graph condition follows the recursion of Section~\ref{sec:calculus},
+including the order of inputs to the step. It is absolute for transitive
+domains containing the data. These two facts allow us to pass between
+interpretations without changing $q$.\code{goodgraph}\code{wfgraph}

@@ -1,0 +1,681 @@
+\section{Finite tests for recursive Mahloness}\label{sec:calibration}
+
+We give a fixed list of eight sentences that tests whether a \emph{given set} is recursively Mahlo. A separate requirement concerns the number of such sets in the ambient model. The theory studied here requires a membership chain of every externally specified finite length. The witnesses for two different lengths can initially be quite unrelated. We shall identify the chain lengths with the numbers of distinct recursively Mahlo ordinal heights, and explain in what sense the witnesses can be made compatible.
+
+\subsection{The ambient theory and its domains}\label{sec:cal-base}
+
+We use classical first-order logic in the language of membership. A bounded formula is built from membership and nonmembership by conjunction, disjunction and quantifiers restricted to a set. Negation acts by duality. We write $x=y$ for mutual inclusion. Extensionality says that objects with the same members are interchangeable on the left of membership. Thus one can pass to an ordinary extensional quotient. We spell out this convention since the completeness argument below uses such quotients, whereas the compression theorem applies to the original representatives.
+
+Write $\mathrm{KP}_\omega$ for extensionality, set induction for \emph{every} formula with parameters, pairing, union, infinity, bounded separation and bounded collection. The two bounding axioms and the infinity predicate used in the formalisation are
+\begin{align*}
+ &\forall x\,y\,\exists z\,(x\in z\land y\in z),\\
+ &\forall x\,\exists z\,\forall y\in x\,\forall u\in y\ (u\in z),\\
+ &\operatorname{Inf}(u)\quad\Longleftrightarrow\quad
+      u\ne\varnothing\ \land\ \forall x\in u\,\exists y\in u\ (x\in y).
+\end{align*}
+Infinity asserts $\exists u\,\operatorname{Inf}(u)$. Bounded separation makes the first two bounds exact. In full $\mathrm{KP}_\omega$ this version of infinity is equivalent to the existence of an inductive set. For clarity, give each set $x$ a table of pairs $(v,\xi)$ with $v=x$ at one row and $\xi$ ordinal. At every row require a row $(u,\eta)$ with $\eta<\xi$ for each $u\in v$. Set induction gives a table for $x$. Collect tables for the members of $x$ by the bounded test just described, join the valid ones and take the set of their ordinal labels together with its union as a strict ordinal bound for a new row. For an infinite $x$ in the displayed sense take the least ordinal strictly bounding at least one label of each $u\in x$ in such a table. It is nonzero. If it had last element $j$, then for any $u\in x$ take $v\in x$ containing $u$ with a label at most $j$. The row for $v$ supplies a label for $u$ strictly below $j$, contradicting minimality. Hence there is a nonzero limit ordinal. The least one is inductive. Conversely an inductive set satisfies the displayed predicate. We use the equivalence only after the other KP rules have been obtained. This agrees with the base theory in \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=8}{Setzer, \emph{Universes in Type Theory}, Part~I, pp.~8--9}. We abbreviate $\mathrm{KP}_\omega$ to $\mathrm{KP}$ below.
+
+If $d$ is an object of a structure $M$, then $M|d$ has domain $\{x\mid M\models x\in d\}$ with the inherited relation. Write $A^d$ for the relativisation of $A$ to $d$. For a finite list $L$ of sentences put
+\[
+ \operatorname{In}_L(d)\ \equiv\
+ \operatorname{Trans}(d)\land
+   \exists u\in d\,\operatorname{Inf}(u)\land
+   \bigwedge_{A\in L} A^d .
+\]
+This is a bounded formula even when $A$ has unbounded quantifiers. The two requirements preceding the conjunction are always present, including when $L$ is empty. Call $d$ \emph{admissible in $M$} if it is transitive in $M$ and $M|d$ satisfies every standard axiom of $\mathrm{KP}_\omega$. For a bounded matrix $B$ put
+\[
+   T_B(\vec p)\ \equiv\ \forall x\,\exists y\,B(y,x,\vec p).
+\]
+In particular, a superscript $d$ on $T_B$ restricts both displayed variables to $d$. The theory $\mathrm{KPM}$ used here adds to $\mathrm{KP}_\omega$ the universal closures, for each $B$ and each finite fragment $L$ of $\mathrm{KP}_\omega$, of
+\begin{equation}\label{eq:cal-principle}
+ T_B(\vec p)\ \longrightarrow\
+ \exists d\,\bigl(\operatorname{In}_L(d)\land
+        \vec p\in d\land T_B^d(\vec p)\bigr).
+\end{equation}
+Here $\vec p\in d$ means that each entry lies in $d$. Call $h$ \emph{recursively Mahlo in $M$} if it is admissible there and each such test true in $M|h$ has a witness $d\in h$ with \emph{all} of KP in place of $L$. This last definition quantifies externally over standard formulas and internally over every tuple in $h$. We must still prove that the finite-fragment scheme supplies a single such $d$ for each test.
+
+\subsection{The seven sentences and a single reflection axiom}\label{sec:cal-seven}
+
+We describe the bounded predicates in the list. Use Kuratowski pairs, associate brackets to the right and write $\bar0=\varnothing$, $\overline{n+1}=\{\bar n\}$. A stack is extended by $x\cdot d=\langle x,d\rangle$. The list uses two kinds of records
+\[
+  L(i,d,x)=[\bar0,i,d,x],\qquad H(e,d)=[\bar1,e,d].
+\]
+An occurrence of either record on the right of a rule means that a row of this form belongs to a given set $R$. We suppress the pair witnesses. More precisely, when reading the left side of a rule, its displayed entries, decoded instruction fields, intervening right-hand tails, tags and their singleton predecessors are sought in a workspace $A$. A right-side lookup searches $R$ for the outer record and $A$ for its tag, intervening tails and tag predecessors. An equation $v=x\cdot d$ checks the two members of the pair in $v$ itself. In particular this last check does not require a fresh bound on all of $d$.
+
+Write $\operatorname{Book}(A,R)$ if each row of $R$ satisfies at least one of the following eight clauses. In the first two rows the right side decodes the stack in the left side. The remaining rows decode the instruction $e=[\bar k,i,j]$. In the last two rows each new stack must be found in $A$.
+\[
+\begin{array}{ll}
+ L(\bar0,d,x)             & d=x\cdot b\\
+ L(k,d,x)                 & k=\{i\},\ d=y\cdot b,\ L(i,b,x)\\[2pt]
+ H([\bar0,i,j],d)         & L(i,d,x),\ L(j,d,y),\ x\in y\\
+ H([\bar1,i,j],d)         & L(i,d,x),\ L(j,d,y),\ x\notin y\\
+ H([\bar2,i,j],d)         & H(i,d)\land H(j,d)\\
+ H([\bar3,i,j],d)         & H(i,d)\lor H(j,d)\\
+ H([\bar4,i,j],d)         & L(i,d,b),\ \forall x\in b\ H(j,x\cdot d)\\
+ H([\bar5,i,j],d)         & L(i,d,b),\ \exists x\in b\ H(j,x\cdot d).
+\end{array}
+\]
+Auxiliary letters on the right such as $b$ in the first row are existentially quantified in $A$. The quantifier in the seventh clause ranges over the set $b$ actually read from the environment. No enumeration of a finite proof tree occurs in this definition. The meaning of the records for a standard formula will follow by induction on that formula.
+
+The following notation makes the bounds in the collection axiom explicit. A subscript $A,R$ denotes occurrence of a record with the checks just specified. When a parameter is unpacked, each component of a pair $p$ is sought by two successive membership steps from $p$. Thus the notation below abbreviates bounded formulas even in the absence of function symbols.
+\begin{align*}
+ P(e,x,a,Y)\ &\equiv\
+  \exists A,R\in Y\,\exists v\in A\,
+    (v=x\cdot a\land\operatorname{Book}(A,R)\land H_{A,R}(e,v)),\\
+ U(Y,x,\langle e,a\rangle)\ &\equiv\
+  \exists y,A,R\in Y\,\exists v,w\in A\,
+       (v=x\cdot a\land w=y\cdot v\\[-2pt]
+    &\hspace{42mm}{}\land\operatorname{Book}(A,R)\land H_{A,R}(e,w)),\\
+ C_{\mathrm{col}}(Y,x,\langle\bar0,q\rangle)\ &\equiv\ U(Y,x,q),\\
+ C_{\mathrm{col}}(Y,x,[\bar1,e,f,a])\ &\equiv\ P(e,x,a,Y)\lor P(f,x,a,Y).
+\end{align*}
+The displayed patterns include all required pairing and tag tests. The predicates are false on parameters of other shapes. In particular $U$ puts the actual answer $y$ in $Y$.
+
+Let $S$ be the list consisting of the two bounding axioms, separation for the following four matrices in the variable $r$, and collection for the single matrix $C_{\mathrm{col}}(Y,x,p)$, where $p$ is a parameter. All free parameters of each instance are universally closed.
+\begin{align*}
+ &r=u\lor r=v, \qquad \exists u\in t\ (r\in u),\\
+ &\exists Y\in W\,\exists A,R\in Y\
+    (\operatorname{Book}(A,R)\land r\in R),\\
+ &\exists Y\in W\ P(e,r,a,Y).
+\end{align*}
+Let $F_*$ be $S$ together with \eqref{eq:cal-principle} for $L=S$ and $B=U$. The reflection instance uses the untagged predicate $U$. Only the collection instance uses the two alternatives of $C_{\mathrm{col}}$. In particular, the extra alternative provides separation without an antecedent saying which inputs pass the test.
+
+\begin{lemma}[Joining tables]\label{lem:cal-join}
+Suppose the seven sentences hold. Given any $W$, there is a table containing all the rows of all the tables $\operatorname{Book}(A,R)$ with $A,R\in Y\in W$. This table has a workspace containing each such $A$ as a subset.
+\end{lemma}
+\begin{proof}
+Apply the union bound twice to $W$, obtaining $Z$ containing each member of each $A$ and each row of each $R$ in question. Take $Z$ for the new workspace. Apply the third separation matrix to $Z$ with parameter $W$ to obtain $R'$. Each $r\in R'$ comes with an old table in which it passed a check. Every auxiliary object used there belongs to $Z$, and every row cited there belongs to $R'$. Even for the seventh check the bound $b$ has stayed fixed, so the check remains valid. Hence $\operatorname{Book}(Z,R')$. The argument tolerates arbitrary extra objects in $W$.
+\end{proof}
+
+\begin{lemma}[Reading a standard matrix]\label{lem:cal-read}
+In an extensional structure with an empty set and the seven sentences, let $e$ code a standard bounded formula $A$ and let $d$ be the stack of an assignment to its variables. Then $A$ holds at that assignment if and only if some $\operatorname{Book}(A_0,R)$ contains $H(e,d)$.
+\end{lemma}
+\begin{proof}
+The first two separations turn the bounds into exact pairs and unions. In particular all the finite codes and stacks in the statement exist. Number variables by their distances from the top of the stack, starting at zero. Use singleton numerals for the distances and the tags of the six instruction forms above, and push a new variable at each binder. Induction on a standard index shows that the first two checks return precisely the indicated entry. For existence, adjoin the finitely many rows and intermediate pair witnesses along the lookup. For uniqueness, equality of Kuratowski pairs recovers both components, and the empty set cannot be a singleton.
+
+For soundness, induct on $A$. The two record forms are disjoint, as are the six instruction tags. A truth row for a given standard code must therefore have passed the corresponding check. In the bounded universal case read the bound, and apply the induction hypothesis to the cited row for each of its members. This uses the full range of the model's membership relation. Extraneous instructions, even ones lacking an external parse, do not occur as subformulas in this induction.
+
+For the converse, each atomic success, true disjunct or existential witness requires only finitely many further rows besides the tables already obtained. For conjunction join the two tables by Lemma~\ref{lem:cal-join}. One can extend a table by finitely many workspace entries and a row verified from the enlarged workspace and preceding rows, since the checks are preserved by these extensions. Now let $\forall x\in b\,A'(x)$ be true, and write $f$ for the code of $A'$. For each $x\in b$ the induction hypothesis provides a table for $H(f,x\cdot d)$. Enlarge its workspace to include the new stack and put the workspace and row set into a pair $Y$. Thus each $x$ has a witness to $P(f,x,d,Y)$. Use collection for $C_{\mathrm{col}}$ with parameter $[\bar1,f,f,d]$. This gives a set $W$ containing a suitable $Y$ for every $x\in b$. Join its tables, adjoin the lookup of $b$ and then the universal row. This construction also works when $b$ is empty. It uses no prior instance of collection for the formula being evaluated.
+\end{proof}
+
+\begin{theorem}[Compression at the given domain]\label{thm:cal-compression}\code{detail-cal-compression}
+For every model $M$ of $\mathrm{KP}_\omega$ and each $h$ of $M$,
+\begin{align*}
+  M\models\operatorname{In}_S(h)
+    &\quad\Longleftrightarrow\quad
+       \text{$h$ is admissible in $M$},\\
+  M\models\operatorname{In}_{F_*}(h)
+    &\quad\Longleftrightarrow\quad
+       \text{$h$ is recursively Mahlo in $M$}.
+\end{align*}
+Both equivalences remain valid if the ambient axioms are reduced to extensionality and set induction for bounded formulas.
+\end{theorem}
+\begin{proof}
+First work with extensional representatives. For $h$ passing $\operatorname{In}_S$, extensionality is inherited by transitivity. Regularity gives a membership-minimal element of $h$, necessarily empty by transitivity. For an arbitrary formula $D(x,\vec p)$ with parameters in $h$, use ambient induction on the bounded formula $x\in h\to D^h(x,\vec p)$. When $x\in h$ its predecessors also lie in $h$, so the progress premise in $M|h$ suffices. This gives full set induction in $M|h$. The infinity clause was included in the domain test.
+
+Work now in $M|h$. To separate a bounded formula on $X$, choose codes $e,f$ for the formula and its dual, and a stack $a$ of parameters. Lemma~\ref{lem:cal-read} provides for every $x\in X$ a package for exactly one of $e,f$. Collect with parameter $[\bar1,e,f,a]$ and apply the fourth separation matrix to the resulting $W$. The selected elements are exactly the desired ones. To collect a bounded relation with code $e$, use the same lemma on the stack $y\cdot(x\cdot a)$, and include $y$ as well as the workspace and table in each package. Collect with parameter $\langle\bar0,\langle e,a\rangle\rangle$. The union of the resulting $W$ contains the witnesses. This proves admissibility. Conversely an admissible domain passes all seven tests.
+
+For the second equivalence, let $T_B(\vec p)$ hold in $M|h$, let $e$ code $B$ and let $a$ list $\vec p$. By the same reading lemma this is equivalent there to $T_U(\langle e,a\rangle)$. Apply the eighth sentence. Its witness $d\in h$ passes $\operatorname{In}_S$ and contains $\langle e,a\rangle$. By the first equivalence $d$ is admissible. Transitivity recovers $e,a$ and every entry of $\vec p$ inside $d$. The finite constructions coding the formula and the stack agree in the two domains. Reading the table in $M|d$ now gives $T_B^d(\vec p)$. In the reverse direction take the particular matrix $U$ in the definition of recursive Mahloness. The same reasoning at the ambient level proves that \eqref{eq:cal-principle} with all finite fragments is equivalent over KP to reflection with an admissible target.
+
+For a structure with duplicate representatives, mutual inclusion is a congruence by extensionality. Both the ambient and the restricted quotients preserve satisfaction of each pure formula with its given parameters, by induction on the formula. In the restricted quotient transitivity of the domain identifies its internal mutual inclusion with the ambient one. Equivalently, one may use completeness on the extensional structures and then soundness on the original model, as in the formal proof below.
+\end{proof}
+
+\subsection{Preservation of the set and of the chain}\label{sec:cal-chains}
+
+For a finite list $L$ define, by external recursion,
+\begin{align*}
+  \operatorname{Ch}^{L}_{0}(h)
+     &\equiv\operatorname{In}_L(h),\\
+  \operatorname{Ch}^{L}_{n+1}(h)
+     &\equiv\operatorname{In}_L(h)\land
+       \exists d\in h\ \operatorname{Ch}^{L}_{n}(d).
+\end{align*}
+The index counts edges. Let $\mathcal E_n$ extend $\mathrm{KP}_\omega$ by the sentences $\exists h\,\operatorname{Ch}^{L}_{n}(h)$ for all finite fragments $L$ of $\mathrm{KPM}$. Put $\mathcal E=\bigcup_{n<\omega}\mathcal E_n$.
+
+\begin{proposition}[Object-theoretic form]\label{prop:cal-chain}\code{detail-cal-chain}
+For every finite fragment $K$ of $\mathrm{KP}_\omega$, every finite fragment $L$ of $\mathrm{KPM}$ and every external natural number $n$ we have the following derivations.
+\begin{align*}
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{In}_S(h)\to \operatorname{In}_K(h)),\\
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{In}_{F_*}(h)\to \operatorname{In}_L(h)),\\
+ \mathrm{KP}_\omega &\vdash
+   \forall h\,(\operatorname{Ch}^{F_*}_n(h)\to\operatorname{Ch}^{L}_n(h)).
+\end{align*}
+Consequently $\mathcal E_n$ can be presented by adjoining just $\exists h\,\operatorname{Ch}^{F_*}_n(h)$ to $\mathrm{KP}_\omega$. In every model of $\mathcal E$, for each external $n$ there are $n+1$ recursively Mahlo sets forming a membership chain. Conversely this condition on a model of $\mathrm{KP}_\omega$ suffices for $\mathcal E$.
+\end{proposition}
+\begin{proof}
+The first two implications hold in every extensional model by Theorem~\ref{thm:cal-compression}. Apply completeness, using the extensional quotient described above. Apply soundness at each of the original $n+1$ sets. The very same sets and edges witness the conclusion for $L$. A second application of completeness gives the third derivation. For the converse instance use the finite list $F_*$ itself.
+\end{proof}
+
+The argument establishes provability in the original calculus for each instance. It does not supply a proof transformation verified in primitive recursive arithmetic. The quantifier over $n$ in the description of $\mathcal E$ remains external. In particular the statement makes no demand of a single sequence object in the model indexed by all its natural numbers.
+
+\subsection{Two sentences about internal codes}\label{sec:cal-codes}
+
+The distinction between an external formula and an arbitrary object of a model is important even for bounded truth. We give two uniform statements and specify their different domains of application. First put
+\begin{align*}
+ \operatorname{Text}(e,a)\ \equiv\
+  \forall x\,\exists y,v,w,A,R\ \bigl(&v=x\cdot a\land w=y\cdot v\\
+      &{}\land\operatorname{Book}(A,R)\land H_{A,R}(e,w)\bigr).
+\end{align*}
+There is no restriction on $e$ or $a$. Write $\operatorname{Ref}_K$ for the universal closure of
+\[
+ \operatorname{Text}(e,a)\ \to\
+    \exists d\,\bigl(\operatorname{In}_K(d)\land e,a\in d\land
+                    \operatorname{Text}^{d}(e,a)\bigr).
+\]
+
+\begin{proposition}[All instruction objects]\label{prop:cal-text}
+Over $\mathrm{KP}_\omega$ the eighth sentence implies $\operatorname{Ref}_K$ for every finite fragment $K$ of $\mathrm{KP}_\omega$. Already $\operatorname{Ref}_S$ implies the eighth sentence. Moreover in every model of $\mathrm{KP}_\omega$ one has, for each $h$,
+\[
+ \operatorname{In}_{F_*}(h)
+ \quad\longleftrightarrow\quad
+ \operatorname{In}_S(h)\land\operatorname{Ref}_S^h .
+\]
+In this equivalence a successful reflection within $h$ returns a member $d\in h$ which is admissible in the ambient model.
+\end{proposition}
+\begin{proof}
+In KP, $\operatorname{Text}(e,a)$ is equivalent to $T_U(\langle e,a\rangle)$. To pass from left to right enlarge the workspace by $v,w$ and form the finite package $Y$ containing $y,A,R$, using the enlarged $A$. The converse only unpacks witnesses. Apply the eighth sentence with the pair. The small domain satisfies KP by Theorem~\ref{thm:cal-compression}, so unpacking works there as well. Conversely apply $\operatorname{Ref}_S$ to the instructions for each given standard bounded matrix as in Lemma~\ref{lem:cal-read}. This yields \eqref{eq:cal-principle}, in particular the eighth sentence. Applying the result in $M|h$ proves the equivalence. The formula asserting that $d$ passes the test and contains the parameters and that $\operatorname{Text}^d$ holds is bounded. Hence it has the same value in $M|h$ and $M$ for $d\in h$.
+\end{proof}
+
+The second statement keeps the \emph{original} formula, in a syntax in which even the successor notation is different. We give details since applying an external truth lemma to a formula with a nonstandard code would leave a gap. An object of the binary syntax is represented using $0_{\mathrm{b}}=\varnothing$ and pairing. Write $s(i)=\langle0_{\mathrm{b}},i\rangle$, $k_{\mathrm{b}}=s^k(0_{\mathrm{b}})$, and write $[k_{\mathrm{b}},i,j]$ for the binary instruction of tag $k$.
+
+Fix either of the two finite verification programs of the formalisation, the small program for the seven-sentence basis or the large program. A certificate has a data set and a set of pairs $\langle z,l\rangle$. Each datum is empty or a pair of data. A pair in the certificate is checked against a clause of the program with conclusion $z$ and premises present in the certificate with labels in $l$. All pattern variables and premise data are taken from the data set. In particular a row asserting boundedness has the form
+\begin{equation}\label{eq:cal-bounded-row}
+     \langle [4_{\mathrm{b}},s(s(n)),a,p,q],l\rangle .
+\end{equation}
+Here $a$ is the original formula with the two places for input and output, and $p,q$ are its positive and negative bounded instructions in binary syntax. The two programs have the same six clauses which can output a boundedness row. For the two atoms, take the atom and its dual. At a conjunction combine the two positive instructions by conjunction and the negative ones by disjunction. At a disjunction interchange these operations. A universal bounded by the variable $i$ is written in the original syntax as $\forall z\,(z\notin s(i)\lor a')$, where $s(i)$ denotes the shifted index. Its instructions are the bounded universal of the positive body and the bounded existential of the negative body, with the original bound $i$. Dually the existential has original body $z\in s(i)\land a'$. Each reference to a variable needs an index check for the current arity. Body premises have the successor arity.
+
+Write $\operatorname{Long}_h(n,d)$ if there is a set of pairs containing $\langle n,d\rangle$ in which every $\langle i,c\rangle$ has either $i=0_{\mathrm{b}}$ or $i=s(j)$, $c=x\cdot r$ with $x,r\in h$ and $\langle j,r\rangle$ in the set. The tail after the required entries is arbitrary. Define $\operatorname{Eval}_h(a,d)$ by existence in the ambient model of a set of true pairs containing $\langle a,d\rangle$. Each pair has its environment in $h$ and passes its own instruction test. Atoms read the two variables, Boolean instructions cite true premises and unbounded quantifiers cite premises on extended assignments for all or some members of $h$. For negated membership use the negation of the atomic test. A variable is read by translating its index to singleton notation and using an $L$-row, with both tables in $h$. If a read fails the default is the empty set. This case is excluded by the index checks on a sufficiently long assignment. Only the pure constructors just described occur in the formulas certified by the six clauses. Put
+\[
+ Q_h(a,d)\ \equiv\ \forall x\in h\,\exists y\in h\
+                \operatorname{Eval}_h(a,y\cdot(x\cdot d)).
+\]
+
+\begin{proposition}[Internal bounded records]\label{prop:cal-verified}\code{detail-cal-verified}
+For each of the two fixed programs, $\mathrm{KP}_\omega$ proves the following one sentence. Suppose $\operatorname{In}_{F_*}(h)$, a verified certificate has a row \eqref{eq:cal-bounded-row}, and $d\in h$, $\operatorname{Long}_h(n,d)$, $Q_h(a,d)$. Then
+\[
+  \exists v\in h\ \bigl(\operatorname{In}_S(v)\land d\in v
+                 \land\operatorname{Long}_v(n,d)\land Q_v(a,d)\bigr).
+\]
+The universal closure is taken in set theory. Even $n$ and the labels of the certificate are objects of the model.
+\end{proposition}
+\begin{proof}
+Work in an extensional model of KP. Here is the invariant for the induction on the labels $l$ in the ambient model. For any fixed domain $h$ passing $\operatorname{In}_S$, a variable row supplies a translation of its index and a successful read for every sufficiently long assignment in $h$. A boundedness row supplies translations $e,f$ of its two instructions so that on every such assignment $c$ the existence of an $H(e,c)$-row in a book in $h$ is equivalent to $\operatorname{Eval}_h(a,c)$, and that for $H(f,c)$ is equivalent to its negation. Other tags have no obligation under this invariant.
+
+More explicitly, a translation is witnessed by two sets of pairs. Index rows send $0_{\mathrm{b}}$ to $\bar0$ and $s(i)$ to the singleton of the translation of $i$, citing the shorter row. Instruction rows change the tag to singleton notation and cite two earlier rows. In tags $0,1$ both references are to indices, in tags $2,3$ both are to instructions, and in tags $4,5$ the first is to an index and the second to an instruction. These predicates are first-order. Set induction in the ambient model on the translated object, using the two members of the Kuratowski pair to reach its fields, reconstructs the required translation inside every domain passing $\operatorname{In}_S$. Indeed the domain has the empty set and ordered pairs, and one joins the tables for the direct fields and adds the parent row. This proves locality even when the original translation table lies outside $h$. The same inversion on pairs and induction give uniqueness of the translation.
+
+In the induction on certificate labels the premises are available because their labels belong to $l$. The variable clauses use the first two lookup rules and one step of $\operatorname{Long}$. For the six bounded clauses use the equations of the two table tests. To justify unfolding existentially witnessed tables at a universal quantifier, collect one witness per argument with the bounded table check and join them. For $\operatorname{Eval}_h$ this is done in the ambient KP model over $h$. For a book the bounded quantifier ranges over the set read inside the admissible domain. In the universal bounded clause the shifted variable reads the old bound after a push, and the premise holds at successor arity. Thus the original disjunction with nonmembership has exactly the effect of restricting the quantifier. The existential clause uses the conjunction with membership. Duality gives the negative parts of the invariant. This entire induction is an instance of the ambient set induction scheme. No external induction on a possibly ill-founded certificate is involved.
+
+Apply the invariant to \eqref{eq:cal-bounded-row} after two pushes. It turns $Q_h(a,d)$ into $\operatorname{Text}^h(e,d)$. Proposition~\ref{prop:cal-text} supplies $v\in h$ with $e,d\in v$ and $\operatorname{Text}^v(e,d)$. Restrict the relation witnessing $\operatorname{Long}_h(n,d)$ to pairs whose second components belong to $v$. This is bounded separation in the ambient model. Transitivity of $v$ ensures that a required tail and its head still belong to $v$. Thus $\operatorname{Long}_v(n,d)$ holds. Apply the invariant with this $v$ to the \emph{same} verification row in the ambient model, using the same translated code $e$. This recovers $Q_v(a,d)$. Completeness supplies the claimed derivation. Neither the verification graph nor the original witness to the length of the stack was required to belong to $v$.
+\end{proof}
+
+\subsection{A bounded register for ordinal heights}\label{sec:cal-register}
+
+We turn to the distinction between a transitive set and its height. Until we explicitly pass to real ordinals we work in an arbitrary extensional model $M$ of $\mathrm{KP}_\omega$. Ordinals and membership comparisons are those of $M$. An ordinal is a transitive set of transitive sets. Write $w$ for the first nonzero limit ordinal. These predicates are bounded, and the existence and uniqueness of $w$ are theorems of the ambient theory. In particular $w$ is the same in every admissible member of $M$. For transitive $h$ set
+\[
+          \operatorname{ht}(h)=\{u\in h\mid u\text{ is an ordinal}\}.
+\]
+Bounded separation gives this ordinal in $M$. If $h$ is admissible it is closed under ordinal successor, so that $\operatorname{ht}(h)>w$ is a limit. If $h\in k$ are both admissible, the same separation inside $k$ gives $\operatorname{ht}(h)\in\operatorname{ht}(k)$.
+
+We need a hierarchy whose defining equations are bounded tests on actual sets. Let $B_1,\ldots,B_4$ be the four separation matrices of $S$, padded with unused parameters so that each has three parameters in addition to its argument. Define
+\begin{align*}
+ \mathcal D(X)&=\bigl\{\{u\in a\mid B_j(u,b,c,d)\}
+               \mid a,b,c,d\in X,\ 1\leq j\leq4\bigr\},\\
+ N(X)&=X\cup\{X\}\cup w\cup\{w\}\cup\mathcal D(X),\\
+ C(x)&=\bigcup_{y\in x}N(C(y)),\qquad C_\xi=C(\xi).
+\end{align*}
+The last recursion allows arbitrary set indices $x$. For example $C_0=\varnothing$ and $w\in C_1$. We reserve $L_\xi$ for the ordinary constructible hierarchy.
+
+A register $R$ consists of pairs $(x,a)$. At each such row the following two checks are made, writing $(y,b)\in R$ for occurrence of the Kuratowski pair.
+\begin{align*}
+ &\forall y\in x\ \exists b\in a\
+       \bigl((y,b)\in R\land N(b)\subseteq a\bigr),\\
+ &\forall z\in a\ \exists y\in x\ \exists b\in a\
+       \bigl((y,b)\in R\land z\in N(b)\bigr).
+\end{align*}
+In the first check, the part about $\mathcal D(b)$ says that for every quadruple in $b$ there is a member of $a$ having exactly the required elements. In the second, a proposed member is compared with such a cut in both directions. All these quantifiers are bounded.
+
+\begin{lemma}[Comparison of the registered outputs]\label{lem:cal-reg}
+Every $x$ has a register giving $C(x)$, and all registers agree at common indices. The outputs are transitive. For two outputs $A,B$, exactly one of the following holds.
+\[
+        A=B,\qquad N(A)\subseteq B,\qquad N(B)\subseteq A .
+\]
+Consequently, for ordinals $\xi,\eta$,
+\[
+      \xi\in\eta\quad\longleftrightarrow\quad C_\xi\in C_\eta .
+\]
+\end{lemma}
+\begin{proof}
+For existence, use set induction on $x$. For each $y\in x$ a suitable register exists by the induction hypothesis. Collect registers using the bounded predicate that a register is valid and has a row for $y$. The latter check is bounded by the register and the components of its rows. Retain only valid registers and join them. The two checks persist under this operation. All child outputs can be bounded by taking unions of the set of rows. For each output $b$ one bounds the four sets of cuts by collecting successively in the four arguments from $b$, taking unions of the bounds at the intermediate steps. Separate exactly the cuts required. Collecting these bounds for the child rows and using the second check to separate their exact contributions gives the new output. Append the row for $x$. For uniqueness, induct on $x$ and match the two checks at each child. Each element contributed on either side occurs on the other. Transitivity follows by the same induction, since every new cut is a subset of an old member and $w$ is transitive.
+
+For comparison write $A=C(x)$, $B=C(y)$ and use nested set induction on $x,y$. If $u\in B\setminus A$, choose $z\in y$ with $u\in N(C(z))$. By induction either $A=C(z)$ or $N(A)\subseteq C(z)$ or $N(C(z))\subseteq A$. The last alternative is impossible. In the other two cases $N(A)\subseteq B$. Interchanging the roles gives the other implication. Foundation excludes simultaneous strict alternatives and excludes either in case of equality. Comparing ordinals gives the last assertion, since whenever $\xi\in\eta$ the register gives $N(C_\xi)\subseteq C_\eta$. Notice that $X\subseteq Y$ alone would not justify $N(X)\subseteq N(Y)$, owing to the term $\{X\}$.
+\end{proof}
+
+\begin{lemma}[Projection to the same height]\label{lem:cal-height}
+If $h$ is admissible of height $\alpha$, then $C(h)=C_\alpha$ is admissible of height $\alpha$ and is contained in $h$. Conversely if $C_\alpha$ is admissible, its height is $\alpha$. Hence at every admissible height there is a least admissible representative for inclusion.
+\end{lemma}
+\begin{proof}
+We first check admissibility of $A=C(h)$. For $x\in h$ compute a register for $C(x)$ inside $h$. Bounded absoluteness and uniqueness identify its result with the ambient $C(x)$. Conversely every $t\in A$ belongs to $C(x)$ for some $x\in h$. Indeed $t$ comes from $N(C(y))$ for a $y\in h$ and we can take $x\in h$ containing $y$. In particular $A\subseteq h$. Any given finite list of elements of $A$ lies in a common $C(x)$ with $x\in h$, by pairing their indices inside $h$. Such a $C(x)$ is itself in $A$. It gives the two required bounds by transitivity, and the inclusion $N(C(x))\subseteq A$ supplies all four separation instances. We have $w\in A$.
+
+Here is the collection argument in detail. Suppose $t,z\in A$ and each $s\in t$ has an answer $u\in A$ satisfying a bounded matrix $B(u,s,z)$. In $h$ there is, for each $s$, a set $W$ containing $c,b,R$ such that
+\begin{equation}\label{eq:cal-packet}
+ \operatorname{Reg}_w(R)\land (c,b)\in R\land
+                    \exists u\in b\,B(u,s,z).
+\end{equation}
+Here $\operatorname{Reg}_w$ denotes the two register checks. Take $c$ with $u\in C(c)$ as above. The assertion about $W$ is bounded, so collect a set $S_0\in h$ of such witnesses in $h$. Let $X\in h$ bound $\bigcup S_0$. Each relevant $c$ belongs to $X$, so $b=C(c)\subseteq C(X)$ and $C(X)\in A$. This gives collection in $A$. In particular it applies to the one matrix $C_{\mathrm{col}}(Y,x,p)$ of the seven sentences. Theorem~\ref{thm:cal-compression} proves admissibility.
+
+To show $C(h)=C_\alpha$ it suffices for the nontrivial inclusion to bound the indices $y\in h$ locally by ordinals. Inside $h$, use set induction to give $y$ an ordinal label $\eta$ by a table in which each row $(u,\xi)$ cites, for each $v\in u$, some row $(v,\zeta)$ with $\zeta\in\xi$. At each step collect the lower tables with their labelled roots, take their union and choose an ordinal above all the root labels, using separation and union on their set. The check is bounded. Uniqueness of labels is unnecessary. Induction on $u$ proves $C(u)\subseteq C_\xi$ for every such row. For if $v\in u$ has label $\zeta\in\xi$, either $C(v)=C_\zeta$ or $N(C(v))\subseteq C_\zeta$ by Lemma~\ref{lem:cal-reg}. In either case $N(C(v))\subseteq C_\xi$. Since $\eta\in\alpha$, the same comparison gives $N(C(y))\subseteq C_\alpha$. The reverse inclusion follows directly from $\alpha\subseteq h$.
+
+Finally $C(x)\subseteq C(C(x))$ for all $x$. Induct on $x$. For $y\in x$, the index $C(y)$ lies in $C(x)$, and by induction $C(y)\subseteq C(C(y))$. The same two comparison cases put $N(C(y))$ inside $C(C(x))$. Thus if $A=C_\alpha$ is admissible then $C(A)=A$, using the first paragraph for the other inclusion. With $\beta=\operatorname{ht}(A)$ the preceding paragraph now gives $C_\beta=C(A)=C_\alpha$. Lemma~\ref{lem:cal-reg} gives $\alpha=\beta$. This also proves the height assertion for the original $C(h)$.
+\end{proof}
+
+For later use we record a bounded definition of these representatives. Say that $a$ is marked if it satisfies $\operatorname{In}_S(a)$ and contains the first nonzero limit ordinal $w$ with
+\[
+ \forall z\in a\,\exists x,b,R\in a\
+     \bigl(\operatorname{Reg}_w(R)\land (x,b)\in R\land z\in b\bigr).
+\]
+For an admissible $a$ this is equivalent to $C(a)=a$ by the first paragraph of the proof of Lemma~\ref{lem:cal-height}. Thus the marked sets are precisely the admissible $C_\alpha$. They are comparable by membership or equality, and the marked members of any admissible $C_\alpha$ are exactly the admissible $C_\beta$ for $\beta<\alpha$. Since all witnesses in the definition are bounded by $a$, the mark is absolute even in negative occurrences between transitive domains containing $a$.
+
+\subsection{Reflection on the projected hierarchy}\label{sec:cal-projection}
+
+Call $\alpha$ a recursive Mahlo height if $C_\alpha$ is admissible and every $T_B(\vec p)$ true in $C_\alpha$ reflects to an admissible $C_\beta$ with $\beta<\alpha$ containing $\vec p$. This terminology will be compared with the constructible-level formulation below.
+
+\begin{theorem}[A prescribed height]\label{thm:cal-projection}\code{detail-cal-projection}
+An ordinal $\alpha$ is a recursive Mahlo height if and only if some recursively Mahlo set in the model has height $\alpha$. In this case $C_\alpha$ is itself recursively Mahlo.
+\end{theorem}
+\begin{proof}
+If the ordinal condition holds, each $C_\beta$ obtained is a member of $C_\alpha$ by Lemma~\ref{lem:cal-reg}, and the height follows from Lemma~\ref{lem:cal-height}. Conversely let $h$ be recursively Mahlo and $A=C(h)=C_\alpha$. By Theorem~\ref{thm:cal-compression} and the encoding of Lemma~\ref{lem:cal-read}, it suffices to treat $T_U(p)$ with one parameter $p\in A$. Choose $r\in h$ with $p\in C(r)$.
+
+For $x\in h$ ask for a set containing a register for $b=C(x)$, the value $b$, and a set $S_x$ satisfying
+\[
+ \forall s\in b\,\exists W\in S_x\,\exists c,b',R'\in W\
+  \bigl(\operatorname{Reg}_w(R')\land(c,b')\in R'
+                     \land\exists y\in b'\,U(y,s,p)\bigr).
+\]
+This is a bounded request with parameters $w,p$, to which we add the unused parameter $r$. It has an answer in $h$ for each $x\in h$, by the collection argument \eqref{eq:cal-packet} applied to $b\in A$. Reflect this single total request to an admissible $d\in h$ containing $w,p,r$. Let $\beta=\operatorname{ht}(d)$. Then $C(d)=C_\beta$ is admissible, belongs to $A$, and contains $p$ since $r\in d$.
+
+Given $s\in C(d)$ take $x\in d$ with $s\in C(x)$. The answer to $x$ in $d$ has the correct $b$ by uniqueness. Its row for $s$ supplies an input index $c\in d$ and an answer $y\in C(c)\subseteq C(d)$. The matrix $U$ is absolute. Thus $T_U(p)$ holds in $C(d)$. Decoding $p$ there recovers the original test and every parameter. This use of the answer registers is essential, since arbitrary total bounded relations need not remain total on a smaller transitive set.
+\end{proof}
+
+\begin{proposition}[Stronger targets]\label{prop:cal-tier}
+Put $D_0(\beta)$ for admissibility of $C_\beta$, and define
+\[
+ D_{i+1}(\beta)\ \equiv\ D_0(\beta)\land
+              \forall\xi<\beta\,\exists\eta<\beta\,
+                    \bigl(\xi<\eta\land D_i(\eta)\bigr).
+\]
+For each fixed standard $i$, the condition on $\beta$ in the definition of a recursive Mahlo height can be strengthened to $D_i(\beta)$ without changing that definition.
+\end{proposition}
+\begin{proof}
+Define $V_0(b)$ to mean that $b$ is marked. Let $V_{i+1}(b)$ mean that $b$ is marked and each $x\in b$ belongs to a member of $b$ satisfying $V_i$. Each $V_i$ is bounded. On a marked $C_\beta$ the property $V_i$ is equivalent to $D_i(\beta)$ by induction. For one direction cover each ordinal $\xi<\beta$. For the other, given $x\in C_\beta$ find $\xi<\beta$ with $x\in N(C_\xi)$ and choose a larger $\eta<\beta$ satisfying $D_i$. Then $x\in C_\eta$.
+
+Suppose reflection to targets satisfying $V_i$ has been established. Apply it to a trivial total test with any $x$ as parameter. Each such $x$ therefore belongs to a $V_i$-member. To reflect a given total test, require of a single output set for $x$ that it contain both an answer to the test and a $V_i$-member containing $x$. Reflect this bounded request to a marked domain. By transitivity the two components are in the target, and boundedness preserves $V_i$. This gives both $V_{i+1}$ and the old test there. The case $i=1$ of the assertion gives recursively inaccessible targets. No reflection to another recursively Mahlo target is asserted.
+\end{proof}
+
+\subsection{An internal constructible hierarchy}\label{sec:cal-godel}
+
+We next justify the use of Gödel levels in a statement about arbitrary first-order models. There is a choice to be made at successor stages. A nonstandard model can perform internally finite computations whose lengths are not standard. We give the operation used in our interpretation.
+
+\begin{lemma}[Iteration with bounded witnesses]\label{lem:cal-processor}
+Suppose a fixed bounded predicate $J(X,Y,s)$ defines an everywhere defined operation $F$ by $F(X)=Y$ if and only if $\exists s\,J(X,Y,s)$. Only $Y$ is required to be unique. KP supplies computation tables for
+\[
+        A_i=\bigcup_{j\in i}B_j,\qquad B_i=F(A_i)
+\]
+at every set index $i$. Validity of a table is bounded and all tables agree on the values at common indices. Fixed extra parameters are allowed.
+\end{lemma}
+\begin{proof}
+Use rows storing $i,A_i,B_i,s$ with $J(A_i,B_i,s)$. Require that each $j\in i$ have a row whose output is included in $A_i$, and that every element of $A_i$ belong to the output of a cited row for some $j\in i$. By set induction these requirements force the same $A_i$ in two tables, hence the same $B_i$. For existence collect tables for the lower indices using the bounded validity test. Join the valid ones. The members of the outputs of the relevant rows are bounded by a fixed number of unions applied to this table, so bounded separation gives the new $A_i$. Apply $F$ and attach the row. This proof also applies to a multistep operation whose intermediate data and tables are supplied together as the witness $s$.
+\end{proof}
+
+For a set $X$, first form the set $T$ of lists over $X$ by iterating the empty list and the operation $r\mapsto x\cdot r$ for $x\in X$ up to $w$. Starting from the empty predicate, generate subsets of $T$ up to $w$ by the following seven operations.
+\begin{enumerate}
+\item Test membership of the first entry in the second, or of the second in the first. These are two operations.
+\item Test a previous predicate after dropping the first entry, or after dropping the second. These again are two operations. A test requiring a missing entry fails.
+\item Take a complement in $T$, an intersection, or the projection $r\mapsto\exists x\in X\,(x\cdot r\in P)$.
+\end{enumerate}
+Finally take the set $\operatorname{Def}^M(X)$ of all subsets $\{x\in X\mid x\cdot r\in P\}$ for generated predicates $P$ and parameter lists $r\in T$. These are computations of the kind in Lemma~\ref{lem:cal-processor}. In each operation we check a proposed subset by quantifying over it and over $T$ or $X$. To form the set of all outputs check that each pair of arguments has an output and that every output comes from such a pair. Two bounded collections, followed by separation, suffice to form this exact image. The empty parameter list is present even when $X$ is empty.
+
+\begin{lemma}[Definability at a successor]\label{lem:cal-def}
+Every subset of $X$ defined over $(X,\in^M)$ by an external first-order formula with a finite tuple of parameters in $X$ occurs in $\operatorname{Def}^M(X)$. If every member of $w$ is externally accessible for $\in^M$, the converse holds.
+\end{lemma}
+\begin{proof}
+A predicate represents a formula of arity $n$ if they agree on lists of length $n$. Given distinct variable positions, start with the atomic test of the correct orientation. Dropping second entries increases the distance between the tested positions, and dropping first entries shifts both together. This yields every off-diagonal atom. For the diagonal use the empty predicate by foundation. Complement, intersection and projection give negation, conjunction and existential quantification. Since each finite list of earlier results is present by some common finite step, induction on the external formula proves the forward assertion. For the converse, external accessibility first recovers an ordinary finite list from each generated list, then gives an induction on the construction of each predicate. Simultaneously at each external arity, use false when a required entry is missing, variable substitution at the two deletion clauses and a formula quantifier at projection. Applying the resulting formula at one more than the length of the parameter list defines the required subset.
+\end{proof}
+
+Apply Lemma~\ref{lem:cal-processor} with $F=\operatorname{Def}^M$ and put $L_i=A_i$ for ordinal indices. Then
+\[
+ L_0=\varnothing,\qquad L_{i+1}=\operatorname{Def}^M(L_i),\qquad
+ L_\lambda=\bigcup_{i<\lambda} L_i\quad
+                      (\lambda\text{ a nonzero limit}).
+\]
+Indeed for a transitive $X$ each $x\in X$ is a definable subset, using $x$ as parameter. Also $X$ itself is a definable subset. The recurrence and induction therefore give transitivity, the displayed equations, and $L_i\in L_j$ for $i<j$. For the height computation, the ordinals of $L_i$ form a definable subset of $L_i$. By induction this subset is $i$, whence $i\in L_{i+1}$. Conversely each ordinal in $L_{i+1}$ is a subset of $L_i$ and so is at most $i$. Limits give the union of the previous heights. Thus $\operatorname{ht}(L_i)=i$ for every internal ordinal, and $L_i\in L_j$ implies $i<j$. These conclusions use only the forward assertion of Lemma~\ref{lem:cal-def}.
+
+\begin{theorem}[Coincidence at admissible heights]\label{thm:cal-coincide}\code{detail-cal-coincide}
+In the ambient model let $\mathcal C$ and $\mathcal L$ be the classes of elements occurring in some $C_\xi$ and some $L_\xi$, respectively. They agree, and each is the least transitive inner class satisfying KP and containing all the ordinals. For any admissible $h$ of height $\alpha$,
+\[
+                    C_\alpha=L_\alpha .
+\]
+For $0<\xi\leq w$ one has $w\in C_\xi$ and $w\notin L_\xi$.
+\end{theorem}
+\begin{proof}
+For $\mathcal C$ we may use arbitrary set indices by the ordinal labelling argument of Lemma~\ref{lem:cal-height}, now applied in $M$. The argument for $C(h)$ in that lemma gives pairing and union bounds, the four separations and bounded collection in the class. In \eqref{eq:cal-packet} the bound on the indices is now a set of $M$, and the corresponding registered output itself belongs to $\mathcal C$ by going up one step. The collection argument even allows the input set $t$ to be outside the class, provided the individual answers are in the class. In particular any set of $M$ all of whose members belong to $\mathcal C$ is included in some member of $\mathcal C$, by taking each input as its own answer. This last assertion does not imply that the set itself belongs to $\mathcal C$. Since $\mathcal C$ is definable and transitive, relativising an arbitrary induction formula to it gives full set induction there. The argument of Theorem~\ref{thm:cal-compression} within this class gives KP.
+
+To see that $\mathcal C$ contains every ordinal $\xi$, assume this for its predecessors. The preceding bound supplies $b\in\mathcal C$ containing every ordinal below $\xi$. Separate out the ordinals of $b$ within $\mathcal C$. If $b$ contains any ordinal at least $\xi$, transitivity already gives $\xi\in\mathcal C$. Otherwise the separated set is precisely $\xi$. This is set induction on a definable property.
+
+For $\mathcal L$, transitivity and the height computation already give all ordinals. All parameters for pairing, union or a bounded separation on a set occur in one level, and the required subset is definable over that level. For bounded collection, include in a package for each answer an ordinal $i$, $L_i$ and a table verifying that level and exhibiting the answer in it. Collect the packages by bounded collection in $M$. Among the members of their union separate out the ordinals and take a strict common ordinal bound $j$. The level $L_j$ itself belongs to $\mathcal L$ and bounds the required answers. Here the packages need not be constructible. Relativisation gives full induction as before. Thus the two classes are transitive KP models containing all ordinals.
+
+Every transitive inner KP class containing all ordinals can compute both hierarchies at each ordinal. Its computation certificates are valid in $M$ by bounded absoluteness. Uniqueness identifies the outputs. Hence both classes are included in every such inner class and in particular in one another. This argument does not require the comparison class to be definable in $M$. The two membership predicates for $\mathcal C$ and $\mathcal L$ are definable, and completeness gives both implications in KP.
+
+Apply this equality of classes inside $h$. The ordinal indices there are precisely the ordinals below $\alpha$, and all computations at those indices agree with the ambient computations. Since $\alpha$ is a limit, the constructible class of $h$ is exactly $L_\alpha$. Its class of registered objects is $C_\alpha$, by Lemma~\ref{lem:cal-height} and the internal source of each element in its proof. This proves the equality at the given height. For the last assertion, use $w\in N(C_0)$ and $\operatorname{ht}(L_\xi)=\xi$.
+\end{proof}
+
+In particular, if $M$ is well founded externally, its transitive collapse computes the ordinary $L_\xi$ at every ordinal of the collapse. Indeed Lemma~\ref{lem:cal-def} applies at each successor and ordinary ordinal induction handles the limits. For real transitive sets the same proof can be carried out in a sufficiently large $H_\theta$, with $\theta$ regular uncountable. Such an $H_\theta$ satisfies KP. For bounded collection the input set has size less than $\theta$ and one may choose a witness of hereditary size less than $\theta$ for each input, then use regularity of $\theta$. This last passage uses classical background set theory. The internal theorem by itself gives no external well-foundedness of an arbitrary model.
+
+\subsection{The two levels of reflection}\label{sec:cal-levels}
+
+Theorem~\ref{thm:cal-coincide} identifies a recursive Mahlo height $\alpha$ by the following conditions. The level $L_\alpha$ is admissible and every true $T_B(\vec p)$ there reflects to a lower admissible $L_\beta$ containing all parameters. One can also recover the admissibility condition itself from reflection. We compare here with \href{https://csetzer.github.io/articles/inductionrecursion.pdf\#page=31}{Dybjer and Setzer, \emph{Induction-Recursion and Initial Algebras}, \S6.1}.
+
+\begin{theorem}[The lower reflection test]\label{thm:cal-basic}
+For each internal ordinal $\alpha$, $L_\alpha$ is admissible if and only if $\alpha>0$ and every true $T_B(\vec p)$ in $L_\alpha$ holds in some $L_\beta$ with $\beta<\alpha$ and $\vec p\in L_\beta$. In the forward direction $\beta$ can be required to be a nonzero limit.
+\end{theorem}
+\begin{proof}
+Suppose first that reflection holds. For each $\xi<\alpha$ use $L_\xi$ as a parameter of a trivial total test. The reflecting level contains $L_\xi$, so its index is strictly above $\xi$. Thus $\alpha$ is a nonzero limit. The assertion $\forall x\,\exists y\,(x\in y)$ holds in $L_\alpha$ since each element lies in an earlier level which is itself a member. Reflect it together with any one parameter to ensure that the target is nonempty. A nonempty level with this property must have limit index. Indeed in $L_{\gamma+1}$ no member contains $L_\gamma$, whereas $L_\gamma$ itself is a member. Hence $\alpha>w$.
+
+Pairing, union and bounded separation are obtained by taking a definable subset over a common earlier level, using its transitivity for the bounded matrix. We have $w\in L_\alpha$ and inherit extensionality and induction. For collection suppose that each $x\in a$ has a witness to $B(y,x,\vec p)$ in $L_\alpha$. Reflect the test with matrix $x\notin a\lor B(y,x,\vec p)$ and parameters $a,\vec p$. The lower $L_\beta$ contains $a$ and hence all its members. It belongs to $L_\alpha$ and is itself the desired collection bound.
+
+For the converse put $X=L_\alpha$ and work inside the admissible $X$. Here every object belongs to an earlier constructible level by Theorem~\ref{thm:cal-coincide} and its proof. Combine the test and its tuple of parameters into $p$ so that $T_U(p)$ holds. For each ordinal $\xi$ let $f(\xi)$ be the least $\eta$ such that
+\begin{equation}\label{eq:cal-orbit}
+       \xi<\eta,\qquad p\in L_\eta,\qquad
+       \forall x\in L_\xi\,\exists Y\in L_\eta\, U(Y,x,p).
+\end{equation}
+Bounded collection first gives a set bounding a witness for each $x\in L_\xi$. A later level containing that set and $p$ works. The least such $\eta$ exists by set induction. Its graph has a bounded check with one existential certificate. A table through $\eta$ gives the values of all the earlier levels, so that failure at every $\gamma$ with $\xi<\gamma<\eta$ is tested in that same table. Extend $f$ to other inputs by the constant $w$ for application of Lemma~\ref{lem:cal-processor}.
+
+Apply that lemma at $w$ within $X$. The inputs $A_i=\bigcup_{j<i}B_j$ are ordinals and $B_i=f(A_i)>A_i$. Put $\beta=A_w$. This ordinal belongs to $X$, so $\beta<\alpha$. For each $\gamma<\beta$, choose $j\in w$ with $\gamma\in B_j$. At the next step $A_{j+1}=B_j$, and $B_{j+1}<\beta$ since the step after it has larger output. Thus $\beta$ is a nonzero limit and
+\[
+        \forall\gamma<\beta\ \exists\xi<\beta\
+               (\gamma<\xi<f(\xi)<\beta).
+\]
+By \eqref{eq:cal-orbit}, $p\in L_\beta$ and every $x\in L_\beta$ has a package $Y\in L_\beta$ with $U(Y,x,p)$ true in $X$. Check the package in $X$ itself. Its actual answer belongs to $Y$, hence to $L_\beta$. All parameters are recovered from $p$ by transitivity, and bounded absoluteness transfers the original matrix. At no point was KP used in $L_\beta$. The computation at $w$ also explains why the proof works when the model has nonstandard natural numbers.
+\end{proof}
+
+By applying Theorem~\ref{thm:cal-basic} twice we obtain the two-level formulation. For $\alpha>0$ require reflection to $L_\beta$ satisfying the lower reflection test. This implies the lower test at $\alpha$ and says precisely that $\alpha$ is a recursive Mahlo height. By Proposition~\ref{prop:cal-tier} one may additionally require that admissible ordinals be cofinal in $\beta$.
+
+\paragraph{Scope of the $\Pi_2$ syntax}
+We use negation normal form. Let $\mathcal P$ be generated from bounded formulas by conjunction, disjunction, existential quantification and bounded universal quantification. From $\mathcal P$ generate $\mathcal U$ by conjunction, disjunction and universal quantification. In particular all finite blocks $\forall\vec x\,\exists\vec y\,B$ with bounded $B$ are included.
+
+\begin{lemma}[Asymmetric normalisation]\label{lem:cal-normal}
+For each $A(\vec p)\in\mathcal U$ there is a bounded $B$ such that KP proves the universal closure of $A(\vec p)\leftrightarrow T_B(\vec p)$. The implication from right to left holds in any nonempty structure in which two objects always belong to a common set.
+\end{lemma}
+\begin{proof}
+For $\mathcal P$ use an existential witness set and a bounded test on it. At a conjunction include witnesses for both parts, at a disjunction one for a true part, and at an existential both the chosen object and a witness for its body. At a bounded universal use bounded collection on the witness test for the body. In each case reading a given witness needs no collection. Add a dummy input for the first step into $\mathcal U$. Conjunction is handled by putting the two answers to the same input into a common set.
+
+For the disjunction of the tests with matrices $B_0,B_1$ use
+\[
+ \forall s\,\exists z\,
+ \bigvee_{j=0,1}\bigl(\forall x\in s\,\exists y\in z\ B_j(y,x,\vec p)\bigr).
+\]
+The true disjunct gives a set $z$ by collection. Conversely, if the first test fails at $x_0$, take $s$ containing $x_0$ and any given $u$. Its answer forces a witness for the second test at $u$. For an additional universal quantifier with variable $a$, the new matrix at input $s$ and output $z$ is
+\[
+      \forall a\in s\,\exists b\in z\,
+          \forall x\in s\,\exists y\in b\ B(y,x,a,\vec p).
+\]
+Two applications of bounded collection prove the forward implication. Given $a,x$, put them both into $s$ to read the required answer.
+\end{proof}
+
+Every nonzero limit level has the common-set property, by choosing a level below it containing the two objects. Thus Lemma~\ref{lem:cal-normal} applies also to the small targets of Theorem~\ref{thm:cal-basic}. The lower test and the tests with admissible or recursively inaccessible targets are unchanged on replacing $T_B$ by formulas of $\mathcal U$. For these reflection rules one may further close the class on the outside under existential quantification, conjunction and disjunction. At an existential retain one actual witness as a new parameter. At a conjunction concatenate the finite parameter lists and rename variables. At a disjunction retain a true branch and the original parameters. This reduces the reflection request to a true $\mathcal U$-formula with extra parameters. It gives no normal form in KP for arbitrary three-block formulas, and we make no assertion about arbitrary bounded existentials inserted between two unbounded universal quantifiers.
+
+\subsection{Ordinal functions with one ordinal parameter}\label{sec:cal-functions}
+
+We compare two tests which place quite different demands on the smaller level. The reflecting subdomain must contain the parameters and supply a witness for each of its inputs. The ordinal test requires only closure under function values. Fix $X=L_\alpha$ admissible in our ambient model. By Theorem~\ref{thm:cal-coincide} we can equally write $X=C_\alpha$. A $\Sigma_1$ graph on the ordinals of $X$ is given by a bounded formula $A$ and a finite tuple $\vec a$ from $X$. On ordinal arguments its interpretation is
+\[
+       f(\xi)=\eta\quad\Longleftrightarrow\quad
+                   X\models\exists t\,A(t,\eta,\xi,\vec a).
+\]
+Single-valuedness and totality refer just to the ordinal inputs and outputs. This definition permits arbitrary standard formulas of the class $\mathcal P$ in place of the single existential block by the first part of the proof of Lemma~\ref{lem:cal-normal}.
+
+\begin{theorem}[Closure under values]\label{thm:cal-functions}\code{detail-cal-functions}
+There is a single pure bounded formula $G(t,\eta,\xi,p)$ giving a partial ordinal function $f_p$ for each $p<\alpha$. For any fixed standard $i,j$ the following assertions are equivalent.
+\begin{enumerate}
+\item $\alpha$ is a recursive Mahlo height.
+\item For every total ordinal function $f$ on $\alpha$ given by a $\Sigma_1$ graph as above there is a $\beta<\alpha$ with $D_i(\beta)$ and $f[\beta]\subseteq\beta$.
+\item For each $p<\alpha$ for which $f_p$ is total there is a $\beta<\alpha$ with $D_j(\beta)$ and $f_p[\beta]\subseteq\beta$.
+\end{enumerate}
+The formula $G$ is independent of $\alpha,i,j$ and the ambient model. It need not enumerate all the graphs in the second assertion. The last assertion makes no demand that $p$, a graph or its computation witnesses belong to $L_\beta$.
+\end{theorem}
+
+\begin{proof}
+Assume the first assertion. An ordinal input $\xi$ admits a set containing both an ordinal $\eta$ and a witness $t$ for $A(t,\eta,\xi,\vec a)$. On nonordinal inputs give any answer. This is a test $T_B$ with a bounded matrix. By Proposition~\ref{prop:cal-tier} it reflects to some $C_\beta$, $\beta<\alpha$, satisfying $D_i(\beta)$. For $\xi<\beta$ the witness and value in the smaller level still satisfy $A$ in $X$. Uniqueness there identifies the value with $f(\xi)$, proving the second assertion. The argument works unchanged with $j$ in place of $i$.\code{detail-cal-graphs}
+
+We first reduce to a single graph with a set parameter $a\in X$. Use the matrix $U$ of Theorem~\ref{thm:cal-compression}. Work inside $X$ and put
+\begin{equation}\label{eq:cal-function}
+ g_a(\xi)=\min\bigl\{\eta>\xi\mid a\in C_\eta,\quad
+               \forall x\in C_\xi\,\exists Y\in C_\eta\,U(Y,x,a)\bigr\}.
+\end{equation}
+The graph has a bounded verification with one existential witness. Supply $w$, a register for $C_\eta$, and the indicated levels in one set. The register already contains every earlier row $(\gamma,C_\gamma)$, with $C_\gamma\in C_\eta$ for $\gamma<\eta$. Hence the negative checks excluding a smaller $\gamma$ are bounded in this same register. Lemma~\ref{lem:cal-reg} gives agreement even for two different witnesses. These internal levels agree with the ambient ones by bounded absoluteness and uniqueness.
+
+If $X\models T_U(a)$, bounded collection gives a set of answers for $C_\xi$. Every object of $X$ is in an earlier $C$-level, since $\alpha$ is a limit and $X=C_\alpha$. Use a common later level containing $a$ and the set of answers. Transitivity puts the answers in that level, and set induction gives the least suitable $\eta$. Conversely, if $g_a$ is total, any $x\in X$ lies in some $C_\xi$ with $\xi<\alpha$, so \eqref{eq:cal-function} supplies its answer.
+
+If $g_a$ is total and $D_0(\beta)$ holds with $g_a[\beta]\subseteq\beta$, then $a\in C_\beta$ and $C_\beta\models T_U(a)$. Indeed, given $x\in C_\beta$, choose $\xi<\beta$ with $x\in C_\xi$. Both $a$ and an answer for $x$ are in $C_{g_a(\xi)}\subseteq C_\beta$. Apply bounded absoluteness. Every $D_k$ implies $D_0$, so the second assertion already implies the first, using the parameter packages and Theorem~\ref{thm:cal-compression}. It remains to supply ordinal names for the possible $a$.
+
+\smallskip
+\noindent\emph{Pairing below the address.}
+Inside any model of $\mathrm{KP}_\omega$ form the following ordinal computations. Each is an instance of Lemma~\ref{lem:cal-processor}, with an arbitrary fixed default output when its input is not an ordinal.
+\[
+ R_c(j)=\max\left(c,\bigcup_{u<j}R_c(u)\right)+1,\qquad
+ a_i=\bigcup_{k<i} R_{a_k}(a_k).
+\]
+In the second computation the output at $i$ is $R_{a_i}(a_i)$. The table of the first computation is a witness for this step. The function $R_c$ is strictly increasing. Induction gives $a_i\geq i$ since $R_{a_k}(a_k)>a_k$. Thus
+\[
+     i\leq a_i < \tau(i,j):=R_{a_i}(j)<R_{a_i}(a_i)
+                         \leq a_{i+1}\qquad(j<i).
+\]
+The intervals belonging to different $i$ are disjoint. Hence $\tau(i,j)$ determines $i,j$ uniquely, and both are strictly smaller than the result. To name an ordered pair $(a,b)$ choose an ordinal $c$ greater than both and take
+\[
+                   t=\tau(c,a),\qquad p=\tau(t,b).
+\]
+Write $\operatorname{Pair}(a,b,p)$ for this relation. We can include all the intermediate values and computation tables in one witness, so the remaining test is bounded. More than one $p$ can name the same pair. In the other direction a name determines both components and bounds them strictly.
+
+\smallskip
+\noindent\emph{Reading an ordinal name.}
+Use the six von Neumann ordinals $0,\ldots,5$ as tags. An address $p$ names a pair consisting of a tag and a payload $r$. Use a table of pairs $(p,x)$ and an auxiliary set containing the witnesses for the following local rules.
+\begin{enumerate}
+\item Tag $0$ returns $r$ itself. Tag $1$ returns $C_r$ on presentation of its register.
+\item For tags $2,\ldots,5$, read $r$ as a pair of pairs of addresses. Require a row for each of the four addresses in this same table. Apply the indicated one of the four cuts in $\mathcal D$ to their values, using the first as the bounding set. Check equality of the resulting subset with $x$ in both directions.
+\end{enumerate}
+Let $\operatorname{Read}(p,x)$ assert the existence of such a table with row $(p,x)$. All checks on the displayed data are bounded. To compare two tables use set induction on $p$, with the tables universally quantified in the induction formula. Their common address fixes the tag and the payload. The first two tags give unique outputs by equality and Lemma~\ref{lem:cal-reg}. The remaining tags have four strictly smaller input addresses, so the induction hypothesis gives equality of the four values and extensionality gives equality of the outputs. No external induction along the ordinals of the model is involved.
+
+The range of this computation is exactly the constructible class of the model. By induction on the address, every output is constructible. Indeed this class contains all the ordinals and every $C_r$ and is closed under the four operations. Conversely use induction on $i$ to name each member of $C_i$. For a member carried over from an earlier stage keep its name. For an earlier stage itself use tag $1$, and for $w$ and its members use tag $0$. For a new cut join four witnessing tables, form the three pairs of addresses, attach the tag and add a row. Joining preserves each witness since the rules ask for existing rows and never for the absence of a row. Theorem~\ref{thm:cal-coincide} gives the range claim.
+
+Apply this construction in $X$. Since the internal $C$-levels cover $X$, every $a\in X$ has a name $p<\alpha$. Define $G(t,\eta,\xi,p)$ by checking that $t$ supplies $a$, a witness for $\operatorname{Read}(p,a)$ and a witness for $g_a(\xi)=\eta$, including the required first limit ordinal. The check is a single bounded formula. By uniqueness it defines a partial function even when no syntactic assumption on $p$ is made. When $p$ names $a$ this function agrees with $g_a$ at every ordinal input, including agreement of the domains. Thus the third assertion yields a closure point for each total $g_a$ and proves the first assertion. This completes the proof.
+\end{proof}
+
+\subsection{Finite sequences at a prescribed height}\label{sec:cal-lists}
+
+The ordinal version can be written in the original language of sets. In a register $R$ put
+\begin{align*}
+ \operatorname{Point}(R,\alpha,a)
+    &\ \equiv\ \operatorname{Ord}(\alpha)\land(\alpha,a)\in R
+                    \land\operatorname{In}_{F_*}(a),\\
+ \operatorname{Line}_0(R,\alpha,a)
+    &\ \equiv\ \operatorname{Point}(R,\alpha,a),\\
+ \operatorname{Line}_{n+1}(R,\alpha,a)
+    &\ \equiv\ \operatorname{Point}(R,\alpha,a)\land{}\\[-2pt]
+    &\hspace{23mm}\exists\beta\in\alpha\,\exists b\in a\
+                                \operatorname{Line}_n(R,\beta,b).
+\end{align*}
+Write $\operatorname{Root}_n(\alpha,B)$ for the bounded condition that $B$ have members $w,R,a$ such that $w$ is the first nonzero limit ordinal, $\operatorname{Reg}_w(R)$ holds and $\operatorname{Line}_n(R,\alpha,a)$ holds. Write $\operatorname{Ht}(h,\alpha)$ for the bounded statement that $\alpha$ is exactly the set of ordinals in $h$.
+
+\begin{theorem}[One register for a whole chain]\label{thm:cal-lists}\code{detail-cal-lists}
+For each standard $n$ the following is an object-theoretic derivation.
+\[
+ \mathrm{KP}_\omega\vdash\forall\alpha\
+ \Bigl(\exists h\bigl(\operatorname{Ht}(h,\alpha)\land
+                  \operatorname{Ch}^{F_*}_n(h)\bigr)
+ \ \longleftrightarrow\ \exists B\,\operatorname{Root}_n(\alpha,B)\Bigr).
+\]
+Put $J_n=\exists B\,\exists\alpha\in B\,\operatorname{Root}_n(\alpha,B)$. For every succedent $\Delta$ of the calculus,
+\begin{align*}
+  \mathcal E_n\vdash\Delta
+       &\iff \mathrm{KP}_\omega+J_n\vdash\Delta,\\
+  \mathcal E\vdash\Delta
+       &\iff \mathrm{KP}_\omega+\{J_n\mid n<\omega\}\vdash\Delta.
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Suppose we are given an actual chain $h_0\in\cdots\in h_n=h$ in an extensional model of $\mathrm{KP}_\omega$. By compression and projection, its heights $\alpha_k=\operatorname{ht}(h_k)$ are strictly increasing recursive Mahlo heights. Any register computing $C_{\alpha_n}$ includes all the rows $(\alpha_k,C_{\alpha_k})$. The corresponding outputs satisfy $C_{\alpha_k}\in C_{\alpha_{k+1}}$, and each output satisfies the eight conditions by Theorem~\ref{thm:cal-projection}. Put $w,R,C_{\alpha_n}$ into $B$, adding $\alpha_n$ when needed. This proves the forward implication. Conversely each indicated row supplies an actual set, the rows already display the membership edges, and the last output has height $\alpha$ by Lemma~\ref{lem:cal-height}. Apply completeness and Proposition~\ref{prop:cal-chain}. The final assertions use replacement of derivable axioms in either direction. A derivation in the union uses only finitely many of them.
+\end{proof}
+
+There is also a bounded version using the graph \eqref{eq:cal-function}. In the definition of $\operatorname{Point}$ retain the ordinal and register tests, require $a$ to be marked, and relativise the following sentence to $a$. For every set parameter $p$, if $g_p$ is total on the ordinals then some marked $b$ is closed under the values at its ordinal members. Within that sentence the graph is always evaluated in the ambient domain $a$, including the computations tested for closure at $b$. Relativisation bounds the computation witnesses too. The proof of Theorem~\ref{thm:cal-functions} gives the two directions, so this replacement preserves the derivations in Theorem~\ref{thm:cal-lists}. The single ordinal parameter version is also verified for the sequence of heights in every extensional model.
+
+\begin{proposition}[Compatible first heights]\label{prop:cal-initial}
+In each extensional model of $\mathcal E$ there is a unique external sequence $(\alpha_n,A_n)_{n<\omega}$ such that $\alpha_n$ is the least possible final height of a chain with $n$ edges and $A_n=C_{\alpha_n}$. It satisfies
+\[
+      \alpha_n<\alpha_{n+1},\qquad
+      A_n=L_{\alpha_n}\in A_{n+1}.
+\]
+The recursive Mahlo heights below $\alpha_n$ are exactly $\alpha_0,\ldots,\alpha_{n-1}$. Each standard finite prefix is present in a single register in the model. Conversely, the existence of such a sequence in an extensional model of $\mathrm{KP}_\omega$ entails $\mathcal E$.
+\end{proposition}
+\begin{proof}
+For each fixed $n$ the property of being a possible final height has the first-order definition $\exists B\,\operatorname{Root}_n(\alpha,B)$. Set induction gives the least such ordinal if one exists. The penultimate point in any chain for $\alpha_{n+1}$ has height at least $\alpha_n$. A recursive Mahlo height strictly between these two would extend a chain for $\alpha_n$ and contradict minimality at $n+1$. This proves the initial segment claim by external induction starting at $0$. The unique witnesses at the standard indices define external functions. Use a register for the last row for the assertion about each prefix. The converse follows from the actual membership chains. This proof provides neither an internal infinite graph nor cofinality of the external sequence in the ordinals of the model.
+\end{proof}
+
+A consequence on the set-theoretic side illustrates the scope of the iteration. In \href{https://csetzer.github.io/articles/modelautomahlomain.pdf\#page=26}{Setzer, Part~II, Sect.~5.2, pp.~25--26}, recursive $\mathrm{hyper}_1$-Mahloness requires the reflection of each total bounded test, with its parameters, to a recursively Mahlo member as well as to an admissible one. In the pure reading of that condition, the tautological test with a dummy parameter already puts every element of the given set $h$ inside a recursively Mahlo member of $h$. Start with any element and repeat with the last member obtained as the new parameter. Transitivity gives, for every standard $n$, a chain of $n+1$ recursively Mahlo sets inside $h$. Its final height is strictly below $\operatorname{ht}(h)$. Hence $\alpha_n<\operatorname{ht}(h)$ for every standard $n$. In particular none of the canonical $A_n$ has this reflection property. This comparison of individual witnesses uses only Proposition~\ref{prop:cal-initial} and the parameter clause. A comparison of proof-theoretic ordinals would require a further argument.
+
+\subsection{A three-sentence ambient theory}\label{sec:cal-weak}
+
+It is useful to distinguish the assumptions on the ambient structure from the assumptions on each set in the chain. Let $\mathcal B$ consist of extensionality, ordinary regularity and the sentence
+\begin{equation}\label{eq:cal-cover}
+           \forall x\,y\,\exists d\
+             (x\in d\land y\in d\land\operatorname{In}_S(d)).
+\end{equation}
+Here regularity says that each nonempty set has a membership-minimal element. Let $\mathcal B_n$ be $\mathcal B$ together with $\exists h\,\operatorname{Ch}^{F_*}_n(h)$.
+
+\begin{proposition}[A weak base for the same local tests]\label{prop:cal-weak}\code{detail-cal-weak}
+The theory $\mathcal B$ has the same theorems as the following pure membership theory. Take extensionality, set induction for bounded formulas, the two bounding axioms, the existence of an inductive set, bounded separation and the assertion that every object belongs to a domain passing $\operatorname{In}_S$. Moreover, the equivalence at fixed $\alpha$ of Theorem~\ref{thm:cal-lists} is provable in $\mathcal B$. Thus one can replace the fourth axiom of $\mathcal B_n$ by $J_n$.
+\end{proposition}
+\begin{proof}
+In the longer list of axioms regularity is the induction instance for $x\notin a$. To obtain \eqref{eq:cal-cover}, put $x,y$ in a common set and take a domain containing this set.
+
+For the converse work in an extensional model of $\mathcal B$. By iterating \eqref{eq:cal-cover}, putting a domain already obtained and the next parameter in the next domain, one can gather any standard finite list. A domain passing $\operatorname{In}_S$ contains an empty set by regularity. Its local table rules prove bounded separation by Lemmas~\ref{lem:cal-join} and~\ref{lem:cal-read}. This part of the proof of Theorem~\ref{thm:cal-compression} precedes any appeal to induction in the domain. Hence the ambient structure also has bounded separation. Put the bounding set and all parameters together in one such domain, separate there and use transitivity and bounded absoluteness.
+
+Let $A$ be bounded and progressive, and suppose $A(x)$ fails. Take a transitive $d$ containing $x$ by \eqref{eq:cal-cover}. By the separation just proved we have $\{y\in d\mid\neg A(y)\}$, using a larger domain if necessary. A minimal member contradicts progress, since all its members are in $d$. We now have bounded induction and may apply Theorem~\ref{thm:cal-compression} to every domain passing $\operatorname{In}_S$. The two bounds and an inductive set are obtained in such a domain and transferred out. This proves the first assertion without adding ambient collection.
+
+For the remaining assertion both sides have an existential witness and a bounded matrix. Take the witness on either side, together with $\alpha$, into a common admissible domain. Invoke the KP theorem there and transfer the other witness back using bounded absoluteness. When no height is specified, gather the witnesses including the height in an additional set. The same local argument works for the version with the graph $g_p$. Apply completeness in each case.
+\end{proof}
+
+\subsection{Invariance under a change of ambient theory}\label{sec:cal-tails}
+
+For a fixed standard $n$ let $\mathcal T_n$ consist of $\mathrm{KP}_\omega$ and the following assertions, one for each standard $k\geq0$. There is a chain of $n+1$ recursively Mahlo sets followed by $k$ admissible sets. All the edges are membership edges. Formally put
+\begin{align*}
+    Q_{n,0}(x)&\equiv\operatorname{Ch}^{F_*}_n(x),\\
+    Q_{n,k+1}(x)&\equiv\operatorname{In}_S(x)
+                      \land\exists y\in x\, Q_{n,k}(y).
+\end{align*}
+The added sentences are $\exists x\,Q_{n,k}(x)$. Witnesses for different $k$ may be chosen independently. In particular $\mathcal T_0$ has one recursively Mahlo set at the bottom of each such chain.
+
+We specify the numerical tests used here. For a primitive recursive expression $q$, let $\operatorname{Good}_q(w,\vec H)$ assert that $w$ is the ordinal of natural numbers and the sets $\vec H$ give a function graph for each node of the expression, with the defining equations at that node. The tests use right-associated tuples ending in the output, the initial functions zero, successor and projections, and the rules for composition and primitive recursion. The test for $w$ says that it is an ordinal containing zero, closed under successor, and that each element is zero or a successor. Functionality, totality and all the equations are bounded by $w$ and the graphs. For example the recursion equations test the base at $0$ and each successor step for every input in $w$. For binary $q$ write $R_q(x,y)$ for output $0$ at $(x,y)$ in the root graph. We use the universal closures with antecedent $\operatorname{Good}_q(w,\vec H)$ and respective conclusions
+\begin{align*}
+ \operatorname{WF}_q:\quad&
+  \forall Z\subseteq w\
+ \Bigl(\forall x\in w\,\bigl((\forall y\in w\,
+     (R_q(y,x)\to y\in Z))\to x\in Z\bigr)\ \to\ w\subseteq Z\Bigr),\\
+ \operatorname{Search}_q:\quad&
+            \forall x\in w\,\exists y\in w\ R_q(x,y).
+\end{align*}
+In the first line the quantifier over $Z$ ranges over sets of the structure. Arithmetic sentences allow arbitrary primitive recursive terms, equality, conjunction, negation and quantifiers over $w$. The universal test for a specified term value requires it to be the value in every good graph system on this $w$.
+
+\begin{theorem}[Fixed lengths and their union]\label{thm:cal-tails}\code{detail-cal-tails}
+Let $\sigma$ be any of these well-foundedness tests, search tests or translated arithmetic sentences. Then
+\begin{align*}
+ \mathcal B_n\vdash\sigma &\iff \mathcal T_n\vdash\sigma,\\
+ \bigcup_{n<\omega}\mathcal B_n\vdash\sigma
+       &\iff \mathcal E\vdash\sigma .
+\end{align*}
+These are comparisons at the same program or sentence. No equality of all set-theoretic consequences after changing the ambient theory is asserted.
+\end{theorem}
+
+\begin{proof}
+\emph{Arithmetic.}
+In an admissible set each given primitive recursive expression has a good system of graphs and its numerical values are unique. To see this, induct externally on the expression. For primitive recursion, with its two child graphs already supplied, a run up to a given input is a table of values on the corresponding finite initial segment of $w$ with specified initial entry and successor steps. Its local test is bounded. Internal induction proves existence by appending one entry, and proves pointwise uniqueness. Collect such tables over the set of input tuples, and separate the resulting graph using the collection as a bound. The other operations use just the graphs already obtained and bounded tests on finite products. These products exist by bounded collection for pairing. No assumption that every number of the model is standard is used.
+
+Besides the universal value test, use the universal assertion that no good graph system on the given $w$ gives this value. The two tests are complementary for numerical arguments in admissible sets. This remains true in a model of $\mathcal B$. If both hold they hold in a common admissible domain containing the data. If both fail, put the two witnessing graph systems and the data in such a domain. Both situations contradict complementarity there. Each universal test descends along transitive inclusions containing $w$ and the data. Hence for two such structures with complementarity in both, the value test is absolute. Arithmetic formulas are now absolute by induction, including the negation step, since quantifiers over the same $w$ have the same range. The bounded characterisation of $w$ is absolute and determines it uniquely in these structures, as can be seen by putting two candidates in a common admissible domain.
+
+\smallskip
+\noindent\emph{Lifting the induction assertion.}
+We record the point at which a stronger argument than bounded absoluteness is needed. Let $M$ satisfy $\mathrm{KP}_\omega$, let $d$ be recursively Mahlo in $M$, and suppose $M|d$ satisfies the test for well-foundedness of $q$. Inside $d$ choose an admissible $a$ containing $w$ and a good graph system for $q$. Such an $a$ exists by reflection of a trivial test with parameters. The three structures agree on $w$ and on the relation $R=R_q$ there. Write $\lambda=\operatorname{ht}(a)\in d$. In $d$ form the stages up to $\lambda$ by
+\[
+     Z_\gamma=\{x\in w\mid\exists\xi<\gamma\
+                     \forall y\in w\,(R(y,x)\to y\in Z_\xi)\}.
+\]
+This is a bounded table recursion. One can use Lemma~\ref{lem:cal-processor} with output operation $Z\mapsto\{x\in w\mid\forall y\in w\,(R(y,x)\to y\in Z)\}$ and read the input at each ordinal. For $\gamma<\lambda$ these computations are available in $a$ and agree in all three structures. The sets increase by the displayed equation.
+
+If all $R$-predecessors of $x$ belong to $Z_\lambda$, each such $y$ belongs to some $Z_\xi$ with $\xi<\lambda$, since $\lambda$ is a limit. In $a$ collect for all $y\in w$ an ordinal and a computation witnessing this fact when $R(y,x)$, allowing a dummy answer otherwise. The test on the supplied computation is bounded. The collected ordinals have a common upper bound $\delta$ in $a$. Consequently $x\in Z_\lambda$ by using $\delta<\lambda$. Thus $Z_\lambda\in d$ is progressive, so the hypothesis in $d$ gives $w\subseteq Z_\lambda$. For any progressive subset $Y$ of $w$ in $M$, ordinal induction in $M$ gives $Z_\gamma\subseteq Y$ for $\gamma\leq\lambda$. This proves the test in $M$, even for $Y$ missing from $d$. For the search assertion agreement on $w$ and the graph suffices.
+
+\smallskip
+\noindent\emph{From $\mathcal T_n$ to $\mathcal B_n$.}
+A proof in $\mathcal T_n$ needs at most some finite tail length $k$. Indeed a witness at a greater length gives all shorter ones. In any model of $\mathcal B_n$, take a witness to the fourth sentence and extend it $k$ times using \eqref{eq:cal-cover}. Enclose the last point and any prescribed finite tuple of other objects in an admissible domain. By bounded absoluteness this domain witnesses all the chain assertions used in the proof. A failure of a well-foundedness or search sentence in the ambient model is witnessed by finitely many objects, since each is a universal block followed by a bounded matrix. Include these objects in the tuple. The failure then persists in the domain, a contradiction. For an arithmetic sentence include $w$ and apply the arithmetic argument above.
+
+\smallskip
+\noindent\emph{From $\mathcal B_n$ to $\mathcal T_n$.}
+Let $M$ be an extensional model of $\mathcal T_n$. By Lemma~\ref{lem:cal-height} and Theorem~\ref{thm:cal-projection} each of its finite configurations can be replaced by a chain of marked sets, keeping its heights and the recursively Mahlo property at the designated places. The marked sets are linearly ordered by membership. Call a marked set $a$ deep if for each external natural number $k$ it has $k$ further marked sets above it in a membership chain.
+
+If a fixed bounded property with parameters is realised by marked sets with arbitrarily long finite continuations, the first marked set realising it is deep. Such a first set exists by set induction in $M$ applied to the negation of the conjunction of the mark and the property. By linearity it is at or below each realisation, so it has every required continuation length. Apply this observation first to $\operatorname{Ch}^{F_*}_n(a)$ and then, for each deep $a$, to the property $a\in b$ of a marked set $b$. We obtain a deep final point for the required chain and, above every deep point, another deep point. The predicate of being deep has never been used in an induction formula in $M$.
+
+Take the external substructure with domain
+\[
+           X=\{x\in |M|\mid \exists a\text{ deep}\ (M\models x\in a)\}.
+\]
+It is transitive and contains each deep point. Given two members of $X$, the larger of the two deep points witnessing membership covers both. Extensionality and regularity pass to this substructure, and so do the bounded tests on the chain and the domains. Thus $M|X$ satisfies $\mathcal B_n$, where the restriction now denotes an external substructure. Take a recursively Mahlo point $d\in X$ in the chain. The well-foundedness and search assertions true in $M|X$ descend to $M|d$ by their universal bounded form. Lift them from $M|d$ to $M$ as above. For arithmetic, $X$ contains $w$ and the value tests are absolute. This proves the first equivalence by completeness. Finally the union of the $\mathcal T_n$ proves exactly the theorems of $\mathcal E$. Every $\mathcal T_n$-axiom of tail length $k$ follows from a chain of $n+k+1$ recursively Mahlo sets, and for the converse use $k=0$. Taking finite proofs in the two unions gives the second equivalence.
+\end{proof}
+
+In particular the supremum of order types of actually well-ordered primitive recursive linear orders whose well-foundedness the theory proves is unchanged in either comparison. The same holds for the corresponding unions if the ambient base lies, in provability, between $\mathcal B$ and $\mathrm{KPM}$. For the upper bound, a proof at height $n$ in the stronger base can be read inside one more recursively Mahlo member above the given chain. The lifting argument applies to that member. This last argument changes the available length. It gives no fixed-length replacement of full set induction by bounded set induction in the presence of the limit axiom alone.
+
+\subsection{Comparison with formulations in the literature}\label{sec:cal-literature}
+
+\paragraph{The parameter clause.}
+The definition of a recursively Mahlo set in \href{https://csetzer.github.io/articles/modelautomahlomain.pdf\#page=25}{Setzer, \emph{Universes in Type Theory}, Part~II, Sect.~5.2, p.~25} has the following features. The original set is admissible. Each true test with parameters has an admissible member which contains the parameters and satisfies the same test. These are precisely the conditions on the right in the second equivalence of Theorem~\ref{thm:cal-compression}, with admissibility including infinity. In the corresponding display in \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=26}{Part~I, Sect.~5.2, p.~26} the parameter condition is repeated for the original set. For a bounded matrix evaluated in the ambient structure with its two main variables restricted to the target, the apparent difference can be settled directly.
+
+\begin{lemma}[Recovery of parameters]\label{lem:cal-params}
+Fix a class of nonempty transitive target sets. Over $\mathrm{KP}_\omega$, reflection for every bounded $B$ to such a $d$ with conclusion
+\[
+         \forall x\in d\,\exists y\in d\,B(y,x,\vec p)
+\]
+is equivalent as a scheme to reflection with the additional requirement $\vec p\in d$. In obtaining the latter one can require $d$ to contain a witness $u$ to $\operatorname{Inf}(u)$ as well.
+\end{lemma}
+\begin{proof}
+Use the bounded formula on a new answer variable $Y$ given by
+\[
+ \bigwedge_k p_k\in Y\ \land\
+ \exists y\in Y\,B(y,x,\vec p)\ \land\
+ \exists u\in Y\,\operatorname{Inf}(u).
+\]
+The original totality premise implies totality for this formula by finite packing. Apply reflection to the new test. An answer at any one point of $d$ puts all parameters and a set $u$ satisfying $\operatorname{Inf}(u)$ inside $d$. Every further answer provides the required witness in $d$. This uses transitivity and gives the relativised formula by bounded absoluteness. The reverse implication is immediate. If empty targets are allowed without a parameter condition, the empty set satisfies the displayed conclusion for every matrix, so nonemptiness matters.
+\end{proof}
+
+\paragraph{Sets, heights and functions.}
+\href{https://csetzer.github.io/articles/kahleSetzerExtendedPredicativeMahloPohlersFestschrift.pdf}{Kahle and Setzer, \emph{An Extended Predicative Definition of the Mahlo Universe}, Sect.~2} describe both a set formulation and the characterisation of the ordinals by heights or constructible levels. Theorems~\ref{thm:cal-projection} and~\ref{thm:cal-coincide} relate these formulations for the same ordinal. In a well-founded transitive interpretation the ordinal is $\operatorname{Ord}\cap h$, also the supremum of the ordinals in $h$ since $h$ is admissible. Only the ordinal and the choice of a least representative are determined. An arbitrary recursively Mahlo $h$ need not be identified with that representative. We index the ordinary Gödel levels. The reindexing $L'_\xi=L_{\omega\cdot\xi}$ in \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=9}{Setzer, Part~I, Definition~2.3} is a separate convention. In particular it does not define our intermediate $C_\xi$.
+
+\href{https://csetzer.github.io/articles/inductionrecursion.pdf\#page=31}{Dybjer and Setzer, \emph{Induction-Recursion and Initial Algebras}, Sect.~6.1} use reflection first to lower levels and then to admissible levels, allowing a recursively inaccessible target in the second test. Theorem~\ref{thm:cal-basic} and Proposition~\ref{prop:cal-tier} give this formulation for the parameter convention above. The precise syntax covered by our normalisation is specified in Lemma~\ref{lem:cal-normal}. For the recursion-theoretic wording in Setzer, Part~II and in Kahle and Setzer, we take a partial $\alpha$-recursive function with parameters to mean one given by a single-valued $\Sigma_1(L_\alpha)$ graph with parameters, on ordinals. With this convention Theorem~\ref{thm:cal-functions} is the function formulation and also gives the single-formula version. The theorem does not assert the equivalence of independent models of transfinite machine computation.
+
+\paragraph{An admissibility predicate.}
+We spell out the formal reading of a finite tail of admissible sets in order to distinguish the pure language from one with a predicate $\mathrm{Ad}$. In \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=8}{Setzer, Part~I, pp.~8--9}, the intended marked sets are admissibles containing $\omega$. The displayed axioms (Ad.1)--(Ad.3) concern transitivity, membership comparability up to equality and relativised pairing, union, bounded separation and bounded collection. The requirement of a member $u$ satisfying $\operatorname{Inf}(u)$ is explicit in the calculus considered next. We do not infer it from those displayed closure axioms alone. The class of \emph{all} transitive KP sets is not asserted to be linearly ordered.
+
+Let $\mathcal A^+$ have extensionality including congruence for $\mathrm{Ad}$, induction for every formula in the larger language, a set of natural numbers, and pairing, union, bounded separation and bounded collection both globally and relativised to each marked set. Bounded formulas here may contain $\mathrm{Ad}$ and its negation. Require marked sets to be transitive, contain a member $u$ satisfying $\operatorname{Inf}(u)$ and be comparable as above. Finally, for each standard finite list of pure bounded reflection matrices and each standard $k$, require a marked set which satisfies all the corresponding reflection instances to marked members containing the parameters, with $k$ further marked sets above it in a membership chain.
+
+\begin{proposition}[The finite-tail reading of $\mathrm{KPM}^+$]\label{prop:cal-mark}\code{detail-cal-mark}
+The calculus $\mathcal A^+$ and $\mathcal T_0$ have the same pure consequences, including open sequents.
+\end{proposition}
+\begin{proof}
+In a model of $\mathcal A^+$ every marked set is admissible. Apply the pure instances of the closure axioms and inherit induction as in Theorem~\ref{thm:cal-compression}. For each $k$ use the list containing just $U$. Its marked base satisfies the eight conditions, since any marked target satisfies the seven. Hence after forgetting the predicate we have a model of $\mathcal T_0$.
+
+Conversely, in an extensional model of $\mathcal T_0$ interpret $\mathrm{Ad}$ by the bounded mark from Section~\ref{sec:cal-register}. The mark is absolute between the ambient structure and a marked member, even in a negated atom. Replacement of each occurrence of $\mathrm{Ad}$ by this formula preserves boundedness and transforms induction instances into pure induction instances. It gives all global and local closure rules. The marked sets are exactly the admissible representatives $C_\alpha$, so they are comparable. Project the chain for $k$ to these representatives. By Theorem~\ref{thm:cal-projection} its first point reflects each true test to a lower marked member. This suffices simultaneously for every formula in the requested finite list. For a structure with duplicate representatives use the quotient, which preserves the predicate by the congruence clause. At the level of derivations the bounded substitution commutes with negation and renaming, sends each axiom to a theorem by completeness and fixes each pure formula. Thus arbitrary cuts in the larger language are allowed.
+\end{proof}
+
+In \href{https://csetzer.github.io/articles/modeltypetheoryinaccessiblemahlo.pdf\#page=26}{Setzer, Part~I, Sect.~5.2} the finite-tail description accompanies a formulation using $\mathrm{KPl}$. Two choices affect comparisons here. In that manuscript $\mathrm{KPl}$ omits ambient bounded collection, retains the predicate axioms and adds a covering principle. A pure limit theory retaining full ambient KP and adding admissible covers has different axioms. Proposition~\ref{prop:cal-mark} is about the specified finite-tail theory. Proposition~\ref{prop:cal-weak} and Theorem~\ref{thm:cal-tails} give a pure limit presentation with bounded ambient induction at the level of the numerical tests. These results by themselves do not identify all theorems of the marked limit theory with full induction at a single fixed length.
+
+\subsection{Location and scope of the formal results}\label{sec:cal-sources}
+
+
+There are three different levels of verification. First, claims of provability in set theory use the first-order calculus and its soundness and completeness theorems in Lean. The formulas and the proofs of equivalence in the object theory are families indexed by standard formulas or standard lengths, except where a particular single sentence is explicitly specified. Second, the model constructions, including projection, the internal constructible hierarchy and the graph criterion, are classical Lean results. The metatheory permits propositional extensionality, quotients and classical choice. Third, the reading in terms of actual transitive sets using $H_\theta$ and the comparison of conventions in the cited texts are classical mathematical arguments outside the proof checker. These claims do not rely on a uniform derivation in primitive recursive arithmetic.
