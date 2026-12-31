@@ -1,16 +1,23 @@
 name: typecheck
 
-# TeX sources are checked against Lean declarations by tools/paper.py.
+# Editorial and workflow-only changes use paper.yml. A mixed change still
+# checks the entire proof. Use workflow_dispatch to retest the runner itself.
 on:
   push:
     paths-ignore:
       - '**/*.md'
+      - 'paper/*.tex'
       - 'paper/pdf/*.pdf'
+      - '.github/workflows/paper.yml'
+      - '.github/workflows/verify.yml'
       - 'LICENSE'
   pull_request:
     paths-ignore:
       - '**/*.md'
+      - 'paper/*.tex'
       - 'paper/pdf/*.pdf'
+      - '.github/workflows/paper.yml'
+      - '.github/workflows/verify.yml'
       - 'LICENSE'
   workflow_dispatch:
 

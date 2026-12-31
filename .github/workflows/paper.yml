@@ -1,0 +1,46 @@
+name: paper references
+
+# The full typecheck rebuilds the declaration index when proof inputs change.
+# For editorial changes use the checked-in locations, with source hashes.
+on:
+  push:
+    paths:
+      - 'paper/*.tex'
+      - '.github/workflows/paper.yml'
+      - '.github/workflows/verify.yml'
+  pull_request:
+    paths:
+      - 'paper/*.tex'
+      - '.github/workflows/paper.yml'
+      - '.github/workflows/verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  references:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check both pairs of manuscripts against the reviewed proof locations
+        run: |
+          python3 - <<'PY'
+          from hashlib import sha256
+          from tools import paper
+
+          links = paper.parse_table(paper.TOOLS / "links.tsv")
+          paper.check_articles(links)
+          calls = []
+          for row in paper.read(paper.TOOLS / "locations.tsv").splitlines():
+              key, name, path, start, end, digest = row.split("\t")
+              paper.require(links.pop(key) == name, f"wrong declaration for {key}")
+              text = paper.read(paper.ROOT / path)
+              paper.require(sha256(text.encode()).hexdigest() == digest, f"stale source for {key}")
+              calls.append(f"\\proofsource{{{key}}}{{{path}}}{{{start}}}\n")
+          paper.require(not links, f"missing proof locations: {sorted(links)}")
+          paper.compare(paper.PAPER / "codelinks.tex", "".join(calls), False)
+          PY
