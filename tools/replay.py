@@ -79,7 +79,9 @@ def replay(library, output):
     run("lean4lean", "--import", path)
     run("nanoda_bin", cfg)
     run("con-leche", path)
-    run("con-ron", path)
+    # con-ron sizes its worker pool from the host, independently of the
+    # Lean and Rayon settings above. Bound memory on the full proof export.
+    run("con-ron", "--verified", "--jobs=1", "--progress=500", path)
     print("All six replays of the selected closure passed.")
 
 
