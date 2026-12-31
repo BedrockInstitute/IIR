@@ -64,6 +64,17 @@
   {\popQED\endtrivlist\@endpefalse}
 \makeatother
 
+\author{\href{https://orcid.org/0009-0004-3750-8729}{Peter Zhang}%
+  \hyperlink{titlenote}{\textsuperscript{*}}}
+\newcommand{\titlenote}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnotetext[1]{\raisebox{\ht\strutbox}{\hypertarget{titlenote}{}}%
+    代码与形式证明见 \href{https://github.com/BedrockInstitute/IIR}{IIR 仓库}．\newline
+    Lean 源码按 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0} 许可发布．}%
+  \endgroup}
+\date{2026 年 12 月 31 日}
+
 \newcommand{\GI}{\mathsf{GIIR}}
 \newcommand{\Acc}{\mathsf{AccAll}}
 \newcommand{\WF}{\mathsf{WF}}

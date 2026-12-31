@@ -24,6 +24,21 @@
 \theoremstyle{remark}
 \newtheorem*{remark*}{Remark}
 
+\makeatletter
+\renewcommand{\@makefntext}[1]{\noindent\hangindent=.9em\hangafter=1\color{black!65}%
+  \makebox[.9em][l]{\@makefnmark}#1}
+\makeatother
+\author{\href{https://orcid.org/0009-0004-3750-8729}{Peter Zhang}%
+  \hyperlink{titlenote}{\textsuperscript{*}}}
+\newcommand{\titlenote}{%
+  \begingroup
+  \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+  \footnotetext[1]{\raisebox{\ht\strutbox}{\hypertarget{titlenote}{}}%
+    Source code and formal proofs are available in the \href{https://github.com/BedrockInstitute/IIR}{IIR repository}.\newline
+    The Lean sources are distributed under the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.}%
+  \endgroup}
+\date{December 31, 2026}
+
 \newcommand{\GI}{\mathsf{GIIR}}
 \newcommand{\Acc}{\mathsf{AccAll}}
 \newcommand{\WF}{\mathsf{WF}}
