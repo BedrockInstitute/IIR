@@ -6,7 +6,12 @@
 
 General indexed induction–recursion with countably many universes has the same proof-theoretic ordinal as Kripke–Platek set theory extended by arbitrarily long finite membership chains of recursively Mahlo sets. We take KP with Infinity and add one axiom for each finite chain length. We classify finite fragments by two bounds on the same derivation and compare provable well-foundedness for each binary primitive recursive program. The comparison also applies to programs whose zero relation is not a well-order.
 
-[English manuscript](paper/iir.en.tex) · [中文稿](paper/iir.zh.tex) · [English supplement](paper/supplement.en.tex) · [中文技术补充](paper/supplement.zh.tex) · [Proof references](tools/locations.tsv) · [Axiom audit](tools/expected.tsv)
+| Edition | Paper | Technical supplement |
+| --- | --- | --- |
+| English | [PDF](paper/pdf/iir.en.pdf) · [TeX](paper/iir.en.tex) | [PDF](paper/pdf/supplement.en.pdf) · [TeX](paper/supplement.en.tex) |
+| 中文 | [主文 PDF](paper/pdf/iir.zh.pdf) · [TeX](paper/iir.zh.tex) | [技术补充 PDF](paper/pdf/supplement.zh.pdf) · [TeX](paper/supplement.zh.tex) |
+
+The Lean links in all four PDFs point to the [proof revision `c1c04203b6fd`](https://github.com/BedrockInstitute/IIR/tree/c1c04203b6fdb1c0660a764b961506e78523cff7). See the [proof references](tools/locations.tsv) and the [axiom audit](tools/expected.tsv).
 
 ## The classification
 
